@@ -1,0 +1,20 @@
+<meta>
+    <script src="routes.lua"/>
+    <script src="repartidor.lua"/>
+    <script src="repartidor_c.lua" type="client"/>
+    <script src="welcome_c.lua" type="client"/>
+    <script src="help_c.lua" type="client"/>
+    <export function="introduce"/>
+    <include resource="vehicles"/>
+    <include resource="cr_target"/>
+    <include resource="sistema-radarT"/>
+    <settings>
+        <setting name="#vehicles" value="[['Pizzaboy']]"/>
+    </settings>
+    <file src="fonts/bold.ttf"/>
+    <file src="fonts/medium.ttf"/>
+    <file src="fonts/semibold.ttf"/>
+    <file src="rect.png"/>
+    <file src="img.png"/>
+    <min_mta_version server="1.3.4-0.00000" client="1.5.2-9.07903"/>
+</meta>

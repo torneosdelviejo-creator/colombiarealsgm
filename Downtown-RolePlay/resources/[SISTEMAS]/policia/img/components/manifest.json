@@ -1,0 +1,20 @@
+{
+  "api": "http://127.0.0.1:3000/api/render",
+  "regen": "powershell -ExecutionPolicy Bypass -File tools/render_components.ps1",
+  "note": "Piezas separadas para componer UI en DX (sin CEF). Escala con dxDrawImage.",
+  "groups": {
+    "chrome": ["bezel", "wallpaper", "veil", "dock", "status_bar", "app_header", "home_indicator", "screen_mask"],
+    "panels": ["panel_glass", "panel_dark", "card", "card_dark", "row", "row_accent", "modal"],
+    "buttons": ["btn_primary", "btn_primary_label", "btn_secondary", "btn_secondary_label", "btn_success", "btn_blue", "btn_pill"],
+    "inputs": ["input", "input_focus", "search"],
+    "widgets": ["widget_duty", "widget_prestige", "progress_bg", "progress_fill", "badge"],
+    "icons": ["app_logros", "app_servicios", "app_plantilla", "app_perfil", "app_ordenes", "app_multas", "app_arrestos", "app_licencias", "ic_back", "ic_close", "ic_search", "ic_check", "ic_wifi", "ic_battery"]
+  },
+  "lua": {
+    "Components_draw": "Components_draw(key, x, y, w, h, alpha)",
+    "Components_button": "Components_button(style, x, y, w, h, label, alpha, hover)",
+    "Components_input": "Components_input(x, y, w, h, text, placeholder, focused, alpha)",
+    "Components_progress": "Components_progress(x, y, w, h, 0..1, alpha)",
+    "Components_appIcon": "Components_appIcon(name, x, y, size, alpha)"
+  }
+}

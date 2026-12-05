@@ -1,0 +1,36 @@
+<meta>
+    <min_mta_version server="1.5.4-9.11413" />
+    <info author="Script Zone" name="sanciones_Reals" description="Jail OOC + sanciones pendientes/evidencias" version="2.0" type="script" />
+
+    <!-- Eventos primero: el selector pide forcedChar aunque la cárcel no esté lista -->
+    <script src="events.lua" type="server"/>
+    <script src="api.lua" type="server"/>
+    <script src="jail.lua" type="server"/>
+    <script src="c_jail.lua" type="client"/>
+
+    <file src="Roboto.ttf" />
+    <file src="shader.fx"/>
+    <file src="docs/API_SANCIONES.md" />
+
+    <!-- Dependencia blanda: NO include obligatorio (si falta, el resource igual arranca) -->
+
+    <!-- API sanciones / web -->
+    <export function="createSancion" type="server" />
+    <export function="createSancionPendiente" type="server" />
+    <export function="createSancionRealizada" type="server" />
+    <export function="createSancionAplicadaSinEvidencia" type="server" />
+    <export function="getSancion" type="server" />
+    <export function="listSanciones" type="server" />
+    <export function="updateSancionEstado" type="server" />
+    <export function="marcarEvidenciasSancion" type="server" />
+    <export function="ensureSancionesSchema" type="server" />
+
+    <!-- Jail -->
+    <export function="jailWeb" type="server" />
+    <export function="serverJail" type="server" />
+    <export function="jailPlayer" type="server" />
+    <export function="unjailPlayer" type="server" />
+    <export function="tryApplyPendingForUserID" type="server" />
+    <export function="scanPendingSanctionsOnline" type="server" />
+    <export function="findPlayerByUserID" type="server" />
+</meta>

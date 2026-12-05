@@ -1,0 +1,16 @@
+<meta>
+	<info name="dx_world_markers" author="ColombiaReals" type="script" version="1.2"
+		description="Icono 2D + aura checkpoint (PNG) en marcadores MTA (librería cliente)." />
+
+	<script src="client.lua" type="client" />
+
+	<file src="assets/checkpoint_ring.png" />
+	<file src="assets/checkpoint_ring.svg" />
+	<file src="assets/circle.png" />
+
+	<export function="attachWorldIcon" type="client" />
+	<export function="detachWorldIcon" type="client" />
+	<export function="setWorldIconOptions" type="client" />
+
+	<min_mta_version client="1.5.2-9.07903" />
+</meta>

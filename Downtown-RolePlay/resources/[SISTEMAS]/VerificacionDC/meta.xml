@@ -1,0 +1,18 @@
+<meta>
+    <min_mta_version client="1.5.8" server="1.5.8" />
+
+    <script src="verificacionC.lua" type="client" cache="false" />
+    <script src="verificacionS.lua" type="server" />
+
+    <file src="files/panel.png" />
+    <file src="files/field.png" />
+    <file src="files/btn.png" />
+    <file src="files/btn_ghost.png" />
+    <file src="files/icon_key.png" />
+    <file src="files/icon_copy.png" />
+    <file src="assets/imgs/logo_discord.png" />
+    <file src="assets/fonts/sfprodisplay-bold.ttf" />
+    <file src="assets/fonts/sfprodisplaylight.otf" />
+
+    <include resource="crp_notify" />
+</meta>

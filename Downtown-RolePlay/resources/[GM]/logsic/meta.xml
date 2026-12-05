@@ -1,0 +1,7 @@
+<meta>
+    <info name="logsic" description="STUB → GMCore" version="2.0.0" type="script" />
+    <include resource="GMCore" />
+    <dependency resource="GMCore" />
+    <script src="stub.lua" type="server" />
+    <export function="addLogMessage" type="server" />
+</meta>

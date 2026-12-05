@@ -1,0 +1,5 @@
+<map edf:definitions="editor_main.edf">
+    <!-- Faro San Pedro (HD + LOD) @ 154.20, -1950.20, 26.40 -->
+    <removeWorldObject id="removeWorldObject (sanpedlithus_LAw2)" radius="80" interior="-1" model="6295" lodModel="6415" posX="154.20" posY="-1950.20" posZ="26.40" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (sanpdliths_lod)" radius="80" interior="-1" model="6415" lodModel="0" posX="154.20" posY="-1950.20" posZ="26.40" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+</map>

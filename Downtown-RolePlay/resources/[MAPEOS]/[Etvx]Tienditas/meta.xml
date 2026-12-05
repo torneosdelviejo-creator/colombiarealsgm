@@ -1,0 +1,37 @@
+<meta>
+    <script src="Etvx_G.lua" type="shared" cache="false" />
+    <script src="source/Etvx_C.lua" type="client" cache="false" />
+    <script src="files/map/Tienditas_c.lua" type="client" cache="false" />
+    <script src="files/map/Tienditas_s.lua" type="server" cache="false" />
+    <script src="source/Etvx_S.lua" type="server" cache="false" />
+    <file src="files/models/bomba.col.etvxstore" />
+    <file src="files/models/bomba.dff.etvxstore" />
+    <map src="files/map/GasolMAP.map" />
+<file src="files/models/nevera.col.etvxstore" />
+    <file src="files/models/nevera.dff.etvxstore" />
+    <file src="files/models/nevera.txd.etvxstore" />
+    <file src="files/models/objec.col.etvxstore" />
+    <file src="files/models/objec.dff.etvxstore" />
+    <file src="files/models/objec.txd.etvxstore" />
+    <file src="files/models/texturas.txd" />
+    <file src="files/models/tienda.col.etvxstore" />
+    <file src="files/models/tienda.dff.etvxstore" />
+    <file src="files/models/tiendabomba.col.etvxstore" />
+    <file src="files/models/tiendabomba.dff.etvxstore" />
+    <script src="source/EnG.lua" type="server" cache="false" />
+    <file src="files/models/bomba.dff.etvxstore.etvxiv" />
+    <file src="files/models/bomba.col.etvxstore.etvxiv" />
+    <file src="files/models/tienda.dff.etvxstore.etvxiv" />
+    <file src="files/models/tienda.col.etvxstore.etvxiv" />
+    <file src="files/models/tiendabomba.dff.etvxstore.etvxiv" />
+    <file src="files/models/tiendabomba.col.etvxstore.etvxiv" />
+    <file src="files/models/objec.txd.etvxstore.etvxiv" />
+    <file src="files/models/objec.dff.etvxstore.etvxiv" />
+    <file src="files/models/objec.col.etvxstore.etvxiv" />
+    <file src="files/models/nevera.txd.etvxstore.etvxiv" />
+    <file src="files/models/nevera.dff.etvxstore.etvxiv" />
+    <file src="files/models/nevera.col.etvxstore.etvxiv" />
+    <file src="source/Etvx_C.lua.egc" />
+    <file src="files/map/Tienditas_c.lua.egc" />
+    <min_mta_version server="1.5.9-9.11342" client="1.5.9-9.11342"></min_mta_version>
+</meta>

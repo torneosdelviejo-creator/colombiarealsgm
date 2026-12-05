@@ -1,0 +1,10 @@
+addEventHandler('onClientResourceStart', resourceRoot,
+function()
+local txd = engineLoadTXD('object.txd',true)
+engineImportTXD(txd, 2026)
+local dff = engineLoadDFF('object.dff', 0)
+engineReplaceModel(dff, 2026)
+local col = engineLoadCOL('object.col')
+engineReplaceCOL(col, 2026)
+engineSetModelLODDistance(2026, 500)
+end)

@@ -1,0 +1,79 @@
+<meta>
+    <info author="Colombia Reals" name="Sistema Login" version="3.0.0" type="script" description="Acceso Colombia Reals" />
+    <min_mta_version client="1.5.6-9.18728" server="1.5.6-9.18728" />
+
+    <script src="loginS.lua" type="server" />
+    <script src="loginC.lua" type="client" cache="false" />
+
+    <file src="layout.json" />
+    <file src="files/auth_bg.png" />
+    <file src="files/bg_shadow.png" />
+    <file src="files/toast.png" />
+    <file src="files/auth_card.png" />
+    <file src="files/brand_colombia.png" />
+    <file src="files/brand_copy.png" />
+    <file src="files/brand_kicker.png" />
+    <file src="files/brand_line.png" />
+    <file src="files/brand_reals.png" />
+    <file src="files/btn_eye.png" />
+    <file src="files/btn_eye_alt.png" />
+    <file src="files/btn_eye_reg.png" />
+    <file src="files/btn_eye_reg_alt.png" />
+    <file src="files/btn_pause.png" />
+    <file src="files/btn_pause_alt.png" />
+    <file src="files/btn_pause_h.png" />
+    <file src="files/check_remember.png" />
+    <file src="files/check_remember_alt.png" />
+    <file src="files/field_confirm.png" />
+    <file src="files/field_confirm_focus.png" />
+    <file src="files/field_pass.png" />
+    <file src="files/field_pass_focus.png" />
+    <file src="files/field_pass_reg.png" />
+    <file src="files/field_pass_reg_focus.png" />
+    <file src="files/field_user.png" />
+    <file src="files/field_user_focus.png" />
+    <file src="files/head_login.png" />
+    <file src="files/head_recover.png" />
+    <file src="files/head_register.png" />
+    <file src="files/headline_1.png" />
+    <file src="files/headline_2.png" />
+    <file src="files/headline_3.png" />
+    <file src="files/label_confirm.png" />
+    <file src="files/label_pass.png" />
+    <file src="files/label_pass_reg.png" />
+    <file src="files/label_remember.png" />
+    <file src="files/label_user.png" />
+    <file src="files/link_forgot.png" />
+    <file src="files/music_bar.png" />
+    <file src="files/note_recover.png" />
+    <file src="files/stat_factions.png" />
+    <file src="files/stat_role.png" />
+    <file src="files/stat_uptime.png" />
+    <file src="files/status_online.png" />
+    <file src="files/submit_login.png" />
+    <file src="files/submit_login_h.png" />
+    <file src="files/submit_recover.png" />
+    <file src="files/submit_recover_h.png" />
+    <file src="files/submit_register.png" />
+    <file src="files/submit_register_h.png" />
+    <file src="files/tab_login.png" />
+    <file src="files/tab_login_on.png" />
+    <file src="files/tab_recover.png" />
+    <file src="files/tab_recover_on.png" />
+    <file src="files/tab_register.png" />
+    <file src="files/tab_register_on.png" />
+
+    <file src="assets/imgs/logo.png" />
+    <file src="assets/imgs/logo_discord.png" />
+    <file src="assets/logo/apartamentos_sup.png" />
+    <file src="assets/logo/palmera_izq.png" />
+    <file src="assets/logo/palmera_der.png" />
+    <file src="assets/logo/texto_inf.png" />
+    <file src="assets/logo/spark.png" />
+    <file src="assets/imgs/background.png" />
+    <file src="assets/sound/musica.mp3" />
+    <file src="assets/fonts/sfprodisplay-bold.ttf" />
+    <file src="assets/fonts/sfprodisplayregular.otf" />
+
+    <oop>true</oop>
+</meta>

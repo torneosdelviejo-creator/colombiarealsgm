@@ -1,0 +1,13 @@
+<meta>
+    <info author="TuNombre" version="1.0" description="Panel de color (solo cliente)" />
+    <script src="colombia_rgb.lua" type="client" />
+    <script src="client.lua" type="client" />
+    <script src="server.lua" type="server" />
+    <file src="colorwheel.png" />
+    <file src="eye.png" />
+    <file src="Roboto-Regular.ttf" />
+    <file src="Roboto-Medium.ttf" />
+    <file src="rounded.fx" />
+    <file src="strobo.fx" />
+    <file src="mta-helper.fx" />
+</meta>

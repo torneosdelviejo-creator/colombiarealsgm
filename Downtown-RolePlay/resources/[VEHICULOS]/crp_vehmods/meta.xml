@@ -1,0 +1,15 @@
+<meta>
+	<info author="Colombia Reals" name="crp_vehmods" type="script" version="1.0.0"
+		description="Panel de mods de vehículos con carga bajo demanda" />
+	<min_mta_version server="1.5.9-9.11342" client="1.5.9-9.11342" />
+
+	<script src="shared/catalog.lua" type="shared" cache="false" />
+	<script src="server/main.lua" type="server" />
+	<script src="client/ui.lua" type="client" cache="false" />
+
+	<file src="images/lupa.png" />
+	<file src="fonts/Poppins-Regular.ttf" />
+	<file src="fonts/Poppins-Medium.ttf" />
+	<file src="fonts/Poppins-SemiBold.ttf" />
+	<file src="fonts/Poppins-Bold.ttf" />
+</meta>

@@ -1,0 +1,28 @@
+<meta>
+    <info author="Colombia-RP" name="crp_mesh_tattoo_shop" description="Tienda de tatuajes mesh (skins 7/9)" version="1.0.0" />
+    <min_mta_version client="1.5.7" server="1.5.7" />
+
+    <include resource="crp_mesh_character" />
+    <include resource="sql" />
+    <include resource="players" />
+    <include resource="dx_world_markers" />
+
+    <script src="shared/config.lua" type="server" cache="false" />
+    <script src="shared/config.lua" type="client" cache="false" />
+    <script src="shared/catalog.lua" type="shared" cache="false" />
+
+    <file src="assets/fonts/bold.ttf" />
+    <file src="assets/fonts/medium.ttf" />
+    <file src="assets/fonts/regular.ttf" />
+    <file src="assets/ui/*.png" />
+
+    <script src="client/ui_utils.lua" type="client" cache="false" />
+    <script src="client/preview.lua" type="client" cache="false" />
+    <script src="client/markers.lua" type="client" cache="false" />
+    <script src="client/shop.lua" type="client" cache="false" />
+
+    <script src="server/main.lua" type="server" />
+
+    <export function="getTattooShopPrice" type="server" />
+    <export function="openTattooShopForPlayer" type="server" />
+</meta>

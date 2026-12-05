@@ -1,0 +1,116 @@
+<meta>
+    <info name="crp_target" author="Colombia-RP" version="1.2.1" type="script"
+        description="Interacción con ojo ALT para objetos y jugadores." />
+
+    <include resource="crp_notify" />
+    <include resource="crp_progress" />
+    <include resource="crp_billing" />
+    <include resource="crp_attach" />
+    <include resource="items" />
+
+    <script src="config.lua" type="shared" cache="false" />
+    <script src="shared/montarme_config.lua" type="shared" cache="false" />
+    <script src="shared/porro_config.lua" type="shared" cache="false" />
+    <script src="shared/prensa_config.lua" type="shared" cache="false" />
+    <script src="shared/weed_work_hours.lua" type="shared" cache="false" />
+    <script src="server/porro.lua" type="server" />
+    <script src="server/prensa.lua" type="server" />
+    <script src="server/main.lua" type="server" />
+    <script src="server/players.lua" type="server" />
+    <script src="server/conocer.lua" type="server" />
+    <script src="server/rcp_mount.lua" type="server" />
+    <script src="client/rcp.lua" type="client" cache="false" />
+    <script src="client/rcp_fx.lua" type="client" cache="false" />
+    <script src="client/montarme.lua" type="client" cache="false" />
+    <script src="client/ui_utils.lua" type="client" cache="false" />
+    <script src="client/porro.lua" type="client" cache="false" />
+    <script src="client/prensa.lua" type="client" cache="false" />
+    <script src="client/assets.lua" type="client" cache="false" />
+    <script src="client/conocer.lua" type="client" cache="false" />
+    <script src="client/players.lua" type="client" cache="false" />
+    <script src="client/invitar.lua" type="client" cache="false" />
+    <script src="client/main.lua" type="client" cache="false" />
+
+    <file src="sound_desfibrillator.mp3" />
+    <file src="assets/font/sfprodisplay-bold.ttf" />
+
+    <!-- Marco UI (SVG) -->
+    <file src="assets/ui/target_eye.svg" />
+    <file src="assets/ui/target_eye_active.svg" />
+    <file src="assets/ui/target_modal.svg" />
+    <file src="assets/ui/target_header.svg" />
+    <file src="assets/ui/target_row.svg" />
+    <file src="assets/ui/target_row_hover.svg" />
+    <file src="assets/ui/target_row_danger.svg" />
+    <file src="assets/ui/target_row_danger_hover.svg" />
+    <file src="assets/ui/target_icon_circle.svg" />
+    <file src="assets/ui/target_row_icon_bg.svg" />
+    <file src="assets/ui/target_row_icon_bg_hover.svg" />
+    <file src="assets/ui/target_row_icon_bg_danger.svg" />
+    <file src="assets/ui/target_accent_bar.svg" />
+    <file src="assets/ui/target_accent_pointer.svg" />
+    <file src="assets/ui/icon_close_action.svg" />
+    <file src="assets/ui/icon_chevron.svg" />
+    <file src="assets/ui/icon_chevron_gold.svg" />
+    <file src="assets/ui/icon_chevron_danger.svg" />
+    <file src="assets/ui/icon_close_btn.svg" />
+    <file src="assets/ui/icon_info.svg" />
+
+    <file src="assets/ui/plates/shell_top.png" />
+    <file src="assets/ui/plates/shell_bot.png" />
+    <file src="assets/ui/plates/row.png" />
+    <file src="assets/ui/plates/row_on.png" />
+    <file src="assets/ui/plates/row_danger.png" />
+    <file src="assets/ui/plates/row_danger_on.png" />
+    <file src="assets/ui/plates/close.png" />
+
+    <!-- Iconos de opciones (PNG) -->
+    <file src="assets/ui/icons/alfombra.png" />
+    <file src="assets/ui/icons/agregar-maceta.png" />
+    <file src="assets/ui/icons/retirar-maceta.png" />
+    <file src="assets/ui/icons/jugador.png" />
+    <file src="assets/ui/icons/facturar.png" />
+    <file src="assets/ui/icons/cargar.png" />
+    <file src="assets/ui/icons/soltar.png" />
+    <file src="assets/ui/icons/reanimar.png" />
+    <file src="assets/ui/icons/suero.png" />
+    <file src="assets/ui/icons/curar.png" />
+    <file src="assets/ui/icons/cachear.png" />
+    <file src="assets/ui/icons/esposar.png" />
+    <file src="assets/ui/icons/dni.png" />
+    <file src="assets/ui/icons/licencias.png" />
+    <file src="assets/ui/icons/invitacion.png" />
+
+    <!-- Minijuego porro -->
+    <file src="assets/others/bandeja_mono.png" />
+    <file src="assets/others/bandeja_weed.png" />
+    <file src="assets/others/bandeja_weed_1.png" />
+    <file src="assets/others/bandeja_weed_2.png" />
+    <file src="assets/others/gramos_weed.png" />
+    <file src="assets/others/papel_weed_1.png" />
+    <file src="assets/others/papel_weed_2.png" />
+    <file src="assets/others/papel_weed_3.png" />
+    <file src="assets/others/fondo_weed.png" />
+    <file src="assets/others/chip_active.png" />
+    <file src="assets/others/chip_idle.png" />
+    <file src="assets/others/chip_done.png" />
+    <file src="assets/others/slot_tray.png" />
+    <file src="assets/others/slot_paper.png" />
+    <file src="assets/others/slot_target_tray.png" />
+    <file src="assets/others/slot_target_paper.png" />
+    <file src="assets/others/slot_inv.png" />
+    <file src="assets/others/slot_inv_hover.png" />
+    <file src="assets/others/slot_inv_active.png" />
+    <file src="assets/others/btn_close.png" />
+    <file src="assets/others/btn_close_hover.png" />
+
+    <file src="assets/sounds/golpes_martillo.mp3" />
+    <file src="assets/sounds/rolling_paper.mp3" />
+
+    <export function="setElementTargetProfile" type="server" />
+    <export function="setElementTargetProfile" type="client" />
+    <export function="registerTargetProfile" type="shared" />
+    <export function="openTargetMenu" type="client" />
+
+    <min_mta_version client="1.5.8-1.20716" server="1.5.8-1.20716" />
+</meta>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta>
+    <info
+        author="Seu Server"
+        type="script"
+        name="Milk Job - Trabalho de Leiteiro"
+        version="1.1"
+        description="Sistema de trabajo de ordeñador de vacas con inventário crp_inventory"
+    />
+
+    <!-- Configuración (cargada primero para que CONFIG esté disponible) -->
+    <script src="config.lua" type="server" />
+    <script src="config.lua" type="client" />
+
+    <!-- Scripts del servidor -->
+    <script src="server.lua" type="server" />
+
+    <!-- Cliente: eventos registrados antes de client.lua (evita "event is not added clientside") -->
+    <script src="client_events.lua" type="client" cache="false" />
+    <script src="client_skin.lua" type="client" cache="false" />
+    <script src="client.lua" type="client" />
+
+    <include resource="crp_inventory" />
+    <include resource="items" />
+    <include resource="players" />
+    <include resource="cr_target" />
+    <include resource="crp_notify" />
+    <include resource="crp_progress" />
+    <include resource="sistema-radarT" />
+
+    <!-- HTTP file mismatch: los archivos en httpdownloadurl deben ser idénticos a esta carpeta del servidor; ejecuta "refresh" o sincroniza el mirror. -->
+    <file src="cow_mooing.wav" />
+    <file src="skins/124.dff" />
+    <file src="skins/124.txd" />
+    <file src="items/valde_leche.png" />
+    <file src="items/valde_vacio.png" />
+    <file src="items/botella_vacia_leche.png" />
+    <file src="blips/12.png" />
+</meta>

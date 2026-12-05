@@ -1,0 +1,249 @@
+<meta>
+    <info author="alejandro.cossi.teclab" name="crp_accesorios" version="1.2.0" type="script"
+        description="Accesorios por jugador con custom object IDs, attach sincronizado y DFF/TXD por variante." />
+
+    <!-- Opcional: arranca crp_attach si aún no está (attach al jugador). El nombre debe coincidir con la carpeta del recurso. -->
+    <include resource="crp_attach" />
+    <include resource="newmodels_red" />
+    <include resource="crp_inventory" />
+    <include resource="sql" />
+    <include resource="players" />
+    <include resource="items" />
+    <include resource="dx_world_markers" />
+
+    <script src="config.lua" type="shared" cache="false" />
+    <script src="client/acc_texture_shader.lua" type="client" cache="false" />
+    <script src="client.lua" type="client" cache="false" />
+    <script src="client/plantweed_col_fix.lua" type="client" cache="false" />
+    <script src="client/acc_shop_svg.lua" type="client" cache="false" />
+    <script src="client/acc_shop_ui.lua" type="client" cache="false" />
+    <script src="client/acc_shop_preview.lua" type="client" cache="false" />
+    <script src="client_shop.lua" type="client" cache="false" />
+    <script src="server.lua" type="server" />
+
+    <!-- assets: modelos (obligatorio para descarga cliente) -->
+    <file src="assets/dff/ADMINCHALECO.dff" />
+    <file src="assets/dff/cadena_bandido.dff" />
+    <file src="assets/dff/cadena_reals.dff" />
+    <file src="assets/dff/cadena_cartier.dff" />
+    <file src="assets/dff/cadena_tuju.dff" />
+    <file src="assets/dff/cadena_lil.dff" />
+    <file src="assets/dff/chaleco.dff" />
+    <file src="assets/dff/chapeu.dff" />
+    <file src="assets/dff/chapeu1.dff" />
+    <file src="assets/dff/gorraMerchNegra.dff" />
+    <file src="assets/dff/javivi_mascara.dff" />
+    <file src="assets/dff/OWNERSCHALECO.dff" />
+    <file src="assets/dff/versace.dff" />
+    <file src="assets/dff/1.dff" />
+    <file src="assets/dff/2.dff" />
+    <file src="assets/dff/3.dff" />
+    <file src="assets/dff/alfombra.dff" />
+    <file src="assets/dff/gabinete.dff" />
+    <file src="assets/dff/maceta.dff" />
+    <file src="assets/dff/prision_ext.dff" />
+    <file src="assets/dff/prision_int.dff" />
+    <file src="assets/dff/puertapd.dff" />
+    <file src="assets/dff/51009.dff" />
+    <file src="assets/dff/mascara.dff" />
+    <file src="assets/dff/GorraPlana.dff" />
+    <file src="assets/dff/GorraPlana2.dff" />
+    <file src="assets/dff/GorraPlana3.dff" />
+    <file src="assets/dff/GorraPlana4.dff" />
+    <file src="assets/dff/sombrero.dff" />
+    <file src="assets/dff/sombrero_vueltiao.dff" />
+    <file src="assets/dff/gorro.dff" />
+    <file src="assets/dff/gorroazul.dff" />
+    <file src="assets/dff/coach1.dff" />
+    <file src="assets/dff/coach2.dff" />
+    <file src="assets/dff/gorronegro.dff" />
+    <file src="assets/dff/gorra.dff" />
+    <file src="assets/dff/Ciggy1.dff" />
+    <file src="assets/dff/arrow.dff" />
+    <file src="assets/dff/checkpoint.dff" />
+    <file src="assets/dff/bolso.dff" />
+    <file src="assets/dff/bolsolv.dff" />
+    <file src="assets/dff/cadena_kitty.dff" />
+    <file src="assets/dff/chaleco_blanco.dff" />
+    <file src="assets/dff/coronilla.dff" />
+    <file src="assets/dff/gorra_cabello.dff" />
+    <file src="assets/dff/mascara_1.dff" />
+    <file src="assets/dff/mascara_2.dff" />
+    <file src="assets/dff/mochila_astronauta.dff" />
+    <file src="assets/dff/mochila_corazon.dff" />
+    <file src="assets/dff/mochila_dog.dff" />
+    <file src="assets/dff/mochila_kitty.dff" />
+    <file src="assets/dff/mochila_oso.dff" />
+    <file src="assets/dff/mochila_ovni.dff" />
+    <file src="assets/dff/mochila_rick.dff" />
+    <file src="assets/dff/mochila_secret.dff" />
+    <file src="assets/dff/mochila_sharky.dff" />
+    <file src="assets/dff/mochila_street.dff" />
+    <file src="assets/dff/top_2.dff" />
+    <file src="assets/dff/top_3.dff" />
+    <file src="assets/dff/walkie_radio.dff" />
+    <file src="assets/dff/desfibilador.dff" />
+    <file src="assets/dff/tensiometro.dff" />
+    <file src="assets/dff/termometro.dff" />
+    <file src="assets/dff/reloj.dff" />
+    <file src="assets/dff/reloj_1.dff" />
+    <file src="assets/dff/reloj_2.dff" />
+    <file src="assets/dff/aretas.dff" />
+    <file src="assets/dff/aretas_w.dff" />
+    <file src="assets/dff/anillo.dff" />
+    <file src="assets/dff/cubana_manilla.dff" />
+    <file src="assets/dff/PXPISAMU.dff" />
+    <file src="assets/dff/cadena_2.dff" />
+    <file src="assets/dff/chain_trululu.dff" />
+    <file src="assets/dff/prenssa.dff" />
+    <file src="assets/dff/prenssa1.dff" />
+    <file src="assets/dff/ventilador.dff" />
+    <file src="assets/dff/aspa.dff" />
+    <file src="assets/dff/bufanda.dff" />
+    <file src="assets/dff/bufanda_terciada.dff" />
+
+    <file src="assets/others/casco/casco.dff" />
+    <file src="assets/others/casco/casco.txd" />
+    <file src="assets/others/casco/*.png" />
+    <file src="assets/others/top/top.dff" />
+    <file src="assets/others/top/top.txd" />
+    <file src="assets/others/top/*.png" />
+    <file src="assets/others/top_1/top_1.dff" />
+    <file src="assets/others/top_1/top_1.txd" />
+    <file src="assets/others/top_1/*.png" />
+    <file src="assets/others/panuelo/pantPanuelo.dff" />
+    <file src="assets/others/panuelo/pantPanuelo.txd" />
+    <file src="assets/others/panuelo/*.png" />
+    <file src="assets/shaders/texture_replace.fx" />
+    <file src="assets/shaders/pantPanuelo_tint.fx" />
+
+    <file src="assets/props/**/*.dff" />
+    <file src="assets/props/**/*.txd" />
+    <file src="assets/props/**/*.png" />
+    <file src="assets/props/**/*.dds" />
+
+    <file src="assets/txd/checkpoint.txd" />
+    <file src="assets/txd/ADMINCHALECO.txd" />
+    <file src="assets/txd/cadena_bandido.txd" />
+    <file src="assets/txd/cadena_reals.txd" />
+    <file src="assets/txd/cadena_cartier.txd" />
+    <file src="assets/txd/cadena_tuju.txd" />
+    <file src="assets/txd/cadena_lil.txd" />
+    <file src="assets/txd/chain_trululu.txd" />
+    <file src="assets/txd/chaleco.txd" />
+    <file src="assets/txd/chapeu.txd" />
+    <file src="assets/txd/chapeu1.txd" />
+    <file src="assets/txd/gorraMerchNegra.txd" />
+    <file src="assets/txd/javivi_mascara.txd" />
+    <file src="assets/txd/OWNERSCHALECO.txd" />
+    <file src="assets/txd/versace.txd" />
+    <file src="assets/txd/mascara.txd" />
+    <file src="assets/txd/gorra_plana.txd" />
+    <file src="assets/txd/gorra_plana2.txd" />
+    <file src="assets/txd/gorra_plana3.txd" />
+    <file src="assets/txd/gorra_plana4.txd" />
+    <file src="assets/txd/coach1.txd" />
+    <file src="assets/txd/coach2.txd" />
+    <file src="assets/txd/sombrero.txd" />
+    <file src="assets/txd/sombrero_vueltiao.txd" />
+    <file src="assets/txd/gorro.txd" />
+    <file src="assets/txd/gorroazul.txd" />
+    <file src="assets/txd/gorronegro.txd" />
+    <file src="assets/txd/gorra.txd" />
+    <file src="assets/txd/Ciggy1.txd" />
+    <file src="assets/txd/arrow.txd" />
+    <file src="assets/txd/1.txd" />
+    <file src="assets/txd/2.txd" />
+    <file src="assets/txd/3.txd" />
+    <file src="assets/txd/alfombra.txd" />
+    <file src="assets/txd/gabinete.txd" />
+    <file src="assets/txd/maceta.txd" />
+    <file src="assets/txd/prision_ext.txd" />
+    <file src="assets/txd/prision_int.txd" />
+    <file src="assets/txd/puertapd.txd" />
+    <file src="assets/txd/51009.txd" />
+    <file src="assets/txd/bolso.txd" />
+    <file src="assets/txd/bolsolv.txd" />
+    <file src="assets/txd/cadena_kitty.txd" />
+    <file src="assets/txd/chaleco_blanco.txd" />
+    <file src="assets/txd/coronilla.txd" />
+    <file src="assets/txd/gorra_cabello.txd" />
+    <file src="assets/txd/mascara_1.txd" />
+    <file src="assets/txd/mascara_2.txd" />
+    <file src="assets/txd/mochila_astronauta.txd" />
+    <file src="assets/txd/mochila_corazon.txd" />
+    <file src="assets/txd/mochila_dog.txd" />
+    <file src="assets/txd/mochila_kitty.txd" />
+    <file src="assets/txd/mochila_oso.txd" />
+    <file src="assets/txd/mochila_ovni.txd" />
+    <file src="assets/txd/mochila_rick.txd" />
+    <file src="assets/txd/mochila_secret.txd" />
+    <file src="assets/txd/mochila_sharky.txd" />
+    <file src="assets/txd/mochila_street.txd" />
+    <file src="assets/txd/top_2.txd" />
+    <file src="assets/txd/top_3.txd" />
+    <file src="assets/txd/walkie_radio.txd" />
+    <file src="assets/txd/cosasmedicas.txd" />
+    <file src="assets/txd/reloj.txd" />
+    <file src="assets/txd/reloj_1.txd" />
+    <file src="assets/txd/reloj_2.txd" />
+    <file src="assets/txd/aretas.txd" />
+    <file src="assets/txd/aretas_w.txd" />
+    <file src="assets/txd/anillo.txd" />
+    <file src="assets/txd/cubana_manilla.txd" />
+    <file src="assets/txd/PXPISAMU.txd" />
+    <file src="assets/txd/cadena_2.txd" />
+    <file src="assets/txd/prenssa.txd" />
+    <file src="assets/txd/bufanda.txd" />
+    <file src="assets/txd/bufanda_terciada.txd" />
+    <file src="assets/col/1.col" />
+    <file src="assets/col/2.col" />
+    <file src="assets/col/3.col" />
+    <file src="assets/col/alfombra.col" />
+    <file src="assets/col/gabinete.col" />
+    <file src="assets/col/maceta.col" />
+    <file src="assets/col/prision_ext.col" />
+    <file src="assets/col/prision_int.col" />
+    <file src="assets/col/puertapd.col" />
+    <file src="assets/col/51009.col" />
+
+    <!-- assets: fuentes (por si otro script del recurso las usa) -->
+    <file src="assets/fonts/bold.ttf" />
+    <file src="assets/fonts/medium.ttf" />
+    <file src="assets/fonts/regular.ttf" />
+
+    <file src="assets/ui/*.svg" />
+    <file src="assets/ui/*.png" />
+    <file src="assets/icons/*.png" />
+
+    <export function="applyAccessoryVariant" type="client" />
+    <export function="restoreAccessorySlotModel" type="client" />
+    <export function="getAccessoryCurrentVariant" type="client" />
+    <export function="getAccessoryVariantKeys" type="client" />
+    <export function="getPlantWeedModelId" type="client" />
+    <export function="createPlantWeedObject" type="client" />
+    <export function="destroyPlantWeedObject" type="client" />
+    <export function="reloadPlantWeedVariant" type="client" />
+    <export function="createWorldMarkerCheckpointObject" type="client" />
+    <export function="getWorldMarkerCheckpointModelId" type="client" />
+    <export function="getPlantWeedVariantKeys" type="client" />
+    <export function="applyAccessoriesToElement" type="client" />
+    <export function="destroyAccessoriesOnElement" type="client" />
+
+    <export function="getVariantLabel" type="shared" />
+    <export function="setPlayerSyncedAccessory" type="server" />
+    <export function="stashGorraPlanaForBandana" type="server" />
+    <export function="restoreGorraPlanaFromBandana" type="server" />
+    <export function="clearBandanaGorraBackup" type="server" />
+    <export function="persistPlayerAccessories" type="server" />
+    <export function="takePlayerAccessorySnapshot" type="server" />
+    <export function="restorePlayerAccessorySnapshot" type="server" />
+    <export function="clearPlayerAccessories" type="server" />
+    <export function="getPlantWeedModelId" type="server" />
+    <export function="arePlantWeedModelsReady" type="server" />
+    <export function="createPlantWeedObject" type="server" />
+    <export function="destroyPlantWeedObject" type="server" />
+    <export function="getAccessoriesForCharacterID" type="server" />
+
+    <min_mta_version client="1.5.8-1.20716" server="1.5.8-1.20716" />
+</meta>

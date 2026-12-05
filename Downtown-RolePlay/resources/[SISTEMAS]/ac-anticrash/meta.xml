@@ -1,0 +1,31 @@
+<meta>
+    <info author="AC-CLRS" name="ac-anticrash" description="Caja negra anti-crash y protecciones contra abuso de red" version="1.0.0" type="script" />
+    <min_mta_version server="1.6.0" />
+
+    <script src="server.lua" type="server" />
+
+    <settings>
+        <!-- Segundos antes del ultimo latido en los que un jugador que entro se considera sospechoso del crash -->
+        <setting name="*ventana_sospecha" value="120" />
+        <!-- Cuantos crashes debe acumular un serial para ser baneado automaticamente -->
+        <setting name="*strikes_para_ban" value="2" />
+        <!-- Si en el crash solo habia un sospechoso, banearlo directamente (true/false) -->
+        <setting name="*ban_sospechoso_unico" value="true" />
+
+        <!-- Acciones posibles: ban, kick, log -->
+        <setting name="*accion_evento_invalido" value="ban" />
+        <setting name="*accion_spam_eventos" value="kick" />
+        <setting name="*accion_elementdata_grande" value="kick" />
+        <setting name="*accion_elementdata_ajeno" value="log" />
+        <setting name="*accion_spam_comandos" value="kick" />
+
+        <!-- Longitud maxima (caracteres) de un valor de element data enviado por un cliente -->
+        <setting name="*max_elementdata" value="10000" />
+        <!-- Comandos maximos por segundo por jugador -->
+        <setting name="*max_comandos_segundo" value="15" />
+        <!-- Registrar en el log cada evento disparado por clientes (util para encontrar el exploit) -->
+        <setting name="*registrar_eventos_cliente" value="true" />
+        <!-- Dias de ban (0 = permanente) -->
+        <setting name="*dias_ban" value="0" />
+    </settings>
+</meta>

@@ -1,0 +1,7 @@
+<meta>
+    <info author="Colombia Reals" name="crp_franco" type="script" version="1.0.0"
+        description="Comando /franco: francotirador en las manos." />
+    <min_mta_version server="1.5.9-9.11342" client="1.5.9-9.11342" />
+
+    <script src="server.lua" type="server" />
+</meta>

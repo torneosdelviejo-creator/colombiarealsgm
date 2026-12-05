@@ -1,0 +1,4071 @@
+--[[
+
+Copyright (c) 2010 MTA: Paradise
+Copyright (c) 2020 DownTown RolePlay
+Copyright (C) 2016  DownTown County Roleplay
+
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <http://www.gnu.org/licenses/>.
+
+]]
+-- Función para abrir el teléfono desde la tecla
+function abrirTelefonoDesdeTecla(player)
+    if getElementData(player, "muerto") == true then
+        outputChatBox("No puedes usar el telefono mientras estas inconsciente.", player, 255, 0, 0)
+        return
+    end
+
+    -- Buscar el ítem teléfono en el inventario
+    local items = get(player)
+    if not items then
+        outputChatBox("No tienes inventario cargado.", player, 255, 0, 0)
+        return
+    end
+    local telefonoSlot, telefonoItem, telefonoValue
+    for slot, itemData in pairs(items) do
+        if tonumber(itemData.item) == 7 then
+            telefonoSlot = slot
+            telefonoItem = itemData.item
+            telefonoValue = itemData.value
+            break
+        end
+    end
+    if not telefonoItem then
+        outputChatBox("No tienes un teléfono en tu inventario.", player, 255, 0, 0)
+        return
+    end
+    local imei = string.format("%15.0f", telefonoValue)
+    if string.len(imei) ~= 15 then
+        outputChatBox("Este teléfono no está registrado. Compra uno nuevo.", player, 255, 0, 0)
+        return
+    end
+    local con = exports.sql:query_assoc_single("SELECT numero FROM tlf_data WHERE imei = "..imei)
+    if not con then
+        outputChatBox("Este teléfono no está registrado. Compra uno nuevo.", player, 255, 0, 0)
+        return
+    end
+    local numero = tonumber(con.numero)
+    setElementData(player, "numeroTelefono", numero)
+    setElementData(player, "imeiTelefono", imei)
+    if not isTelefonoEncendido(numero) then
+        outputChatBox("Este teléfono estaba apagado, se ha encendido al abrirlo.", player, 0, 255, 0)
+        triggerEvent("onEncenderTelefono", player)
+    end
+    -- Abrir interfaz del teléfono (Phone DX): evento directo servidor->servidor
+    triggerEvent("phone:openForPlayer", root, player)
+    triggerClientEvent(player, "phone:openFromItem", player, numero, imei)
+    exports.chat:me(player, "saca su celular y lo desbloquea")
+    outputChatBox("#FFFFFFEl número de su teléfono es: #00FFFF".. tostring(numero) .."#FFFFFF.\nIMEI: "..tostring(imei)..".", player, 255, 255, 255, true)
+
+end
+
+addEvent("phone:abrirDesdeTecla", true)
+addEventHandler("phone:abrirDesdeTecla", root, function()
+    abrirTelefonoDesdeTecla(source)
+end)
+
+local data = { }
+local dormirT = { }
+local dormirC = { }
+
+local purgaVar = false
+
+local function purgeServerRadioObjects(player)
+	local attachRes = getResourceFromName("crp_attach")
+	if not attachRes or getResourceState(attachRes) ~= "running" then
+		return
+	end
+	if not exports.crp_attach or not exports.crp_attach.getAttacheds then
+		return
+	end
+	local attached = exports.crp_attach:getAttacheds(player)
+	if type(attached) ~= "table" then
+		return
+	end
+	for _, obj in ipairs(attached) do
+		if isElement(obj) and getElementType(obj) == "object" and getElementModel(obj) == 1943 then
+			pcall(function() exports.crp_attach:detach(obj) end)
+			destroyElement(obj)
+		end
+	end
+end
+
+local function setPlayerRadioVisualState(player, active)
+	setElementData(player, "radio:Estado", active == true, true)
+	purgeServerRadioObjects(player)
+	local accRes = getResourceFromName("crp_accesorios")
+	if accRes and getResourceState(accRes) == "running" and exports.crp_accesorios and exports.crp_accesorios.setPlayerSyncedAccessory then
+		if active == true then
+			exports.crp_accesorios:setPlayerSyncedAccessory(player, "walkie_radio", "radio")
+		else
+			exports.crp_accesorios:setPlayerSyncedAccessory(player, "quitar", "radio")
+		end
+	end
+end
+
+local function normalizeRadioFrequency(freq)
+	local n = tonumber(freq)
+	if not n or n < 1 or n > 9999 then
+		return nil
+	end
+	return n
+end
+
+local function isPlayerOnRadioFrequency(player, freq)
+	if not isElement(player) or getElementData(player, "radio:Estado") ~= true then
+		return false
+	end
+	local playerFreq = normalizeRadioFrequency(getElementData(player, "radio:FrecuenciaActiva"))
+	local targetFreq = normalizeRadioFrequency(freq)
+	return playerFreq ~= nil and targetFreq ~= nil and playerFreq == targetFreq
+end
+
+local function refreshRadioRosterForFrequency(freq)
+	local target = normalizeRadioFrequency(freq)
+	if not target then return end
+	for _, p in ipairs(getElementsByType("player")) do
+		if isPlayerOnRadioFrequency(p, target) then
+			triggerClientEvent(p, "voice:radioRosterChanged", p)
+		end
+	end
+end
+
+local function notifyRadioFrequencyJoin(joiner, freq)
+	local target = normalizeRadioFrequency(freq)
+	if not target or not isElement(joiner) then return end
+
+	local listeners = {}
+	for _, p in ipairs(getElementsByType("player")) do
+		if p ~= joiner and isPlayerOnRadioFrequency(p, target) then
+			listeners[#listeners + 1] = p
+		end
+	end
+	if #listeners == 0 then return end
+
+	local res = getResourceFromName("crp_notify")
+	if not res or getResourceState(res) ~= "running" or not exports.crp_notify then
+		return
+	end
+
+	for _, p in ipairs(listeners) do
+		exports.crp_notify:AddInfo(p, "Radio", "Alguien se conecto a tu frecuencia de radio.")
+	end
+end
+
+local function onPlayerJoinRadioFrequency(player, freq)
+	local normalized = normalizeRadioFrequency(freq)
+	if not normalized or not isElement(player) then return false end
+
+	setElementData(player, "radio:FrecuenciaActiva", normalized, true)
+	setPlayerRadioVisualState(player, true)
+	notifyRadioFrequencyJoin(player, normalized)
+	refreshRadioRosterForFrequency(normalized)
+	return true
+end
+
+
+function resetPulgaState()
+	purgaVar = false
+end
+addEventHandler("onCharacterLogin", getRootElement(), resetPulgaState)
+addEventHandler("onPlayerJoin", getRootElement(), resetPulgaState)
+
+function getNearestVehicle(player, maxDist)
+    local x, y, z = getElementPosition(player)
+    local nearest, minDist = nil, maxDist or 5
+    for _, veh in ipairs(getElementsByType("vehicle")) do
+        local vx, vy, vz = getElementPosition(veh)
+        local dist = getDistanceBetweenPoints3D(x, y, z, vx, vy, vz)
+        if dist < minDist then
+            nearest = veh
+            minDist = dist
+        end
+    end
+    return nearest
+end
+
+
+local isArmaPolicia =
+{
+    [ 3 ] = true,
+	[ 24 ] = true,
+	[ 25 ] = true,
+	[ 29 ] = true,
+	[ 31 ] = true,
+}
+
+local repairingVehicles = {}
+local isArmaBalas =
+{
+    [ 22 ] = true,
+    [ 23 ] = true,
+	[ 24 ] = true,
+	[ 25 ] = true,
+	[ 26 ] = true,
+	[ 27 ] = true,
+	[ 28 ] = true,
+	[ 29 ] = true,
+	[ 32 ] = true,
+	[ 30 ] = true,
+	[ 31 ] = true,
+	[ 33 ] = true,
+	[ 34 ] = true,
+}
+
+local balasCargador =
+{
+    [ 22 ] = 12,
+    [ 23 ] = 12,
+	[ 24 ] = 7,
+	[ 25 ] = 1,
+	[ 26 ] = 2,
+	[ 27 ] = 4,
+	[ 28 ] = 50,
+	[ 29 ] = 45,
+	[ 32 ] = 50,
+	[ 30 ] = 30,
+	[ 31 ] = 30,
+	[ 33 ] = 1,
+	[ 34 ] = 1,
+}
+
+local ultimaArmaDisparada = {}
+local ultimoAutoRecTick = {}
+local AUTO_REC_COOLDOWN_MS = 2500
+
+addEventHandler("onPlayerWeaponFire", root, function(weapon)
+	if isArmaBalas[weapon] then
+		ultimaArmaDisparada[source] = weapon
+	end
+end)
+
+addEventHandler("onPlayerQuit", root, function()
+	ultimaArmaDisparada[source] = nil
+end)
+
+-- Rescate si el cliente detecta 0 balas (no debería ocurrir con el bloqueo a ≤1 en cliente).
+function devolverArmaCon1Bala(weapon)
+	local player = client
+	if (not player or not isElement(player)) and source and getElementType(source) == "player" then
+		player = source
+	end
+	if not isElement(player) or getElementType(player) ~= "player" then
+		return
+	end
+	local w = tonumber(weapon)
+	if not w or w < 1 then
+		return
+	end
+	local slot = getSlotFromWeapon(w)
+	giveWeapon(player, w, 1)
+	if slot then
+		setPedWeaponSlot(player, slot)
+	end
+end
+addEvent("devolverArma1Bala", true)
+addEventHandler("devolverArma1Bala", getRootElement(), devolverArmaCon1Bala)
+
+-- Auto-recarga al quedar en 1 bala (misma lógica que /rec).
+addEvent("items:autoRecargar", true)
+addEventHandler("items:autoRecargar", root, function(weaponID)
+	local player = client
+	if not isElement(player) or getElementType(player) ~= "player" then
+		return
+	end
+
+	local w = tonumber(weaponID) or getPedWeapon(player)
+	if not w or w == 0 or not isArmaBalas[w] then
+		return
+	end
+
+	local now = getTickCount()
+	if ultimoAutoRecTick[player] and (now - ultimoAutoRecTick[player]) < AUTO_REC_COOLDOWN_MS then
+		return
+	end
+
+	local slot = getSlotFromWeapon(w)
+	local total = (slot and getPedTotalAmmo(player, slot)) or 0
+	if total > 1 then
+		return
+	end
+
+	-- Evitar spam: solo auto-recargar si el jugador tiene el cargador correspondiente.
+	-- Si no lo tiene, no mostramos mensajes (a diferencia de /rec).
+	local _, cargadorSlot = has(player, 43, w)
+	if not cargadorSlot then
+		ultimoAutoRecTick[player] = now
+		return
+	end
+
+	ultimoAutoRecTick[player] = now
+
+	-- Ejecuta la recarga estándar (consume cargador si existe).
+	utilizarCargador(player)
+end)
+
+function isTelefonoEncendido(numero)
+	if numero then
+		local consulta = exports.sql:query_assoc_single("SELECT `apagado` FROM `tlf_data` WHERE `numero` = "..tostring(numero).." AND `estado` = 0")
+		if consulta then
+			if tonumber(consulta.apagado) == 0 then
+				return true
+			else
+				return false
+			end
+		else
+			return false
+		end
+	end
+end
+local function notify( element, to )
+	if data[ element ] then
+		if to then
+			to = { [ to ] = true }
+		else
+			to = data[ element ].subscribers
+		end
+		local items = data[ element ].items
+		for value in pairs( to ) do
+			triggerClientEvent( value, "syncItems", value, items )
+		end
+	else
+		triggerClientEvent( to, "syncItems", to )
+	end
+end
+
+local function clampNeedValue(value)
+	value = tonumber(value) or 100
+	if value < 0 then return 0 end
+	if value > 100 then return 100 end
+	return value
+end
+
+local function syncVestState(player, equipped)
+	if not isElement(player) then
+		return
+	end
+	local on = equipped == true
+	setElementData(player, "Chaleco", on)
+	setElementData(player, "bulletproof", on)
+end
+
+local function clearVestState(player)
+	syncVestState(player, false)
+end
+
+local function adjustNeedPair(player, primaryKey, legacyKey, delta)
+	if not isElement(player) then return end
+	local current = tonumber(getElementData(player, primaryKey))
+		or tonumber(getElementData(player, legacyKey))
+		or 100
+	local newValue = clampNeedValue(current + (tonumber(delta) or 0))
+	setElementData(player, primaryKey, newValue)
+	setElementData(player, legacyKey, newValue)
+	return newValue
+end
+
+addEvent("items:adjustCansancio", true)
+addEventHandler("items:adjustCansancio", root, function(delta)
+	if not client or not isElement(client) or client ~= source then return end
+	delta = tonumber(delta) or 0
+	if delta > 20 or delta < -80 then
+		outputDebugString("[items] adjustCansancio delta sospechoso de " .. getPlayerName(client) .. ": " .. tostring(delta), 2)
+		return
+	end
+	local current = tonumber(getElementData(client, "cansancio")) or 100
+	setElementData(client, "cansancio", clampNeedValue(current + delta))
+end)
+
+addEvent("shield:finishCharging", true)
+addEventHandler("shield:finishCharging", root, function(targetArmor)
+	if not client or not isElement(client) or client ~= source then
+		return
+	end
+	if not getElementData(client, "using_shield") then
+		return
+	end
+
+	local current = getPedArmor(client)
+	local wanted = math.floor(math.min(100, math.max(0, tonumber(targetArmor) or current)))
+	if wanted > current + 55 then
+		outputDebugString("[items] shield:finishCharging sospechoso de " .. getPlayerName(client), 2)
+		setElementData(client, "using_shield", false)
+		return
+	end
+
+	setPedArmor(client, wanted)
+	setElementData(client, "using_shield", false)
+	if wanted >= 1 then
+		syncVestState(client, true)
+	else
+		clearVestState(client)
+	end
+end)
+
+local function getID( element )
+	if getElementType( element ) == "player" then
+		return exports.players:getCharacterID( element )
+	end
+end
+
+function load( element, force )
+	if isElement( element ) then
+		local elementID = getID( element )
+		if elementID then
+			if force or not data[ element ] or data[ element ].id ~= elementID then
+				data[ element ] = {
+					['items'] = { },
+					['subscribers'] = { },
+					id = elementID
+				}
+				local i = exports.sql:query_assoc( "SELECT `index`, item, value, value2, name FROM items WHERE owner = " .. elementID .. " ORDER BY `index` ASC" )
+				for key, value in ipairs( i ) do
+					table.insert( data[ element ].items, value )
+				end
+				if getElementType( element ) == "player" then
+					data[ element ].subscribers[ element ] = true
+					notify( element, element )
+					triggerEvent("onCheckRelojYMochila", element)
+				end
+				return true
+			end
+			return true
+		end
+		return false, "Element has no unique ID"
+	end
+	return false, tostring( element ) .. " is no element"
+end
+
+local function subscribe( element, to )
+	if load( to ) then
+		data[ to ].subscribers[ element ] = true
+		return true
+	end
+	return false, "Unable to load element"
+end
+
+function get( element )
+	if load( element ) then
+		return data[ element ].items
+	end
+end
+ 
+local function formatGiveValue(item, val)
+	if tonumber(item) == 7 then
+		return string.format("%13.0f", val)
+	end
+	return val
+end
+
+local function appendGiveRow(element, item, value, name, value2, transferFromItemIndex)
+	if item == 12 and not value2 then
+		value2 = value.index or value
+	end
+
+	local row = {
+		index = value.index,
+		item = item,
+		value = value.storedValue,
+		value2 = value2,
+		name = name,
+	}
+	table.insert(data[element].items, row)
+
+	if value2 then
+		exports.sql:query_free("UPDATE items SET value2 = " .. tonumber(value2) .. " WHERE `index` = " .. row.index)
+	end
+
+	if item == 178 then
+		local albumRes = getResourceFromName("album_clrs")
+		if albumRes and getResourceState(albumRes) == "running" then
+			local characterId = exports.players:getCharacterID(element)
+			local fromIndex = tonumber(transferFromItemIndex)
+			if fromIndex and characterId then
+				exports.album_clrs:transferAlbumItem(fromIndex, row.index, characterId)
+			else
+				exports.album_clrs:registerAlbum(element, row.index)
+			end
+		end
+	end
+
+	return true
+end
+
+local function insertGiveRows(element, item, val, name, value2, transferFromItemIndex, count)
+	count = math.max(1, tonumber(count) or 1)
+	if not load(element) then
+		return false, "Unable to load element"
+	end
+	if type(item) ~= "number" or (type(val) ~= "number" and type(val) ~= "string") then
+		return false, "Invalid Parameters"
+	end
+
+	local name2 = "NULL"
+	if name then
+		name2 = "'" .. exports.sql:escape_string(tostring(name)) .. "'"
+	else
+		name = tostring(exports.items:getName(item))
+	end
+
+	local storedValue = formatGiveValue(item, val)
+	local ownerId = getID(element)
+
+	if count == 1 then
+		local index, error = exports.sql:query_insertid(
+			"INSERT INTO items (owner, item, value, name) VALUES (" .. ownerId .. ", " .. item .. ", '%s', " .. name2 .. ")",
+			storedValue
+		)
+		if error then
+			outputDebugString(error)
+		end
+		if not index then
+			return false, "MySQL Query failed"
+		end
+		appendGiveRow(element, item, { index = index, storedValue = storedValue }, name, value2, transferFromItemIndex)
+		return true
+	end
+
+	local valueSql = exports.sql:escape_string(tostring(storedValue))
+	local parts = {}
+	for _ = 1, count do
+		table.insert(parts, string.format("(%d, %d, '%s', %s)", ownerId, item, valueSql, name2))
+	end
+
+	local firstIndex, error = exports.sql:query_insertid(
+		"INSERT INTO items (owner, item, value, name) VALUES " .. table.concat(parts, ", ")
+	)
+	if error then
+		outputDebugString(error)
+	end
+	if not firstIndex then
+		return false, "MySQL Query failed"
+	end
+
+	for offset = 0, count - 1 do
+		local rowValue2 = value2
+		if item == 12 and not rowValue2 then
+			rowValue2 = firstIndex + offset
+		end
+		appendGiveRow(
+			element,
+			item,
+			{ index = firstIndex + offset, storedValue = storedValue },
+			name,
+			rowValue2,
+			transferFromItemIndex
+		)
+	end
+
+	return true
+end
+
+function give(element, item, val, name, value2, transferFromItemIndex)
+	local ok, err = insertGiveRows(element, item, val, name, value2, transferFromItemIndex, 1)
+	if not ok then
+		return false, err
+	end
+
+	notify(element)
+	if isDineroSucioItemId(item) then
+		setTimer(function(p)
+			if isElement(p) then
+				mergeAllDineroSucioForPlayer(p, true)
+			end
+		end, 80, 1, element)
+	end
+	return true
+end
+
+-- Entrega varios stacks sin sincronizar el inventario en cada unidad (evita lag).
+function giveMany(element, batch)
+	if type(batch) ~= "table" or #batch == 0 then
+		return false, "Batch vacio"
+	end
+	if not load(element) then
+		return false, "Unable to load element"
+	end
+
+	local mergeDinero = false
+	for _, entry in ipairs(batch) do
+		local item = tonumber(entry.item or entry.itemID)
+		local count = math.max(1, tonumber(entry.count or entry.qty) or 1)
+		local val = entry.val
+		if val == nil then
+			val = entry.value
+		end
+		if val == nil and entry.weaponID ~= nil then
+			val = entry.weaponID
+		end
+		if val == nil then
+			val = 1
+		end
+
+		local ok, err = insertGiveRows(
+			element,
+			item,
+			val,
+			entry.name,
+			entry.value2 or entry.ammo or entry.balas,
+			entry.transferFromItemIndex,
+			count
+		)
+		if not ok then
+			notify(element)
+			return false, err
+		end
+		if isDineroSucioItemId(item) then
+			mergeDinero = true
+		end
+	end
+
+	notify(element)
+	if mergeDinero then
+		setTimer(function(p)
+			if isElement(p) then
+				mergeAllDineroSucioForPlayer(p, true)
+			end
+		end, 80, 1, element)
+	end
+	return true
+end
+
+function take( element, slot )
+	if load( element ) then
+		if data[ element ].items[ slot ] then
+			local success, error = exports.sql:query_free( "DELETE FROM items WHERE `index` = " .. data[ element ].items[ slot ].index )
+			if success then
+				table.remove( data[ element ].items, slot )
+				notify( element )
+				return true
+			end
+			return false, "MySQL Query failed"
+		end
+		return false, "No such slot exists"
+	end
+	return false, "Unable to load element"
+end
+
+
+function take2( element, item, value, onlyOne )
+	if load( element ) then
+		local success = false
+		for key, v in ipairs( get(element) ) do
+			if v.item == item and v.value == value then
+				if onlyOne and success then
+					    iprint('this case')
+					return success
+
+				else
+					take(element, key) 
+					success = true
+					iprint('NO this case')
+				end
+			end
+		end
+		return success
+	end	
+end
+
+
+function count(element, itemID)
+    if not load(element) then return 0 end
+
+    local cantidad = 0
+    for _, v in ipairs(get(element)) do
+        if v.item == itemID then
+            cantidad = cantidad + 1
+        end
+    end
+    return cantidad
+end
+
+
+function take3(element, item)
+	if load( element ) then
+		for key, v in ipairs( get(element) ) do
+			if v.item == item then
+				take(element, key)
+				take3(element, item)
+			end
+		end
+	end	
+end
+
+function hasPhone( element, item, value, name )
+	-- we need a base to work on
+	if load( element ) then
+		-- at least the item is needed
+		if type( item ) == 'number' then
+			-- check if he has it
+			for key, v in ipairs( data[ element ].items ) do
+				if v.item == item and ( not value or string.format("%13.0f",v.value) == string.format("%13.0f",value) ) and ( not name or v.name == name ) then
+					return true, key, v
+				end
+			end
+			return false -- nope, no error either
+		end
+		return false, "Invalid Parameters"
+	end
+	return false, "Unable to load element"
+end
+
+function has( element, item, value, name )
+	-- we need a base to work on
+	if load( element ) then
+		-- at least the item is needed
+		if type( item ) == 'number' then
+			-- check if he has it
+			for key, v in ipairs( data[ element ].items ) do
+				if v.item == item and ( not value or v.value == value ) and ( not name or v.name == name ) then
+					return true, key, v
+				end
+			end
+			return false -- nope, no error either
+		end
+		return false, "Invalid Parameters"
+	end
+	return false, "Unable to load element"
+end
+
+
+function HasItem(element, item, value, name, amount)
+	if not load(element) then
+		return false, "Unable to load element"
+	end
+	local count = 0
+	for key, v in ipairs(data[element].items) do
+		if v.item == item and (not value or v.value == value) and (not name or v.name == name) then
+			count = count + 1
+		end
+	end
+	if count < amount then
+		return false, amount - count
+	end
+	return true, count
+end
+
+function has2( element, item, value, amount )
+	if load( element ) then
+		local count = 0
+		for key, v in ipairs( data[ element ].items ) do
+			if v.item == item and ( not value or v.value == value ) then
+				count = count + 1
+			end
+		end
+		if count >= amount then
+			return true, count
+		end
+		return false, count
+	end
+	return false, "Unable to load element"
+end
+
+function unload( element )
+	if data[ element ] then
+		data[ element ].items = nil
+		notify( element )
+		data[ element ] = nil
+		return true
+	end
+	return false, "Element has no loaded items"
+end
+
+local function unsubscribe( element, from )
+	if from then
+		if load( from ) then
+			data[ from ].subscribers[ element ] = nil
+		end
+		return true
+	else
+		for key, value in pairs( data ) do
+			if value.subscribers[ element ] then
+				value.subscribers[ element ] = nil
+			end
+		end
+	end
+end
+
+addEventHandler( "onElementDestroy", root,
+	function( )
+		unload( source )
+	end
+)
+
+addEventHandler( "onPlayerQuit", root,
+	function( )
+		unload( source )
+		unsubscribe( source )
+	end
+)
+local SPEED_ITEM_ID = 140
+local SPEED_DURATION = 15000 -- 15 segundos
+local SPEED_COOLDOWN = 300000 -- 5 minutos
+local SPEED_MULTIPLIER = 1.5
+
+addEventHandler( "onCharacterLogin", root,
+	function( )
+		removeElementData(source, "mascara")
+		load( source, true )
+	end
+)
+
+addEventHandler( "onCharacterLogout", root,
+	function( )
+		unload( source )
+		unsubscribe( source )
+	end
+)
+
+addEvent( "loadItems", true )
+addEventHandler( "loadItems", root,
+	function( )
+		if source == client then
+			if exports.players:isLoggedIn( source ) then
+				load( source, true )
+			end
+		end
+	end
+)
+
+
+addEventHandler( "onResourceStart", resourceRoot,
+	function( )
+		-- Realizar ajustes --
+		for k, v in pairs(balasCargador) do
+			setWeaponProperty(k, "pro", "maximum_clip_ammo", v+1)
+			setWeaponProperty(k, "std", "maximum_clip_ammo", v+1)
+			setWeaponProperty(k, "poor", "maximum_clip_ammo", v+1)
+		end
+	end
+)
+
+
+timer = {}
+mochila = {}
+
+timer2 = {}
+casco = {}
+_toys = {}
+local PARSE_NAMES = {
+	basic = "básico",
+	medium = "medio",
+	pro = "profesional",
+}
+
+
+
+setTimer(
+	function()
+		for i,v in pairs(_toys) do
+			for player, av in pairs(v) do
+				if isElement(av[1]) then
+					if getElementDimension( player ) ~= getElementDimension( av[1] ) then
+						--setElementDimension( av[1], getElementDimension( player ))
+					end
+					if getElementInterior( player ) ~= getElementInterior( av[1] ) then
+						--setElementInterior( av[1], getElementInterior( player ))
+					end
+				end
+			end
+		end
+	end,
+100,0)
+
+addEventHandler('onCharacterLogout', root,
+	function()
+		for i,v in pairs(_toys) do
+			for player, av in pairs(v) do
+				if isElement(av[1]) then
+					if player == source then
+						destroyElement( av[1] )
+					end
+				end
+			end
+		end
+	end
+)
+
+
+
+addEvent( "items:use", true )
+addEventHandler( "items:use", root,
+	function( slot )
+		-- source == client falla en algunos builds (client nil); el evento ya es trusted desde cliente.
+		if isElement(source) and getElementType(source) == "player" then
+			outputDebugString("[items] items:use called by "..tostring(getPlayerName(source)).." (slot:"..tostring(slot)..")")
+			if exports.players:isLoggedIn( source ) then
+				local item = get( source )[ slot ]
+				if item then
+					local id = item.item
+					local index = item.index
+					local value = item.value
+					local value2 = item.value2
+					local name = item.name or getName( id )
+					if getElementData(source, "jailed") then
+						if not string.find(name, "Prision") then
+							outputChatBox("No puedes usar este item ahora.", source, 255, 0, 0)
+							return
+						end
+					else
+						if string.find(name, "Prision") then
+							outputChatBox("Este item es de prisión. No puedes usarlo.", source, 255, 0, 0)
+							take( source, slot )
+							return
+						end
+					end
+					if id == 1 then
+						local vehicle = exports.vehicles:getVehicle( tonumber(value) )
+						if vehicle then
+							if getPedOccupiedVehicle(source) and getPedOccupiedVehicle(source) == vehicle and getVehicleType(vehicle) == "Bike" then
+								outputChatBox("Has intentado bugear el sistema de cierre, intentando cerrar una moto estando subido a ella. Incidente reportado.", source, 255, 0, 0)
+								exports.logsic:addLogMessage("bugs", "El jugador " .. getPlayerName(source) .. " ha intentado bugear el sistema de cierre de vehículos #3 Cerrar una moto estando subida a ella desde el inventario.")
+								return
+							end
+							local x, y, z = getElementPosition( source )
+							if getElementDimension( source ) == getElementDimension( vehicle ) and getDistanceBetweenPoints3D( x, y, z, getElementPosition( vehicle ) ) < 20 then
+							    setPedAnimation( source, "ghands", "gsign3lh" )
+								exports.vehicles:toggleLock( source, vehicle )
+								triggerClientEvent("onSonidoMando", source, x, y, z)
+								setVehicleOverrideLights(vehicle, 2)
+							else
+								outputChatBox( "(( Este vehiculo está muy lejos. ))", source, 255, 0, 0 )
+							end
+						else
+							outputChatBox( "(( Este vehiculo no existe o está inactivo. Usa /misvehs para más info. ))", source, 255, 0, 0 )
+						end
+					elseif id == 2 then
+						local interior = exports.interiors:getInterior( value )
+						if interior then
+							local dimension = getElementDimension( source )
+							local x, y, z = getElementPosition( source )
+							if dimension == getElementDimension( interior.inside ) and getDistanceBetweenPoints3D( x, y, z, getElementPosition( interior.inside ) ) < 5 then
+								exports.interiors:toggleLock( source, interior.inside )
+							elseif dimension == getElementDimension( interior.outside ) and getDistanceBetweenPoints3D( x, y, z, getElementPosition( interior.outside ) ) < 5 then
+								exports.interiors:toggleLock( source, interior.outside )
+							else
+								outputChatBox( "(( Este interior está muy lejos. ))", source, 255, 0, 0 )
+							end
+						else
+							outputChatBox( "(( Este interior no existe. ))", source, 255, 0, 0 )
+						end
+					elseif id == 3 then
+						take( source, slot ) 
+						exports.chat:me( source, "se come un/a "..name..".")
+						if getElementData(source, "hambre") < 100 then
+							setElementData( source, "hambre", getElementData( source, "hambre" ) + math.random(5, 10) )
+						end
+					    local gordura = getPedStat(source, 21)
+						if gordura < 1000 then
+							triggerEvent ("onGestionarPeso",source,21,gordura+1) 
+						end
+						if not getElementData(source, "muerto") then
+							setPedAnimation( source, "food", "eat_burger", 3000, false, false, false)
+						end
+					elseif id == 134 then
+						take( source, slot ) 
+						exports.chat:me( source, "se come un/a "..name..".")
+						if getElementData(source, "hambre") < 100 then
+							setElementData( source, "hambre", getElementData( source, "hambre" ) + math.random(5, 10) )
+						end
+					    local gordura = getPedStat(source, 21)
+						if gordura < 1000 then
+							triggerEvent ("onGestionarPeso",source,21,gordura+1) 
+						end
+						if not getElementData(source, "muerto") then
+							setPedAnimation( source, "food", "eat_burger", 3000, false, false, false)
+						end
+					elseif id == 135 then
+						take( source, slot ) 
+						exports.chat:me( source, "se come un/a "..name..".")
+						if getElementData(source, "hambre") < 100 then
+							setElementData( source, "hambre", getElementData( source, "hambre" ) + math.random(5, 10) )
+						end
+					    local gordura = getPedStat(source, 21)
+						if gordura < 1000 then
+							triggerEvent ("onGestionarPeso",source,21,gordura+1) 
+						end
+						if not getElementData(source, "muerto") then
+							setPedAnimation( source, "food", "eat_burger", 3000, false, false, false)
+						end
+					elseif id == 4 then
+						take( source, slot )
+						exports.chat:me( source, "coge un/a " .. name .. " y se lo bebe." )
+						if getElementData(source, "sed") < 100 then
+							setElementData( source, "sed", getElementData( source, "sed" ) + math.random(5, 10) )
+						end
+						if value == 1001 then
+							outputChatBox("Al ser café, has recuperado parte de tu cansancio.", source, 0, 255, 0)
+							if getElementData(source, "cansancio") < 60 then
+								setElementData( source, "cansancio", getElementData( source, "cansancio" ) + math.random(5, 10) )
+							end
+						end
+						if not getElementData(source, "muerto") then
+							setPedAnimation( source, "BAR", "dnk_stndm_loop", 3000, false, false, false)
+						end
+					elseif id == 5 then -- Skin, ropa
+						outputChatBox("En el nuevo sistema, las SKIN están desactivadas. Disculpe las molestias.", source, 255, 0, 0)
+						take( source, slot )
+					elseif id == 6 then -- Tarjeta antigua
+						take ( source, slot )
+						outputChatBox("Este item está obsoleto.", source, 255, 0, 0)
+					elseif id == 7 then
+						local imei = string.format("%13.0f",value)
+						if string.len(imei) ~= 15 then outputChatBox("Este teléfono no está registrado. Compra uno nuevo.", source, 255, 0, 0) return end
+						local con = exports.sql:query_assoc_single("SELECT `numero` FROM `tlf_data` WHERE `imei` = "..imei)
+						if not con then outputChatBox("Este teléfono no está registrado. Compra uno nuevo.", source, 255, 0, 0) return end
+						setElementData( source, "numeroTelefono", tonumber(con.numero) )
+						setElementData( source, "imeiTelefono", imei )
+						if not isTelefonoEncendido(tonumber(con.numero)) then
+							outputChatBox("Este teléfono estaba apagado, se ha encendido al darle click.", source, 0, 255, 0)
+							triggerEvent("onEncenderTelefono", source)
+						end
+						triggerEvent("phone:openForPlayer", root, source)
+						triggerClientEvent( source, "onAbrirTelefono", source )
+						exports.chat:me(source, "saca su celular y lo desbloquea")
+						outputChatBox( "Nº de teléfono: " .. tostring(con.numero) .. ". IMEI: "..tostring(imei)..".", source, 255, 255, 255 )
+					elseif id == 8 then
+						if exports.players:isValidLanguage( value ) then
+							local learned, error = exports.players:learnLanguage( source, value )
+							if learned then
+								take( source, slot )
+								outputChatBox( "Has aprendido lo basico de " .. exports.players:getLanguageName( value ) .. ".", source, 0, 255, 0 )
+							elseif error == 1 then
+								outputChatBox( "Idioma invalido - " .. value .. ".", source, 255, 0, 0 )
+							elseif error == 2 then
+								outputChatBox( "Ya estas hablando " .. exports.players:getLanguageName( value ) .. ".", source, 255, 0, 0 )
+							elseif error == 3 then
+								outputChatBox( "No puedes aprender mas idiomas.", source, 255, 0, 0 )
+							else
+								outputChatBox( "MySQL-Error.", source, 255, 0, 0 )
+							end
+						else
+							outputChatBox( "Invalid Language code - " .. value .. ".", source, 255, 0, 0 )
+						end
+					elseif id == 123 then
+						local t = fromJSON(value)
+						_toys[t[2]] = _toys[t[2]] or {}
+						_toys[t[2]][source] = _toys[t[2]][source] or {}
+
+						local check = true
+
+						if isElement(_toys[t[2]][source][1]) then
+							exports.bone_attach:detachElementFromBone(_toys[t[2]][source][1])
+							destroyElement(_toys[t[2]][source][1])
+
+							if _toys[t[2]][source][2] == t[1] then
+								check = false
+								exports.chat:me(source, 'se quita su '..name:sub(1, #name-2))
+							end
+						end
+
+						if check then
+							_toys[t[2]][source][1] = createObject(t[1], getElementPosition( source ))
+							_toys[t[2]][source][2] = t[1]
+							setObjectScale(_toys[t[2]][source][1], (t[9] or 1))
+							setElementCollisionsEnabled( _toys[t[2]][source][1], false )
+
+							setTimer(
+								function(t, player)
+									exports.bone_attach:attachElementToBone(_toys[t[2]][player][1], player, 1, t[3], t[4], t[5], t[6], t[7], t[8])
+								end,
+							100,1, t, source)
+
+							exports.chat:me(source, 'se coloca un/a '..name:sub(1, #name-2))
+						end
+					elseif id == 9 then
+					    local h, m = getTime()
+						exports.chat:me( source, "mira la hora en su reloj." )
+						exports.chat:ame( source, "Reloj", "El reloj marca las "..h..":"..m.."")
+					elseif id == 10 then
+						take( source, slot )
+						if getElementData(source, "sed") < 100 then
+							setElementData( source, "sed", getElementData( source, "sed" ) + 10 )
+						end
+						exports.chat:me( source, "coge un/a " .. name .. " y se lo bebe." )
+						if not getElementData(source, "muerto") then
+							setPedAnimation( source, "BAR", "dnk_stndm_loop", 3000, false, false, false)
+						end
+						if not getElementData( source, "alcohol" ) then setElementData(source, "alcohol", 0) end
+						local alcohol = tonumber(getElementData( source, "alcohol" ))
+						if value == 15 then
+							if alcohol > 12 then
+								setElementData ( source, "alcohol", alcohol + 5 )
+								exports.chat:me( source, "se tambalea de un lado a otro por la borrachera." )
+							elseif alcohol > 0 then
+								setElementData ( source, "alcohol", alcohol + 5 )
+							else 
+								setElementData ( source, "alcohol", 5 )
+							end
+						elseif value == 20 then
+							if alcohol > 12 then
+								setElementData ( source, "alcohol", alcohol + 7 )
+								exports.chat:me( source, "se tambalea de un lado a otro por la borrachera." )
+							elseif alcohol > 0 then
+								setElementData ( source, "alcohol", alcohol + 7 )
+							else 
+								setElementData ( source, "alcohol", 7 )
+							end
+						elseif value == 30 then
+							if alcohol > 12 then
+								setElementData ( source, "alcohol", alcohol + 8 )
+								exports.chat:me( source, "se tambalea de un lado a otro por la borrachera." )
+							elseif alcohol > 0 then
+								setElementData ( source, "alcohol", alcohol + 8 )
+							else 
+								setElementData ( source, "alcohol", 8 )
+							end
+						elseif value == 80 or value == 90 or value == 50 then
+							if alcohol > 12 then
+								setElementData ( source, "alcohol", alcohol + 10 )
+								exports.chat:me( source, "se tambalea de un lado a otro por la borrachera." )
+							elseif alcohol > 0 then
+								setElementData ( source, "alcohol", alcohol + 10 )
+							else 
+								setElementData ( source, "alcohol", 10 )
+							end
+						end
+					elseif id == 11 then
+						if type( value ) == "number" and value ~= 1008 then
+							if isElement (casco [source]) or getElementData ( source, "Cascos" ) == 1 then		
+								exports.chat:me( source, "se quita el casco." )
+								removeElementData ( source, "Cascos" )
+								if isElement(casco [source]) then destroyElement (casco [source]) end
+							else				
+								createHelmet(source,value)
+							end
+                        end
+					elseif id == 12 then 
+						outputDebugString(string.format("[items] items:use mochila: source=%s slot=%s id=%s value=%s value2=%s index=%s",
+							tostring(isElement(source) and getPlayerName(source) or source),
+							tostring(slot),
+							tostring(id),
+							tostring(value),
+							tostring(value2),
+							tostring(index)
+						))
+						if not value2 or tonumber(value) < 5 then
+							outputChatBox("¡Ups! Esta mochila es antigua. Ya te la hemos cambiado por una nueva; haz click en ella para usarla.", source, 255, 0, 0)
+							if tonumber(value) < 5 then
+								give(source, 12, tonumber(value)+2080, name, index)
+							else
+								give(source, 12, value, name, index)
+							end
+							take(source, slot)
+							return
+						end
+						local count = 0
+						for k, v in ipairs(get(source)) do
+							if v.item == 12 then
+								count = count + 1
+							end
+						end
+						if count > 1 then outputChatBox("¡Ups! Sólo puedes tener 1 mochila en tu inventario. Borra todas menos 1.", source, 255, 0, 0) return end
+						local sql = exports.sql:query_assoc("SELECT `index`, item, value, value2, name FROM items_mochilas WHERE mochilaID = "..value2)
+						outputDebugString(string.format("[items] onAbrirMochila server: mochilaID=%s, filas=%s", tostring(value2), tostring(sql and #sql or "nil")))
+						setElementData(source, "mochilaID", value2)
+						setElementData(source, "mochilaModel", value)
+						triggerClientEvent(source, "onAbrirMochila", source, value2, 1, sql)
+						if not getElementData ( source, "Bags" ) then
+							setElementData ( source, "Bags", true )
+							setElementData ( source, "BagsModel", tonumber(value))
+							local x,y,z = getElementPosition (source)
+							local dim = getElementDimension (source)
+							local int = getElementInterior (source)
+							if isElement (mochila [source]) then destroyElement (mochila [source]) end						 
+							mochila [source] = createObject ( value, x, y, z )
+							setElementDimension ( mochila [source], dim )
+							setElementInterior ( mochila [source], int )
+							if tonumber(value) == 2081 then
+								exports.bone_attach:attachElementToBone(mochila [source],source,3,0,-0.2,0,90,0,0)
+							elseif tonumber(value) == 2082 then
+								exports.bone_attach:attachElementToBone(mochila [source],source,3,0,0,-0.15,0,0,180)
+							elseif tonumber(value) == 2083 then
+								exports.bone_attach:attachElementToBone(mochila [source],source,3,0,0,-0.2,0,0,180)
+							elseif tonumber(value) == 2084 then
+								exports.bone_attach:attachElementToBone(mochila [source],source,3,0,-0.005,-0.18,0,0,90) 
+							end
+						end
+					elseif id == 13 then
+						take(source, slot)
+						triggerClientEvent ( "items:copy", source )
+					elseif id == 14 then
+					    exports.chat:me( source, "abre su caja de cigarrillos." )
+				     	take( source, slot )
+					    give(source, 15, 20 )
+                        outputChatBox("Tienes 20 cigarrillos, cada vez que clickees en el se gastará uno.", source, 0, 255, 0)
+					elseif id == 15 then
+						if has(source, 26) then
+							if getElementData(source, "mechero") == true then
+								local value = tonumber(value)
+								if value >= 1 then
+									local value2 = value-1
+									local value2 = tonumber(value2)
+									outputChatBox("Estás fumando un cigarrillo, te quedan "..value2..".", source, 0, 255, 0)
+									triggerEvent("onFumarCigarro", source, source)
+									setElementData(source, "mechero", false)
+									take(source, slot)
+									give(source, 15, value2)
+								else
+									outputChatBox("Has gastado tus cigarrillos.", source, 255, 0, 0)
+									take(source, slot)
+								end
+							else
+								outputChatBox("Primero saca el mechero y enciendelo", source, 255, 0, 0)
+							end
+						else
+							exports.chat:me(source, "rebusca en su bolsillo pero no encuentra un mechero.")
+							outputChatBox("No tienes un mechero con el que encender el cigarro.", source, 255, 0, 0)
+						end
+					elseif id == 58 then
+						-- Cigarrillo Electronico: equipar/desequipar vape en mano (toggle)
+						triggerEvent("vape:toggleEquip", root, source)
+						return
+					elseif id == 145 then
+						-- Gorra Blessed W Merch (caps_wmerch) — id 145 en item_list (no confundir con 142 Silvadora)
+						triggerClientEvent(source, "caps_wmerch:useItemEquip", source, "cap2_alt")
+						return
+					elseif id == 146 then
+						triggerClientEvent(source, "caps_wmerch:useItemEquip", source, "cap1_alt")
+						return
+					elseif id == 147 then
+						triggerClientEvent(source, "caps_wmerch:useItemEquip", source, "cap_420")
+						return
+					elseif id == 158 then
+						-- Cadenas (item 158): value 1 = normal, value 2 = bandido
+						local chainValue = tonumber(value) or 1
+						local chainKey = (chainValue == 2) and "cadena_bandido" or "cadena"
+						triggerClientEvent(source, "accesorios:equipFromItem", source, chainKey)
+						return
+					elseif id == 159 then
+						triggerClientEvent(source, "accesorios:equipFromItem", source, "reloj_richar")
+						return
+					elseif id == 160 then
+						triggerClientEvent(source, "accesorios:equipFromItem", source, "gorro_vans")
+						return
+					elseif id == 161 then
+						triggerClientEvent(source, "accesorios:equipFromItem", source, "gorro_nike")
+						return
+					elseif id == 162 then
+						triggerClientEvent(source, "accesorios:equipFromItem", source, "javivi_mascara")
+						return
+					elseif id == 163 then
+						triggerClientEvent(source, "accesorios:equipFromItem", source, "lentes_cross")
+						return
+					elseif id == 164 then
+						triggerClientEvent(source, "accesorios:equipFromItem", source, "chaleco_supreme")
+						return
+					elseif id == 165 then
+						triggerClientEvent(source, "accesorios:equipFromItem", source, "versace")
+						return
+					elseif id == 16 then
+						local dni = 20000000 + tonumber(exports.players:getCharacterID(source))
+						local dni = tonumber(dni)
+						exports.chat:me(source, "saca el DNI de su cartera y lo observa")
+						outputChatBox( "Tu DNI es ".. tostring(dni) .. ".", source, 0, 255, 0)
+					elseif id == 170 then
+						triggerClientEvent(source, "crp_traspaso_vip:openPanel", source, slot)
+						return
+					elseif id == 177 then
+						local mundialRes = getResourceFromName("skin-marigu")
+						if not mundialRes or getResourceState(mundialRes) ~= "running" then
+							outputChatBox("El sistema mundial no está disponible.", source, 255, 0, 0)
+							return
+						end
+						triggerClientEvent(source, "mundial:usarCorneta", source)
+					elseif id == 178 then
+						local albumRes = getResourceFromName("album_clrs")
+						if not albumRes or getResourceState(albumRes) ~= "running" then
+							outputChatBox("El album no está disponible.", source, 255, 0, 0)
+							return
+						end
+						exports.album_clrs:registerAlbum(source, index)
+						exports.album_clrs:openAlbumForPlayer(source, index)
+					elseif id == 179 then
+						local albumRes = getResourceFromName("album_clrs")
+						if not albumRes or getResourceState(albumRes) ~= "running" then
+							outputChatBox("El sistema de figuritas no está disponible.", source, 255, 0, 0)
+							return
+						end
+						exports.album_clrs:openPackForPlayer(source, slot)
+					elseif id == 180 then
+						local albumRes = getResourceFromName("album_clrs")
+						if not albumRes or getResourceState(albumRes) ~= "running" then
+							outputChatBox("El sistema de figuritas no está disponible.", source, 255, 0, 0)
+							return
+						end
+						exports.album_clrs:openPackForPlayer(source, slot)
+					elseif id == 17 then
+					    outputChatBox ("Usa esta tarjeta de peajes para pasar por los peajes gratis.", source, 255, 255, 255 )
+					elseif id == 18 then
+						if not getElementData(source, "muerto") then
+							setPedAnimation(source, "gangs", "smkcig_prtl", 8000, true, true, false, false)
+							setTimer(function(p)
+								if isElement(p) and not getElementData(p, "muerto") then
+									setPedAnimation(p, false)
+								end
+							end, 8000, 1, source)
+						end
+					    exports.chat:me( source, "se lía un porro y fuma." )
+					    take( source, slot )
+						adjustNeedPair(source, "sed", "sede", -30)
+						adjustNeedPair(source, "hambre", "hunger", -15)
+						local cansancio = clampNeedValue((tonumber(getElementData(source, "cansancio")) or 100) - 70)
+						setElementData(source, "cansancio", cansancio)
+						triggerClientEvent ( source, "droga.marihuana", source )
+						setElementData(source, "droga", "marihuana")
+					elseif id == 19 then
+				     	exports.chat:me( source, "toma una seta psicodelica." )
+					    triggerClientEvent ( source, "droga.seta", source )
+				    	take( source, slot )
+						setElementData(source, "droga", "seta")
+					elseif id == 20 then
+				     	exports.chat:me( source, "toma unas pastillas." )
+				    	take( source, slot )
+					    triggerClientEvent ( source, "droga.extasis", source )
+						setElementData(source, "droga", "extasis")
+					elseif id == 21 then 
+					    exports.chat:me( source, "toma metanfetamina." )
+					    take( source, slot )
+						triggerClientEvent ( source, "droga.metanfetamina", source )
+						setElementData(source, "droga", "metanfetamina.")
+elseif id == 22 then
+    local player = source
+    local armorActual = getPedArmor(player)
+
+    if armorActual >= 100 then
+        outputChatBox("Ya tienes el escudo al máximo. No necesitas usar esto.", player, 255, 255, 0)
+        return
+    end
+
+    if getElementData(player, "using_shield") then
+        outputChatBox("Ya estás cargando escudo. Espera a que termine.", player, 255, 200, 0)
+        return
+    end
+
+    setElementData(player, "using_shield", true)
+    exports.chat:me(player, "se coloca una placa de escudo.")
+    exports.items:take(player, slot)
+
+    -- Mandar el escudo actual y cuánto queremos aumentar (ej. 50 puntos en 15 seg)
+    triggerClientEvent(player, "shield:startCharging", player, armorActual, 50)
+
+
+					elseif id == 51 then
+						local sql = exports.sql:query_assoc_single("SELECT color FROM characters WHERE characterID = "..tostring(exports.players:getCharacterID(source)))
+						local color = tonumber(sql.color)
+						local t = fromJSON(value)
+						addPedClothes(source,t[1],t[2],t[3])
+						if color == 1 then -- Blanco
+							triggerClientEvent("onSolicitarRopaBlanco", source)
+						end
+						exports.chat:me(source, 'se cambia de prenda')
+						exports.ropas:saveClothes(source) 
+					elseif id == 23 then
+					    exports.chat:me( source, "saca unas rayas de la bolsita." )
+					    take( source, slot )
+						give ( source, 21, 1 )
+						give ( source, 21, 1 )
+						give ( source, 21, 1 )
+						give ( source, 21, 1 )
+						give ( source, 21, 1 )
+					elseif id == 24 then
+						local mascara = getElementData(source, "mascara")
+						if not mascara then
+							setElementData(source, "mascara", true)
+							exports.chat:me(source, "se pone una bandana.")
+						else
+							removeElementData(source, "mascara")
+							exports.chat:me(source, "se quita su bandana.")
+						end
+				    elseif id == 25 then
+                        if not getElementData( source, "linterna" ) == true then
+                        local x, y, z = getElementPosition ( source )
+						local dimension = getElementDimension ( source )
+						local interior = getElementInterior ( source )
+					    exports.chat:me( source, "coge una linterna del bolsillo." )
+                        luz = createMarker ( x + 2, y + 2, z, "corona", 0.29, 255, 255, 255, 170 )
+						setElementDimension( luz, dimension )
+						setElementInterior( luz, dimension )
+                        exports.bone_attach:attachElementToBone(luz,source,12,-0.93,-0.01,0.121,0,45,0)
+                        setElementData( source, "linterna", true )
+                        else
+					    exports.chat:me( source, "guarda su linterna en el bolsillo." )
+                        destroyElement( luz )
+                        setElementData( source,"linterna", false )
+					    end 
+                    elseif id == 26 then
+					   local value = tonumber(value)
+					   setElementData(source, "porcentajeactual", value)
+					   exports.chat:me(source, "coge un mechero de su bolsillo.")
+					   setElementData(source, "mechero", true)
+					   local value2 = getElementData(source, "porcentajeactual")
+					   local value2 = tonumber(value2)
+					   if value2 >= 1 then
+					   local value3 = value2-1
+					   local value3 = tonumber(value3)
+					   take(source, slot)
+					   give(source, 26, value3)
+					   porcentaje = value3*2
+                       outputChatBox("Te queda de gas un "..porcentaje.."%.", source, 0, 255, 0)
+                       else
+					   take(source, slot)
+					   outputChatBox("Se ha gastado tu mechero.", source, 255, 0, 0)
+					   end
+					elseif id == 27 then
+						outputChatBox("Utiliza /emuebles para poder colocar o vender este mueble.", source, 255, 0, 0)
+					elseif id == 28 then -- Caja de teléfono
+						local imei = "35"
+						for i = 1, 13 do
+							local c = tostring(math.random(0, 9))
+							imei = imei..c
+						end
+						local n = "6"
+						for i = 1, 6 do
+							local c = tostring(math.random(0, 9))
+							n = n..c
+						end
+							local sql = exports.sql:query_assoc_single("SELECT 'registro_ID' FROM 'tlf_data' WHERE 'numero' = '"..tostring(n).."' OR 'imei' = '"..tostring(imei).."'")
+							if sql then
+								outputChatBox("Ups, ha ocurrido un error. Inténtalo de nuevo.", source, 255, 0, 0)
+								return
+							else
+								take ( source, slot )
+								give ( source, 7, imei, "Telefono Movil")
+								exports.sql:query_insertid("INSERT INTO `tlf_data` (`registro_ID`, `numero`, `imei`, `titular`, `estado`, `agenda`) VALUES (NULL, '"..tostring(n).."', '"..tostring(imei).."', '"..tostring(exports.players:getCharacterID(source)).."', '0', '');")
+								outputChatBox("Has dado de alta tu teléfono móvil. Nº de la línea: "..tostring(n)..".", source, 0, 255, 0)
+								outputChatBox("Titular: "..tostring(getPlayerName(source)):gsub("_", " ")..". IMEI del teléfono: "..tostring(imei)..".", source, 0, 255, 0)
+								exports.objetivos:addObjetivo(8, exports.players:getCharacterID(source), source)
+							end
+					elseif id == 29 then -- Armas
+						local sql = exports.sql:query_assoc("SELECT * FROM items WHERE item = 29")
+						for k, v in ipairs(sql) do
+							if exports.players:getCharacterID(source) == tonumber(v.owner) and tonumber(value) == tonumber(v.value) and tonumber(value2) == tonumber(v.value2) then		
+								local wSlot = getSlotFromWeapon(value)
+								local armaFromSlot = getPedWeapon(source, wSlot)
+								local balasFromArma = getPedTotalAmmo(source, wSlot)
+								if armaFromSlot and armaFromSlot ~= 0 and balasFromArma ~= 0 then 
+									outputChatBox("No puedes sacar dos armas iguales para fusionar balas. Incidente reportado.", source, 255, 0, 0)
+									exports.logsic:addLogMessage("bugs", "El jugador " .. getPlayerName(source) .. " ha intentado bugear el sistema de armas #4 Fusionar balas de dos pistolas.")
+									return
+								else
+
+
+
+								take(source, slot)
+								exports.chat:me(source, "saca su "..getWeaponNameFromID(value).." y le quita el seguro.", "(Arma)")
+
+								if tonumber(v.value2 or 0) <= 1 then
+    								outputChatBox("Has sacado tu "..getWeaponNameFromID(value).." sin balas. Pulsa 'R' para recargarla. Utiliza /guardararma para guardarla.", source, 0, 255, 0)
+    								giveWeapon(source, tonumber(value), 1)
+								else
+    								outputChatBox("Has sacado tu "..getWeaponNameFromID(value).." con "..tostring(tonumber(v.value2)-1).." balas. Utiliza /guardararma para guardarla.", source, 0, 255, 0)
+    								giveWeapon(source, tonumber(value), tonumber(v.value2))
+								end
+
+								if tonumber(value) == 41 then
+    								outputChatBox("Comandos: /pintar /borrar /copiar /tam (sólo facciones oficiales ilegales)", source, 0, 255, 0)
+								end
+
+								end
+							end
+						end	
+					elseif id == 30 then -- Kit buceo
+						if isElementInWater(source) then outputChatBox("(( No puedes quitarte o ponerte el kit en el agua )).", source, 255, 0, 0) return end
+						buzo = getElementData(source, "buzo")
+							if buzo == false or nil then
+								setElementData(source, "buzo", true)
+								exports.chat:me( source, "abre una caja y se coloca el kit de buceo abrochandose todo." )
+								setElementModel(source,279)
+							else
+								removeElementData(source, "buzo")
+								exports.chat:me( source, "se quita el kit de buceo y lo mete en una caja." )
+								if getElementModel(source) > 0 then setElementModel(source, 0) end
+								local s = exports.sql:query_assoc_single("SELECT genero, color, musculatura, gordura FROM characters WHERE characterID = "..exports.players:getCharacterID(source))
+								removePedClothes(source, 17)
+								if tonumber(s.genero) == 1 and tonumber(s.color) == 1 then
+									triggerClientEvent("onSolicitarRopaBlanco", source)
+								end
+							    setPedStat(source,23,tostring(s.musculatura))
+								setPedStat(source,21,tostring(s.gordura))
+							end	
+					elseif id == 31 then
+						exports.chat:me( source, "mira su ingrediente y no pasa nada." )						
+					elseif id == 148 or id == 149 or id == 150 then
+						outputChatBox("Estos son quimicos muy fuertes para cocinar algo...", source, 255, 200, 120)
+					elseif id == 151 then
+						triggerClientEvent(source, "droga.metanfetamina", source)
+						setElementData(source, "droga", "metanfetamina.")
+						exports.chat:me(source, "consume metanfetamina.")
+						take(source, slot)
+					elseif id == 152 then 
+						outputChatBox("Parece agua preparada para procesos quimicos.", source, 180, 220, 255)
+					elseif id == 153 then 
+						outputChatBox("Un filtro util para separar residuos durante la coccion.", source, 180, 220, 255)
+					elseif id == 154 then 
+						outputChatBox("Estas bolsas sirven para empaquetar el producto final.", source, 180, 220, 255)
+					elseif id == 155 then
+						exports.chat:me(source, "revisa su martillo y lo guarda de nuevo.")
+						outputChatBox("Parece una herramienta resistente para trabajos pesados.", source, 200, 200, 200)
+					elseif id == 156 then
+						exports.chat:me(source, "revisa un maletin con equipo tactico y material de trabajo.")
+						outputChatBox("Kit de elaboracion de la organizacion (chaleco, armas y suministros).", source, 200, 200, 200)
+					elseif id == 32 then -- Walkie talkie
+						local frecuenciaActiva = normalizeRadioFrequency(value)
+						if frecuenciaActiva then
+							local estado = getElementData(source, "radio:Estado") or false
+
+							if (estado == true) then
+								local oldFreq = normalizeRadioFrequency(getElementData(source, "radio:FrecuenciaActiva"))
+								outputChatBox("#2C52B3[RADIO] #FFFFFFHas #EFC120desactivado #FFFFFFtu Radio.", source, 0, 0, 0, true)
+								setPlayerRadioVisualState(source, false)
+								if oldFreq then
+									refreshRadioRosterForFrequency(oldFreq)
+								end
+								triggerClientEvent(source, "voice:ConfigurarVozAlEntrar", source, source, true)
+							else
+								outputChatBox("#2C52B3[RADIO] #FFFFFFHas activado tu Radio con la frecuencia #EFC120"..tostring(frecuenciaActiva).."#FFFFFF.", source, 0, 0, 0, true)
+                				exports["crp_notify"]:AddSuccess(source, "Exito", "Para ver los miembros que estan en la misma frecuencia, utiliza el comando /frecuencia.")
+								onPlayerJoinRadioFrequency(source, frecuenciaActiva)
+							end
+						else
+							outputChatBox("#FF1919Error: #FF4B4BDebes seleccionar una frecuencia para utilizar tu Radio, usa: #FFFFFF/cambiarfrecuencia [Frecuencia]", source, 0, 0, 0, true)
+						end
+					elseif id == 33 then -- Loteria
+						local sql = exports.sql:query_assoc_single("SELECT loteria FROM characters WHERE characterID = "..exports.players:getCharacterID(source))
+						if sql.loteria and sql.loteria >= 1 then
+							exports["crp_notify"]:AddWarning(source, "Loteria", "Ya tienes un cupon de loteria, debes esperar al proximo PayDay (Nº "..tostring(sql.loteria)..").")
+							return
+						end
+						local boleto = math.random(1, 5)
+						if exports.sql:query_free("UPDATE characters SET loteria = " .. boleto .. " WHERE characterID = "..exports.players:getCharacterID(source)) then
+							exports.factions:giveFactionPresupuesto(5, 40)
+							exports["crp_notify"]:AddSuccess(source, "Loteria", "El numero de tu cupon de loteria es el "..tostring(boleto)..". Espera al PayDay para ver si te toca.")
+							take(source, slot)
+						end
+					elseif id == 34 then -- Pieza
+						outputChatBox("Tienes un total de "..tostring(value).. " piezas. Pulsa F5 para usarlas en el panel.", source, 0, 255, 0)	
+					elseif id == 44 then -- Pieza
+						    local p = source or playerSource
+						    if not isElement(p) then return end
+
+						    local veh = getPedOccupiedVehicle(p)
+						    if not veh then
+						        outputChatBox("Debes estar dentro de un vehículo para usar el bidón.", p, 255, 120, 0)
+						        return
+						    end
+
+						    -- (Opcional) exigir que sea el conductor:
+						    -- if getPedOccupiedVehicleSeat(p) ~= 0 then
+						    --     outputChatBox("Debes estar en el asiento del conductor.", p, 255, 120, 0)
+						    --     return
+						    -- end
+
+						    local maxFuel = tonumber(getElementData(veh, "fuel:max")) or 100
+						    local curFuel = tonumber(getElementData(veh, "fuel")) or 0
+
+						    -- +20% de la capacidad máxima
+						    local add = math.max(1, math.floor(maxFuel * 0.20 + 0.5))
+						    local newFuel = math.min(curFuel + add, maxFuel)
+
+						    if newFuel <= curFuel then
+						        -- ya está lleno
+						        outputChatBox("El tanque ya está lleno.", p, 200, 200, 200)
+						        return
+						    end
+
+						    setElementData(veh, "fuel", newFuel)
+
+
+						    exports.items:take(p, slot)
+
+
+
+
+						    local ganado = newFuel - curFuel
+						    outputChatBox(("⛽ Repostaste +%d (ahora %d/%d)."):format(ganado, newFuel, maxFuel), p, 0, 255, 0)
+    			
+					elseif id == 42 then
+						local interiorID = getElementDimension(source)
+						if interiorID == 0 then outputChatBox("Debes de estar dentro del interior para usar la cerradura.", source, 255, 0, 0) return end
+						local sql = exports.sql:query_assoc_single("SELECT characterID, idasociado FROM interiors WHERE interiorID = "..tostring(interiorID))
+						if not sql then 
+							outputChatBox("Error grave abre incidencia en el F1 indicando este ID: "..tostring(interiorID), source, 255, 0, 0)
+						else
+							if tonumber(exports.players:getCharacterID(source)) == tonumber(sql.characterID) then
+								exports.admin:anularLlaves(tonumber(interiorID), 2)
+								exports.items:give(source, 2, interiorID, "Llaves de propiedad")
+								if tonumber(sql.idasociado) > 0 then
+									exports.admin:anularLlaves(tonumber(sql.idasociado), 2)
+									exports.items:give(source, 2, sql.idasociado, "Llaves de propiedad")
+								end
+								outputChatBox("Has cambiado correctamente la cerradura de tu interior.", source, 0, 255, 0)
+								take(source, slot)
+							else
+								outputChatBox("No eres el dueño de este interior.", source, 255, 0, 0)
+							end
+						end
+					elseif id == 43 then
+						outputChatBox("Saca el arma a recargar y pulsa la tecla R.", source, 255, 0, 0)
+					elseif id == 45 then
+						if tonumber(value) == 1002 then
+							outputChatBox("Esta invitación ha dejado de ser válida.", source, 255, 0, 0)
+							return
+						end
+						outputChatBox("¡Enhorabuena, has encontrado una invitación especial!", source, 0, 255, 0)
+						outputChatBox("¿Por qué no vas a los baños del Bar 'General Store'?", source, 0, 255, 0)
+						outputChatBox("Se ha marcado su ubicación con las letras 'BS' en el mapa (F11)", source, 0, 255, 0)
+						createBlip( 1257.09, 274.75, 19.55, 8, 2, 255, 0, 0, 255, 0, 1000, source)
+									------------------------------ VENDAS MEDICO BY XEYZ ----------------------------
+elseif id == 56 then
+    local function getMedicos()
+        local p = {}
+        for index, value in ipairs(getElementsByType("player")) do 
+            if exports.factions:isPlayerInFaction(value, 2) then 
+                table.insert(p, value)
+            end 
+        end 
+        return p
+    end
+
+    local medicos = getMedicos()
+    if getElementHealth(source) > 70 then
+        outputChatBox("Tienes más del 70% de tu vida, recurre a un médico para curarte vago.", source, 255, 0, 0)
+    else
+        if #medicos >= 100 then
+            outputChatBox("Hay médicos conectados, ve al hospital o llama a un médico para curar tus heridas.", source, 255, 0, 0)
+        else
+            if source and isElement(source) then
+                take(source, slot)
+                triggerClientEvent(source, "progressBar", source, 3000, "Inyección de adrenalina")
+                setPedAnimation(source, "COP_AMBIENT", "copbrowse_in", -1, true)
+                exports.chat:me(source, "Coge una venda y se la coloca.")
+                setElementHealth(source, getElementHealth(source) + 20)
+                outputChatBox("Recuerda rolear las heridas y ponerte las inyecciones adecuadamente", source, 255, 0, 0)
+            else
+                outputChatBox("Hubo un error con el jugador. Intenta nuevamente.", source, 255, 0, 0)
+            end
+        end
+end
+	
+
+	------------------ VENDAS MEDICO BY XEYZ --------------------------------- 
+					elseif id == 46 then
+						if getPedArmor(source) >= 1 then
+							outputChatBox("No puedes ponerte un chaleco si ya tienes uno, usa /gchaleco.", source, 255, 0, 0)
+						else
+							take(source, slot)
+							if type( value ) == "number" and value ~= 334 then	
+								--createHelmet2(source,value)
+								syncVestState(source, true)
+							end
+							exports.chat:me( source, "se pone su chaleco antibalas.")
+							setPedArmor(source, tonumber(value))
+							outputChatBox("Podrás usar /gchaleco para guardarlo.", source, 0, 255, 0)
+						end
+					elseif id == 102 then	
+
+							--setElementData(source, "pickaxe", "basic")
+						exports.chat:me(source, "saca su palanca.")
+
+					elseif id == 103 then
+						local pickaxe = getElementData(source, "pickaxe")
+						if not pickaxe then
+							local is_inside = exports.mrp_miner:isPlayerInsideMiningZone(source)
+							if not is_inside then
+								outputChatBox("Debes de estar en una mina para utilizar el pico.", source, 255, 0, 0)
+								return
+							end
+							setElementData(source, "pickaxe", "medium")
+							exports.chat:me(source, "saca su pico nivel medio.")
+						else
+							removeElementData(source, "pickaxe")
+							exports.chat:me(source, "guarda su pico nivel " .. PARSE_NAMES[pickaxe] .. ".")
+						end
+					elseif id == 137 then
+							triggerClientEvent(source, "firework:execute", source, 1)
+							take(source, slot)			
+					elseif id == 140 then
+					    local now = getTickCount()
+					    local lastUse = getElementData(source, "speed:lastUse") or 0
+
+					    if (now - lastUse) < SPEED_COOLDOWN then
+					        local remaining = math.ceil((SPEED_COOLDOWN - (now - lastUse)) / 1000)
+					        outputChatBox(
+					            "Debes esperar "..remaining.." segundos para volver a usar este item.",
+					            source, 255, 0, 0
+					        )
+					        return
+					    end
+
+					    -- ⛔ Evitar doble uso
+					    if getElementData(source, "speed:active") then
+					        outputChatBox("Ya tienes una jeringa de velocidad activa.", source, 255, 0, 0)
+					        return
+					    end
+
+					    -- ✅ Consumir ítem
+					    take(source, slot)
+
+					    -- ⚡ Activar velocidad
+					    setElementData(source, "speed:active", true)
+					    setElementData(source, "speed:lastUse", now)
+
+					    local originalSpeed = getPedMoveSpeed(source)
+					    setElementData(source, "speed:original", originalSpeed)
+
+					    setPedMoveSpeed(source, originalSpeed * SPEED_MULTIPLIER)
+
+					    exports.chat:me(source, "consume una sustancia y se mueve más rápido.")
+
+					    -- ⏱️ Quitar boost
+					    setTimer(function(player)
+					        if not isElement(player) then return end
+
+					        local speed = getElementData(player, "speed:original")
+					        if speed then
+					            setPedMoveSpeed(player, speed)
+					        end
+
+					        removeElementData(player, "speed:active")
+					        removeElementData(player, "speed:original")
+
+					        outputChatBox("El efecto de la jeringa ha terminado.", player, 255, 255, 0)
+					    end, SPEED_DURATION, 1, source)
+					elseif id == 138 then
+							triggerClientEvent(source, "firework:execute", source, 2)
+							take(source, slot)
+					elseif id == 139 then
+							triggerClientEvent(source, "firework:execute", source, 9)
+							take(source, slot)
+					elseif id == 104 then
+						local pickaxe = getElementData(source, "pickaxe")
+						if not pickaxe then
+							local is_inside = exports.mrp_miner:isPlayerInsideMiningZone(source)
+							if not is_inside then
+								outputChatBox("Debes de estar en una mina para utilizar el pico.", source, 255, 0, 0)
+								return
+							end
+							setElementData(source, "pickaxe", "pro")
+							exports.chat:me(source, "saca su pico nivel profesional.")
+						else
+							removeElementData(source, "pickaxe")
+							exports.chat:me(source, "guarda su pico nivel " .. PARSE_NAMES[pickaxe] .. ".")
+						end
+					elseif id == 108 then
+						local fishing_rod = getElementData(source, "fishing_rod")
+						if not fishing_rod then
+							local is_inside = exports.mrp_fisher:isPlayerInsideFishingZone(source)
+							if not is_inside then
+								outputChatBox("Debes de estar en una zona de pesca para utilizar la caña.", source, 255, 0, 0)
+								return
+							end
+							setElementData(source, "fishing_rod", true)
+							exports.chat:me(source, "saca su caña de pescar.")
+						else
+							setElementData(source, "fishing_rod", false)
+							exports.chat:me(source, "guarda su caña de pescar.")
+						end
+					elseif id == 109 then
+						local axe = getElementData(source, "axe")
+						if not axe then
+							local is_inside = exports.mrp_lumberjack:isPlayerInsideLumberZone(source)
+							if not is_inside then
+								outputChatBox("Debes de estar en una zona de tala para utilizar el hacha.", source, 255, 0, 0)
+								return
+							end
+							setElementData(source, "axe", true)
+							exports.chat:me(source, "saca su hacha.")
+						else
+							removeElementData(source, "axe")
+							exports.chat:me(source, "guarda su hacha.")
+						end
+-- id 126: kit de reparación
+elseif id == 126 then
+
+    if isPedInVehicle(source) then
+
+        local veh = getPedOccupiedVehicle(source)
+
+        if repairingVehicles[veh] then
+            outputChatBox(
+                "El vehículo ya está en proceso de reparación.",
+                source,
+                255,
+                200,
+                0
+            )
+            return
+        end
+
+        -------------------------------------------------
+        -- 🔥 VELOCIDAD
+        -------------------------------------------------
+        local vx, vy, vz = getElementVelocity(veh)
+
+        local speed =
+            (vx ^ 2 + vy ^ 2 + vz ^ 2) ^ 0.5 * 161.0
+
+        if speed > 1 then
+            outputChatBox(
+                "El vehículo debe estar detenido para iniciar la reparación.",
+                source,
+                255,
+                255,
+                0
+            )
+            return
+        end
+
+        -------------------------------------------------
+        -- 🔥 VIDA
+        -------------------------------------------------
+        if getElementHealth(veh) >= 1000 then
+            outputChatBox(
+                "Tu vehículo no necesita reparación.",
+                source,
+                255,
+                255,
+                0
+            )
+            return
+        end
+
+        -------------------------------------------------
+        -- 🔥 BLOQUEAR
+        -------------------------------------------------
+        repairingVehicles[veh] = true
+
+        setElementFrozen(veh, true)
+
+        toggleAllControls(source, false, true, false)
+
+        -------------------------------------------------
+        -- 🔥 ANIMACIÓN
+        -------------------------------------------------
+        setPedAnimation(
+            source,
+            "BOMBER",
+            "BOM_Plant",
+            -1,
+            true,
+            false,
+            false
+        )
+
+        -------------------------------------------------
+        -- 🔥 ROLEPLAY
+        -------------------------------------------------
+        exports.chat:me(
+            source,
+            "usa un kit de reparación para arreglar su vehículo."
+        )
+
+        -------------------------------------------------
+        -- 🔥 PROGRESS BAR
+        -------------------------------------------------
+        triggerClientEvent(
+            source,
+            "progressBar",
+            source,
+            90000,
+            "Reparando vehículo..."
+        )
+
+        outputChatBox(
+            "Reparando vehículo...",
+            source,
+            255,
+            165,
+            0
+        )
+
+        -------------------------------------------------
+        -- 🔥 TIMER
+        -------------------------------------------------
+        setTimer(function(player, vehicle)
+
+            if isElement(vehicle) then
+
+                fixVehicle(vehicle)
+
+                setElementFrozen(vehicle, false)
+            end
+
+            if isElement(player) then
+
+                -------------------------------------------------
+                -- 🔥 DESBLOQUEAR
+                -------------------------------------------------
+                toggleAllControls(player, true)
+
+                setPedAnimation(player)
+
+                outputChatBox(
+                    "¡Reparación completa!",
+                    player,
+                    0,
+                    255,
+                    0
+                )
+            end
+
+            repairingVehicles[vehicle] = nil
+
+        end, 90000, 1, source, veh)
+
+        -------------------------------------------------
+        -- 🔥 QUITAR ITEM
+        -------------------------------------------------
+        take(source, slot)
+
+    else
+
+        outputChatBox(
+            "¡Debes estar dentro de un vehículo para usar el kit de reparación!",
+            source,
+            255,
+            0,
+            0
+        )
+    end
+					elseif id == 127 then
+    					local player = source
+    					local vidaActual = getElementHealth(player)
+
+    					    if getElementData(player, "muerto") == true then
+    					        outputChatBox("Estas muerto. No puedes usarlo", player, 255, 0, 0)
+    					        return
+    					    end						
+
+    					if vidaActual >= 100 then
+        					outputChatBox("Ya tienes la vida al máximo. No necesitas tomar pastillas.", player, 255, 255, 0)
+        					return
+    					end
+
+    					if getElementData(player, "using_pills") then
+        					outputChatBox("Ya estás tomando pastillas. Espera a que termine.", player, 255, 200, 0)
+        					return
+    					end
+
+    					setElementData(player, "using_pills", true)
+    					exports.chat:me(player, "se toma unas pastillas.")
+    					outputChatBox("Comenzaste a tomar pastillas. Curación progresiva iniciada.", player, 0, 255, 0)
+    					exports.items:take(player, slot)
+
+    					-- Aquí en vez de hacer todo el heal, avisamos al cliente que empiece su barra
+    					triggerClientEvent(player, "pills:startHealing", player, getElementHealth(player), 16) -- vida inicial y vida a curar
+
+
+
+					elseif id == 128 then
+                        local cooldown = getElementData(source, "cooldownAlicate") or 0
+                        local now = getTickCount()
+
+                        if now < cooldown then
+                            outputChatBox("Debes esperar antes de volver a usar el alicate raton.", source, 255, 165, 0)
+                            return
+                        end
+
+                        setElementData(source, "cooldownAlicate", now + 20000)
+
+                        if isPedInVehicle(source) then
+                            local veh = getPedOccupiedVehicle(source)
+
+                            if getVehicleController(veh) ~= source then
+                               outputChatBox("Debes estar en el asiento del conductor.", source, 255, 0, 0)
+                               return
+                            end
+
+                            if getVehicleEngineState(veh) then
+                               outputChatBox("Este vehículo ya está encendido.", source, 255, 255, 0)
+                               return
+                            end
+
+                            if math.random(1, 100) <= 75 then
+                                  outputChatBox("Fallaste al puentear el vehículo.", source, 255, 0, 0)
+                               exports.chat:me(source, "intenta puentear el vehículo, pero falla.")
+                            else
+                                setVehicleEngineState(veh, true)
+                                exports.chat:me(source, "puentea el vehículo y logra encenderlo.")
+                                outputChatBox("¡Has encendido el vehículo con el alicate!", source, 0, 255, 0)
+                            end
+                        else
+                            outputChatBox("Debes estar dentro de un vehículo para usar el alicate.", source, 255, 0, 0)
+                        end
+				elseif id == 129 then
+
+    -------------------------------------------------
+    -- 🔥 VEHÍCULO CERCANO
+    -------------------------------------------------
+    local veh =
+        getNearestVehicle(
+            source,
+            3
+        )
+
+    if not veh then
+
+        outputChatBox(
+            "No hay ningún vehículo cerca.",
+            source,
+            255,
+            0,
+            0
+        )
+
+        return
+    end
+
+    -------------------------------------------------
+    -- 🔥 CERRADO
+    -------------------------------------------------
+    if not isVehicleLocked(veh) then
+
+        outputChatBox(
+            "Este vehículo ya está abierto.",
+            source,
+            255,
+            255,
+            0
+        )
+
+        return
+    end
+
+    -------------------------------------------------
+    -- 🔥 CONGELAR
+    -------------------------------------------------
+    toggleAllControls(
+        source,
+        false,
+        true,
+        false
+    )
+
+    setElementFrozen(
+        source,
+        true
+    )
+
+    -------------------------------------------------
+    -- 🔥 ANIMACIÓN
+    -------------------------------------------------
+    setPedAnimation(
+        source,
+        "bd_fire",
+        "wash_up",
+        20000,
+        true,
+        false,
+        false,
+        false
+    )
+
+    -------------------------------------------------
+    -- 🔥 BARRA
+    -------------------------------------------------
+    triggerClientEvent(
+        source,
+        "progressBar",
+        source,
+        20000,
+        "Forzando cerradura..."
+    )
+
+    -------------------------------------------------
+    -- 🔥 ROLEPLAY
+    -------------------------------------------------
+    exports.chat:me(
+        source,
+        "empieza a forzar la cerradura del vehículo con una ganzúa."
+    )
+
+    -------------------------------------------------
+    -- 🔥 FINALIZAR
+    -------------------------------------------------
+    setTimer(function(plr, vehicle, itemSlot)
+
+        if not isElement(plr)
+        or not isElement(vehicle) then
+            return
+        end
+
+        -------------------------------------------------
+        -- 🔥 DESCONGELAR
+        -------------------------------------------------
+        toggleAllControls(
+            plr,
+            true
+        )
+
+        setElementFrozen(
+            plr,
+            false
+        )
+
+        setPedAnimation(plr)
+
+        -------------------------------------------------
+        -- 🔥 SIGUE CERCA
+        -------------------------------------------------
+        local px, py, pz =
+            getElementPosition(plr)
+
+        local vx, vy, vz =
+            getElementPosition(vehicle)
+
+        if getDistanceBetweenPoints3D(
+            px, py, pz,
+            vx, vy, vz
+        ) > 5 then
+
+            outputChatBox(
+                "Te alejaste del vehículo.",
+                plr,
+                255,
+                0,
+                0
+            )
+
+            return
+        end
+
+        -------------------------------------------------
+        -- 🔥 SIGUE CERRADO
+        -------------------------------------------------
+        if not isVehicleLocked(vehicle) then
+
+            outputChatBox(
+                "El vehículo ya fue abierto.",
+                plr,
+                255,
+                255,
+                0
+            )
+
+            return
+        end
+
+				        if math.random(1,100) <= 50 then
+
+				            setVehicleLocked(
+				                vehicle,
+				                false
+				            )
+
+				            exports.chat:me(
+				                plr,
+				                "logra forzar la cerradura del vehículo con una ganzúa."
+				            )
+
+				            outputChatBox(
+ 				               "¡Lograste forzar el vehículo!",
+				                plr,
+				                0,
+				                255,
+				                0
+				            )
+
+				            take(plr, itemSlot)
+
+				        else
+
+				            outputChatBox(
+				                "No lograste forzar la cerradura y la ganzúa se rompió.",
+				                plr,
+				                255,
+				                0,
+				                0
+				            )
+
+				            exports.chat:me(
+				                plr,
+				                "intenta forzar la cerradura, pero no logra abrirla."
+				            )
+
+				            take(plr, itemSlot)
+				        end
+
+				    end, 20000, 1, source, veh, slot)
+				end
+				end
+			end
+		end
+	end
+)
+
+
+local robberyCooldown = 60 -- 1 minuto
+local lastRobbery = {} -- lastRobbery[robber][victim] = timestamp
+local robbedCount = {} -- robbedCount[robber][victim] = #items already stolen
+
+local robbableItems = {
+    [24] = true,
+    [29] = {4,6,5,22,23,32,28,27,30},
+    [43] = {22,23,32,28,27,30},
+}
+
+local function isRobbable(id, value)
+    if not robbableItems[id] then return false end
+    if robbableItems[id] == true then return true end
+    for _, v in ipairs(robbableItems[id]) do
+        if v == tonumber(value) then return true end
+    end
+    return false
+end
+
+local function safeTakeItem(otherP, item)
+    local success = false
+    local ok
+    pcall(function() ok = take2(otherP, item.item, item.value, item.index) end)
+    if ok then success = true end
+    if not success then
+        pcall(function() ok = take2(otherP, item.item, item.value) end)
+        if ok then success = true end
+    end
+    return success
+end
+
+addEvent( "items:use2", true )
+addEventHandler( "items:use2", root,
+	function( slot, otherP )
+		if source == client or otherP then
+			if exports.players:isLoggedIn( source ) and exports.players:isLoggedIn( otherP ) then
+				local item = get( otherP )[ slot ]
+				if item then
+					local id = item.item
+					local index = item.index
+					local value = item.value
+					local value2 = item.value2
+					local name = item.name or getName( id )
+					if id == 12 then 
+						if not value2 or tonumber(value) < 5 then
+							outputChatBox("¡Ups! Esta mochila es antigua, no puede tener nada dentro.", source, 255, 0, 0)
+							return
+						end
+						local sql = exports.sql:query_assoc("SELECT `index`, item, value, value2, name FROM items_mochilas WHERE mochilaID = "..value2)
+						triggerClientEvent(source, "onRequestAnotherMochila", source, sql)
+					else
+						outputChatBox("No puedes interactuar con este objeto del cacheado.", source, 255, 0, 0)
+					end
+				end
+			end
+		end
+	end
+)
+
+function utilizarCargador (player)
+	-- Forzamos recarga 
+	load(player, true)
+	local arma = getPedWeapon(player)
+	if (not arma or arma == 0) and ultimaArmaDisparada[player] and isArmaBalas[ultimaArmaDisparada[player]] then
+		arma = ultimaArmaDisparada[player]
+	end
+
+	local wSlot = arma and getSlotFromWeapon(arma) or nil
+	local balasFromArma = (wSlot and getPedTotalAmmo(player, wSlot)) or 0
+
+	if arma and arma ~= 0 then
+		if balasFromArma <= 1 then
+			local i1, slot, t = has(player, 43, tonumber(arma))
+			if slot and t then
+			--
+			value = tonumber(t.value)
+
+			--
+				if giveWeapon(player, tonumber(t.value), tonumber(t.value2)) then
+					reloadPedWeapon(player)
+					setPedWeaponSlot(player, getSlotFromWeapon(tonumber(t.value)))
+					ultimaArmaDisparada[player] = tonumber(t.value)
+					exports.chat:me(player, "recarga su arma.", "(Cargador)")
+					take(player, slot)
+					toggleControl (player, "fire", true)
+					toggleControl (player, "vehicle_fire", true)
+				end
+			else
+				outputChatBox("No tienes un cargador del arma que llevas equipada.", player, 255, 0, 0)
+			end
+		else
+			outputChatBox("Debes de haber agotado el cargador para recargar el arma.", player, 255, 0 ,0)
+		end
+	else
+		outputChatBox("Debes disparar o equipar un arma para poder recargarla.", player, 255, 0, 0)
+	end
+end
+addCommandHandler("rec", utilizarCargador)
+
+function checkRelojYMochila()
+	if has(source, 9) then
+		setPlayerHudComponentVisible(source, "clock", true)
+		setElementData(source, "tieneReloj", true)
+	else
+		setPlayerHudComponentVisible(source, "clock", false)
+		removeElementData(source, "tieneReloj")	
+	end
+	if has(source, 12) then
+		local i1, i2, t = has(source, 12)
+		if tonumber(t.value) > 5 then
+			if getElementData ( source, "Bags" ) then
+				removeElementData ( source, "Bags" )
+				removeElementData ( source, "BagsModel" )
+				if mochila [source] and isElement(mochila [source]) then
+					destroyElement (mochila [source])
+				end
+			end
+			setElementData ( source, "Bags", true )
+			setElementData ( source, "BagsModel", tonumber(t.value))
+			local x,y,z = getElementPosition (source)
+			local dim = getElementDimension (source)
+			local int = getElementInterior (source)
+			if isElement (mochila [source]) then destroyElement (mochila [source]) end						 
+			mochila [source] = createObject ( t.value, x, y, z )
+			setElementDimension ( mochila [source], dim )
+			setElementInterior ( mochila [source], int )
+			if tonumber(t.value) == 2081 then
+				exports.bone_attach:attachElementToBone(mochila [source],source,3,0,-0.10,-0.13,0,270,0)
+			elseif tonumber(t.value) == 2082 then
+				exports.bone_attach:attachElementToBone(mochila [source],source,3,0,0,-0.15,0,0,180) 
+				--exports.bone_attach:attachElementToBone(mochila [source],source,3,0,-0.14,0,180,0,0)
+			elseif tonumber(t.value) == 2083 then
+				exports.bone_attach:attachElementToBone(mochila [source],source,3,0,0,-0.2,0,0,180)
+			elseif tonumber(t.value) == 2084 then
+				exports.bone_attach:attachElementToBone(mochila [source],source,3,0,-0.16,-0.09,0,270,0)
+			end
+		else
+			outputChatBox("Por favor, usa las mochila/s de tu inventario para actualizarlas al nuevo sistema.", source, 255, 0, 0)
+		end
+	else
+		if getElementData ( source, "Bags" ) then
+			removeElementData ( source, "Bags" )
+			removeElementData ( source, "BagsModel" )
+			destroyElement (mochila [source])
+		end
+	end
+end
+addEvent("onCheckRelojYMochila", true)
+addEventHandler("onCheckRelojYMochila", getRootElement(), checkRelojYMochila)
+
+function cambiarFrecuencia(player,c,frec)
+	if exports.items:has(player, 32) then
+		local freqNum = normalizeRadioFrequency(frec)
+		if freqNum then
+			take3(player, 32)
+			exports.items:give(player, 32, freqNum, "Walkie")
+			outputChatBox("Has cambiado la frecuencia de tu Walkie-Talkie a la frecuencia "..tostring(freqNum)..".", player, 0, 255, 0)
+
+			if getElementData(player, "radio:Estado") == true then
+				local oldFreq = normalizeRadioFrequency(getElementData(player, "radio:FrecuenciaActiva"))
+				setElementData(player, "radio:FrecuenciaActiva", freqNum, true)
+				if oldFreq and oldFreq ~= freqNum then
+					refreshRadioRosterForFrequency(oldFreq)
+					notifyRadioFrequencyJoin(player, freqNum)
+				end
+				refreshRadioRosterForFrequency(freqNum)
+			end
+		else
+		outputChatBox("Error. /cambiarfrecuencia [1-9999] Ejemplo: /cambiarfrecuencia 2", player, 255, 0, 0)
+		end
+	else
+		outputChatBox("No tienes un Walkie-Talkie.", player, 255, 0, 0)
+	end
+end 
+addCommandHandler("cambiarfrecuencia", cambiarFrecuencia)
+
+
+function guardarChaleco (player)
+	if getPedArmor(player) >= 1 then
+		exports.chat:me( source, "guarda su chaleco antibalas.")
+		give(player, 46, tonumber(getPedArmor(player)), "Chaleco Antibalas")
+		setPedArmor(player, 0)
+		clearVestState(player)
+	else
+		outputChatBox("No tienes un chaleco puesto que guardar.", player, 255, 0, 0)
+	end
+end
+addCommandHandler("gchaleco", guardarChaleco)
+function guardarArma(player)
+    if not isElement(player) or getElementType(player) ~= "player" then return end
+
+    -- Evitar guardar si está en paintball
+    if getElementData(player, "jugando") then
+        outputChatBox("No puedes guardar armas mientras estás en paintball.", player, 255, 0, 0)
+        return
+    end
+
+    local weapon = getPedWeapon(player)
+    local ammo = getPedTotalAmmo(player)
+
+    if weapon and weapon >= 1 then
+        local weaponName = getWeaponNameFromID(weapon)
+        exports.chat:me(player, "guarda su "..weaponName..".", "(/guardararma)")
+        outputChatBox("✅ Has guardado tu "..weaponName.." con "..ammo.." balas.", player, 0, 255, 0)
+        local name = "Arma "..tostring(weapon)
+        give(player, 29, weapon, name, ammo)
+        takeWeapon(player, weapon)
+    else
+        outputChatBox("❌ No tienes un arma equipada.", player, 255, 100, 100)
+    end
+end
+addCommandHandler("guardararma", guardarArma)
+
+
+function guardarArmas (player)
+    if getElementData(player, "jugando") then
+        outputChatBox("No puedes guardar armas mientras estás en paintball.", player, 255, 0, 0)
+        return
+    end
+	for i=1,12 do
+		local weapon = getPedWeapon(player,i)
+		local ammo = getPedTotalAmmo(player, i)
+		if weapon and weapon >= 1 then
+			local name = "Arma "..tostring(weapon)
+			give(player, 29, tonumber(weapon), tostring(name), tonumber(ammo))
+			takeWeapon(player, weapon)
+		end
+	end
+	outputChatBox("Se han mandado tus armas al inventario.", player, 255, 0, 0)
+end
+addEvent("onSolicitarGuardarArmas", true)
+addEventHandler("onSolicitarGuardarArmas", getRootElement(), guardarArmas)
+
+function guardarArmas2 (player)
+    if getElementData(player, "jugando") then
+        outputChatBox("No puedes guardar armas mientras estás en paintball.", player, 255, 0, 0)
+        return
+    end
+	for i=1,12 do
+		local weapon = getPedWeapon(player,i)
+		local ammo = getPedTotalAmmo(player, i)
+		if weapon and weapon >= 1 then
+			exports.chat:me(player, "guarda su "..getWeaponNameFromID(weapon)..".", "(/guardararmas)")
+			if tonumber(ammo) > 1 then
+				outputChatBox("Has guardado tu "..getWeaponNameFromID(weapon).." con "..(ammo-1).." balas.", player, 0, 255, 0)
+			else
+				outputChatBox("Has guardado tu "..getWeaponNameFromID(weapon).." sin balas.", player, 0, 255, 0)
+			end
+			local name = "Arma "..tostring(weapon)
+			give(player, 29, tonumber(weapon), tostring(name), tonumber(ammo))
+			takeWeapon(player, weapon)
+		end
+	end
+end
+addCommandHandler("guardararmas", guardarArmas2)
+
+
+function guardarArmas6(armas)
+    local player = source
+    if getElementData(player, "jugando") then
+        outputChatBox("No puedes guardar armas mientras estás en paintball.", player, 255, 0, 0)
+        return
+    end
+    if not isElement(player) or getElementType(player) ~= "player" then
+        iprint("[ERROR] El source no es un jugador válido.")
+        return
+    end
+
+    if type(armas) ~= "table" or #armas == 0 then
+        iprint("[ERROR] Se recibió una tabla vacía o inválida de armas de", getPlayerName(player))
+        return
+    end
+
+    iprint("[DEBUG] Recibiendo armas desde el cliente:", armas)
+
+    local total = 0
+
+    for _, info in ipairs(armas) do
+        local weapon = tonumber(info.weapon)
+        local ammo = tonumber(info.ammo)
+
+        if weapon and ammo and weapon > 0 and ammo > 0 then
+            local name = "Arma " .. weapon
+            give(player, 29, weapon, name, ammo)
+            total = total + 1
+        else
+            iprint("[WARNING] Arma inválida recibida:", info)
+        end
+    end
+
+    if total > 0 then
+        outputChatBox("🔫 Tus armas fueron guardadas en el inventario.", player, 0, 255, 0)
+        iprint("[DEBUG] Se guardaron", total, "armas para", getPlayerName(player))
+    else
+        outputChatBox("❌ No se pudieron guardar tus armas.", player, 255, 0, 0)
+    end
+end
+addEvent("onSolicitarGuardarArmastr", true)
+addEventHandler("onSolicitarGuardarArmastr", root, guardarArmas6)
+
+
+
+
+
+
+
+
+
+
+
+
+
+tabaco = {}
+caladas = {}
+maxCaladas = 15
+
+function fumar (source)
+	if not getElementData(source, "fumandoCigarro") then
+		caladas [source] = 0
+		startSmoking (source)
+		if not getElementData(source, "muerto") then
+			setPedAnimation ( source, "SMOKING", "M_smk_in", -1, false, false, false, false)
+		end
+		exports.chat:me (source, " se enciende un cigarro y empieza a fumar.")
+		outputChatBox("Con /tirarc tiras el cigarro y al boton izquierdo del ratón das una calada.", source, 0, 255, 0)
+		--outputChatBox("También puedes usar /cambiarmano para cambiar el cigarro de mano.", source, 0, 255, 0)
+	end
+end
+addEvent("onFumarCigarro", true)
+addEventHandler("onFumarCigarro", root, fumar)
+
+function startSmoking (source)
+	toggleControl (source,"fire",false)
+	if isElement (tabaco [source]) then destroyElement (tabaco [source]) end
+	tabaco [source] = createObject ( 3044, 0, 0, -1000 )
+	setElementData ( source, "fumandoCigarro", true )
+	actualizarPosicion ( source )
+	exports.bone_attach:attachElementToBone(tabaco [source],source,12,-0.1,-0.01,0.121,0,0,80)
+	bindKey (source, "mouse1", "down", calada)
+end
+
+function calada (source)
+	if getElementData(source, "fumandoCigarro") then
+		if caladas [source] ~= maxCaladas then
+			caladas [source] = caladas [source] + 1
+			if not getElementData(source, "muerto") then
+				setPedAnimation ( source, "SMOKING", "M_smk_drag", 3000, false, false, false, false)
+			end
+		elseif caladas [source] == maxCaladas then
+			caladas [source] = nil
+			removeElementData ( source, "fumandoCigarro" )
+			removeElementData ( source, "realism:smoking" )
+			if not getElementData(source, "muerto") then
+				setPedAnimation ( source, "SMOKING", "M_smk_out", 3500, false, false, false, false)
+			end
+			destroyElement( tabaco [source] )
+			unbindKey (source, "mouse1", "down", calada)
+			unbindKey (source, "space", "down", tirarCigarro)
+			exports.chat:me (source, " tira su cigarro consumido al suelo.")
+			toggleControl (source,"fire",true)
+		end
+	end
+end
+
+function tirarCigarro (thePlayer)
+	if getElementData(thePlayer, "fumandoCigarro") then
+		toggleControl (thePlayer,"fire",true)
+		if not getElementData(thePlayer, "muerto") then
+			setPedAnimation ( thePlayer, "SMOKING", "M_smk_out", 3500, false, false, false, false)
+		end
+		destroyElement( tabaco [thePlayer] )
+		unbindKey (thePlayer, "mouse1", "down", calada)
+		exports.chat:me (thePlayer, " tira su cigarro a medias al suelo.")
+		removeElementData ( thePlayer, "fumandoCigarro" )
+		--stopSmoking(thePlayer)
+	end
+end
+addCommandHandler("tirarc", tirarCigarro)
+addCommandHandler("tirarcigarro", tirarCigarro)
+
+-- addEvent("realism:startsmoking", true)
+-- addEventHandler("realism:startsmoking", getRootElement(),
+	-- function(hand)
+		-- if not (hand) then
+			-- hand = 0
+		-- else
+			-- hand = tonumber(hand)
+		-- end
+		-- triggerClientEvent("realism:smokingsync", source, true, hand)
+	-- end
+-- )
+
+-- function stopSmoking(thePlayer)
+	-- if not thePlayer then
+		-- thePlayer = source
+	-- end
+	-- if (isElement(thePlayer)) then	
+		-- local isSmoking = getElementData(thePlayer, "realism:smoking")
+		-- if (isSmoking) then
+			-- triggerClientEvent("realism:smokingsync", thePlayer, false, 0)
+		-- end
+	-- end
+-- end
+-- addEvent("realism:stopsmoking", true)
+-- addEventHandler("realism:stopsmoking", getRootElement(), stopSmoking)
+
+-- function changeSmokehand(thePlayer)
+	-- local isSmoking = getElementData(thePlayer, "realism:smoking")
+	-- if (isSmoking) then
+		-- local smokingHand = getElementData(thePlayer, "realism:smoking:hand")
+		-- triggerClientEvent("realism:smokingsync", thePlayer, true, 1-smokingHand)
+	-- end
+-- end
+-- addCommandHandler("cambiarmano", changeSmokehand)
+
+-- Sync to new players
+-- addEvent("realism:smoking.request", true)
+-- addEventHandler("realism:smoking.request", getRootElement(), 
+	-- function ()
+		-- local players = getElementsByType("player")
+		-- for key, thePlayer in ipairs(players) do
+			-- local isSmoking = getElementData(thePlayer, "realism:smoking")
+			-- if (isSmoking) then
+				-- local smokingHand = getElementData(thePlayer, "realism:smoking:hand")
+				-- triggerClientEvent(source, "realism:smokingsync", thePlayer, isSmoking, smokingHand)
+			-- end
+		-- end
+	-- end
+-- );
+
+function createHelmet (s,m)
+	local x,y,z = getElementPosition (s)
+	local dim = getElementDimension (s)
+	local int = getElementInterior (s)
+	if isElement (casco [s]) then destroyElement (casco [s]) end
+	casco [s] = createObject ( m, x, y, z )
+	setObjectScale ( casco [s], 1.3 )
+	setElementData ( s, "Cascos", true )
+	setElementDimension ( casco [s], dim )
+	setElementInterior ( casco [s], int )
+	exports.bone_attach:attachElementToBone(casco [s],s,1,0,-0.015,-0.82,0,0,90)
+	exports.chat:me (s, "se pone el casco.")
+end
+
+function actualizarPosicion (player)
+	if isElement (tabaco [player]) then
+		setElementDimension ( tabaco [player], getElementDimension(player) )
+		setElementInterior ( tabaco [player], getElementInterior(player) )
+	end
+	if isElement (casco [player]) then
+		setElementDimension ( casco [player], getElementDimension(player) )
+		setElementInterior ( casco [player], getElementInterior(player) )
+	end
+	if isElement (mochila [player]) then
+		setElementDimension ( mochila [player], getElementDimension(player) )
+		setElementInterior ( mochila [player], getElementInterior(player) )
+	end
+
+
+	local mundialRes = getResourceFromName("skin-marigu")
+	if mundialRes and getResourceState(mundialRes) == "running" then
+		exports["skin-marigu"]:actualizarPosicionMundial(player)
+	end
+end
+
+function onLogout ()
+	if isElement (mochila [source]) then destroyElement (mochila [source]) end
+	if isElement (casco [source]) then removeElementData(source, "Cascos") destroyElement (casco [source]) end
+	if isElement (tabaco [source]) then destroyElement (tabaco [source]) end
+	removeElementData(source, "mascara")
+end
+addEventHandler ("onCharacterLogout", getRootElement(),onLogout) 
+addEventHandler ("onPlayerQuit", getRootElement(),onLogout) 
+							
+addEvent( "items:copy", true )
+addEventHandler( "items:copy", root,
+	function( slot, copias )
+		if source == client then
+			if exports.players:isLoggedIn( source ) then
+				local c = get( source )[ slot ]
+				if c then
+					local id = c.item
+					local value = c.value
+					local name = c.name or getName( id )
+					if copias == 1 then
+						if id == 2 and exports.interiors:isInteriorAlquiler(value) then
+							outputChatBox("No puedes copiar llaves de alquileres.", source, 255, 0, 0)
+							return
+						end
+						give( source, id, value, name )
+						exports.chat:me( source, "hace una copia de las llaves." )
+					else
+						outputChatBox( "El ticket solo vale para una copia.", source, 255, 0, 0 )
+					end
+				end
+			end
+		end
+	end
+)
+
+addEvent( "items:give", true )
+addEventHandler( "items:give", root,
+	function( slot )
+		if source == client then
+			if exports.players:isLoggedIn( source ) then
+				local c = get( source )[ slot ]
+				if c then
+					local id = c.item
+					local value = c.value
+					local value2 = c.value2
+					local name = c.name or getName( id )
+					if getElementData(source, "daritem.id") then outputChatBox("¡Da o guarda el item antes de dar otro!",source, 255, 0, 0) return end
+					setElementData(source, "daritem.id", id)
+					setElementData(source, "daritem.value", value)
+					setElementData(source, "daritem.name", tostring(name))
+					setElementData(source, "daritem.slot", tonumber(slot))
+					setElementData(source, "daritem.index", tonumber(c.index) or tonumber(c.value2))
+					if value2 then
+						setElementData(source, "daritem.value2", tonumber(value2))
+					end
+					if id == 29 then
+						outputChatBox("Para dar un arma debes de sacarla y usar /dararma [jugador].",source, 255, 0, 0)
+						removeElementData(source, "daritem.id")
+						removeElementData(source, "daritem.value")
+						removeElementData(source, "daritem.name")
+						removeElementData(source, "daritem.value2")
+						removeElementData(source, "daritem.index")
+						removeElementData(source, "daritem.slot")
+						return			
+					end
+					outputChatBox("Pon /daritem [id] para dar un/a "..tostring(name)..".",source, 0, 255, 0)
+				end
+			end
+		end
+	end
+)
+
+function darItemAUsuario(player,cmd,id)
+	local otro, nombre = exports.players:getFromName(player, id)
+	if not otro then outputChatBox("Jugador no encontrado.",player, 255, 0, 0) return end
+	if player == otro then
+		outputChatBox("¿Por qué ibas a querer darte un item a ti mismo?", player, 255, 0, 0)
+		exports.logsic:addLogMessage("bug-daritem", tostring(getPlayerName(player)))
+		return
+	end
+	local x, y, z = getElementPosition(player)
+	local x2, y2, z2 = getElementPosition(otro)
+	local distance = getDistanceBetweenPoints3D(x, y, z, x2, y2, z2)
+	if distance > 3 then outputChatBox("El jugador seleccionado está demasiado lejos.", player, 255, 0, 0) return end
+	if not getElementData(player, "daritem.id") then outputChatBox("Selecciona primero un item desde el inventario", player, 255, 0, 0) return end
+	local transferFromItemIndex = getElementData(player, "daritem.index")
+	local daritemSlot = getElementData(player, "daritem.slot")
+	local removedItem = daritemSlot and get(player)[daritemSlot]
+	if removedItem and tonumber(removedItem.index) then
+		transferFromItemIndex = tonumber(removedItem.index)
+	end
+	local itemRemoved = false
+	if daritemSlot and take(player, daritemSlot) then
+		itemRemoved = true
+	elseif take2(player, getElementData(player, "daritem.id"), getElementData(player, "daritem.value"), true) then
+		itemRemoved = true
+	end
+	if itemRemoved then
+		if getElementData(player, "daritem.value2") then
+			give(
+				otro,
+				getElementData(player, "daritem.id"),
+				getElementData(player, "daritem.value"),
+				tostring(getElementData(player, "daritem.name")),
+				tonumber(getElementData(player, "daritem.value2")),
+				transferFromItemIndex
+			)
+		else
+			if tonumber(getElementData(player, "daritem.id")) == 7 then
+				local val = string.format("%13.0f", getElementData(player, "daritem.value"))
+				give(
+					otro,
+					getElementData(player, "daritem.id"),
+					val,
+					tostring(getElementData(player, "daritem.name")),
+					nil,
+					transferFromItemIndex
+				)
+			else
+				give(
+					otro,
+					getElementData(player, "daritem.id"),
+					getElementData(player, "daritem.value"),
+					tostring(getElementData(player, "daritem.name")),
+					nil,
+					transferFromItemIndex
+				)
+			end
+		end
+		exports.chat:me( player, "entrega un/a "..tostring(getElementData(player, "daritem.name")).." a "..getPlayerName(otro):gsub("_", " "), "(Dar Item)" )
+		exports.chat:me( otro, "coge el/la "..tostring(getElementData(player, "daritem.name")).." que le ha dado "..getPlayerName(player):gsub("_", " "), "(Dar Item)")
+		-- Now, we should check if player has clock and bag to render it or not.
+		if has(player, 9) then
+			setPlayerHudComponentVisible(player, "clock", true)
+			setElementData(player, "tieneReloj", true)
+		else
+			setPlayerHudComponentVisible(player, "clock", false)
+			removeElementData(player, "tieneReloj")	
+		end
+		if (getElementData(player, "daritem.id") == 32) and (has(player, 32) == false) then
+			if getElementData(player, "radio:Estado") == true then
+				setPlayerRadioVisualState(player, false)
+
+				triggerClientEvent(player, "voice:ConfigurarVozAlEntrar", player, player, true)
+			end
+		end
+
+		if has(player, 12) then
+			local i1, i2, t = has(player, 12)
+			if getElementData ( player, "Bags" ) then
+				removeElementData ( player, "Bags" )
+				removeElementData ( player, "BagsModel" )
+				destroyElement (mochila [player])
+			end
+			setElementData ( player, "Bags", true )
+			setElementData ( player, "BagsModel", tonumber(t.value))
+			local x,y,z = getElementPosition (player)
+			local dim = getElementDimension (player)
+			local int = getElementInterior (player)
+			if isElement (mochila [player]) then destroyElement (mochila [player]) end						 
+			mochila [player] = createObject ( t.value, x, y, z )
+			setElementDimension ( mochila [player], dim )
+			setElementInterior ( mochila [player], int )
+			if tonumber(t.value) == 2081 then
+				exports.bone_attach:attachElementToBone(mochila [player],player,3,0,-0.2,0,90,0,0)
+			elseif tonumber(t.value) == 2082 then
+				exports.bone_attach:attachElementToBone(mochila [player],player,3,0,0,-0.15,0,0,180)
+			elseif tonumber(t.value) == 2083 then
+				exports.bone_attach:attachElementToBone(mochila [player],player,3,0,0,-0.2,0,0,180)
+			elseif tonumber(t.value) == 2084 then
+				exports.bone_attach:attachElementToBone(mochila [player],player,3,0,-0.14,0, 90,0,0)
+			end
+		else	
+			if getElementData ( player, "Bags" ) or isElement (mochila [player]) then
+				removeElementData ( player, "Bags" )
+				removeElementData ( player, "BagsModel" )
+				destroyElement (mochila [player])
+			end
+		end
+		-- End check
+		removeElementData(player, "daritem.id")
+		removeElementData(player, "daritem.value")
+		removeElementData(player, "daritem.name")
+		removeElementData(player, "daritem.value2")
+		removeElementData(player, "daritem.index")
+		removeElementData(player, "daritem.slot")
+	else
+		outputChatBox("No puedes dar un item que no tienes.", player, 255, 0, 0)
+	end
+end
+addCommandHandler("daritem",darItemAUsuario)
+
+-- function alDesconectarse ()
+	-- if source and getElementData(source, "daritem.id") then
+		-- guardarItemUsuario(source)
+	-- end
+-- end
+-- addEventHandler("onCharacterLogout", getRootElement(), alDesconectarse)
+-- addEventHandler("onPlayerQuit", getRootElement(), alDesconectarse)
+
+-- function guardarItemUsuario(player)
+	-- if not getElementData(player, "daritem.id") then outputChatBox("Selecciona primero un item desde el inventario.", player, 255, 0, 0) return end
+	-- if getElementData(player, "daritem.value2") then
+		-- give( player, getElementData(player, "daritem.id"), getElementData(player, "daritem.value"), tostring(getElementData(player, "daritem.name")), tonumber(getElementData(player, "daritem.value2")) )
+	-- else
+		-- give( player, getElementData(player, "daritem.id"), getElementData(player, "daritem.value"), tostring(getElementData(player, "daritem.name")) )
+	-- end
+	-- outputChatBox("Has guardado tu item correctamente.", player, 0, 255, 0)
+	-- removeElementData(player, "daritem.id")
+	-- removeElementData(player, "daritem.value")
+	-- removeElementData(player, "daritem.name")
+	-- removeElementData(player, "daritem.value2")
+-- end
+--addCommandHandler("guardaritem",guardarItemUsuario)
+ 
+function quitarCasco(source)
+	if isElement (casco [source]) or getElementData ( source, "Cascos" ) == 1 then		
+		exports.chat:me( source, "se quita el casco." )
+		removeElementData ( source, "Cascos" )
+		if isElement(casco [source]) then destroyElement (casco [source]) end
+    end
+end 
+ 
+addEvent( "items:getFromMaletero", true )
+addEventHandler( "items:getFromMaletero", root,
+	function( slot, amount, vehicleID )
+		if not (source and exports.players:isLoggedIn( source ) and client == source and slot) then return end
+		vehicleID = tonumber(vehicleID) or tonumber(getElementData(source, "mid"))
+		if not vehicleID then
+			outputChatBox("No se detectó el vehículo del maletero. Cierra y vuelve a abrirlo.", source, 255, 80, 80)
+			return
+		end
+		amount = tonumber(amount) or 1
+		if amount < 1 then return end
+
+		-- Ítem de referencia (el que seleccionó el jugador)
+		local refRows = exports.sql:query_assoc("SELECT `index`, item, value, value2, name FROM maleteros WHERE `index` = "..tonumber(slot).." AND vehicleID = "..vehicleID.." LIMIT 1")
+		if not refRows or not refRows[1] then return end
+		local ref = refRows[1]
+		triggerEvent("onMaleteroItemTakenLog", root, source, vehicleID, ref.item, ref.name, ref.value, ref.value2, tonumber(slot))
+
+		local function giveFromRow(row)
+			local ok
+			-- PARCHE SISTEMA MÓVIL --
+			if row.item == 7 then
+				ok = give( source, row.item, string.format("%13.0f",row.value), (tostring(row.name) or exports.items:getName( row.item )), tonumber(row.value2))
+			else
+				if tonumber(row.value) ~= nil then
+					ok = give( source, row.item, tonumber(row.value), (tostring(row.name) or exports.items:getName( row.item )), tonumber(row.value2))
+				else
+					ok = give( source, row.item, tostring(row.value), (tostring(row.name) or exports.items:getName( row.item )), tonumber(row.value2))
+				end
+			end
+			-- FIN PARCHE --
+			if ok then
+				exports.sql:query_free("DELETE FROM maleteros WHERE `index` = "..tonumber(row.index))
+				return true
+			end
+			return false
+		end
+
+		local taken = 0
+		local itemName = ref.name or exports.items:getName( ref.item )
+		while taken < amount do
+			local row
+			if taken == 0 then
+				row = ref
+			else
+				-- Buscar otro ítem igual en el mismo maletero
+				local nameCond = ref.name and ("name = '"..exports.sql:escape_string(tostring(ref.name)).."'") or "name IS NULL"
+				local valueCond = "value = '"..exports.sql:escape_string(tostring(ref.value)).."'"
+				local value2Cond = ref.value2 and ("value2 = "..tonumber(ref.value2)) or "value2 IS NULL"
+				local q = string.format(
+					"SELECT `index`, item, value, value2, name FROM maleteros WHERE vehicleID = %d AND item = %d AND %s AND %s AND %s LIMIT 1",
+					vehicleID, ref.item, valueCond, value2Cond, nameCond
+				)
+				local rows = exports.sql:query_assoc(q)
+				if rows and rows[1] then
+					row = rows[1]
+				else
+					row = nil
+				end
+			end
+			if not row then break end
+			if not giveFromRow(row) then
+				if taken == 0 then
+					outputChatBox("No tienes espacio suficiente en el inventario.", source, 255, 80, 80)
+				elseif taken < amount then
+					outputChatBox("Solo pudiste sacar "..taken.." de "..amount.." (inventario lleno).", source, 255, 200, 80)
+				end
+				break
+			end
+			taken = taken + 1
+		end
+		if taken > 0 then
+			local msg = taken == 1 and ("saca un/a "..itemName.." del maletero.") or ("saca "..taken.." "..itemName.." del maletero.")
+			exports.chat:me(source, msg)
+		end
+
+		local sql2 = exports.sql:query_assoc("SELECT `index`, item, value, value2, name FROM maleteros WHERE vehicleID = "..vehicleID)
+		triggerClientEvent(source, "onAbrirMaletero", source, source, vehicleID, 2, sql2)
+	end
+)
+
+addEvent( "items:giveToMaletero", true )
+addEventHandler( "items:giveToMaletero", root,
+	function( slot, amount, vehicleID )
+		if source ~= client or not slot then return end
+		if not exports.players:isLoggedIn( source ) then return end
+		amount = tonumber(amount) or 1
+		if amount < 1 then return end
+		vehicleID = tonumber(vehicleID) or tonumber(getElementData(source, "mid"))
+		if not vehicleID then
+			outputChatBox("No se detectó el vehículo del maletero. Cierra el inventario y vuelve a abrir el maletero.", source, 255, 80, 80)
+			return
+		end
+		local function sameItem(a, b)
+			if not a or not b then return false end
+			if a.item ~= b.item then return false end
+			if tostring(a.value) ~= tostring(b.value) then return false end
+			if tostring(a.value2 or "") ~= tostring(b.value2 or "") then return false end
+			if tostring(a.name or "") ~= tostring(b.name or "") then return false end
+			return true
+		end
+		local inv = get( source )
+		if not inv then return end
+		local ref = inv[slot]
+		if not ref then return end
+		local inserted = 0
+		while inserted < amount do
+			local currentInv = get(source) or {}
+			local foundSlot
+			for s = #currentInv, 1, -1 do
+				if sameItem(currentInv[s], ref) then
+					foundSlot = s
+					break
+				end
+			end
+			if not foundSlot then break end
+			local item = currentInv[foundSlot]
+			if not item then break end
+			local id = item.item
+			local value = item.value
+			local value2 = item.value2
+			local name = item.name or exports.items:getName( id )
+			local name2 = "NULL"
+			if name then
+				name2 = "'" .. exports.sql:escape_string( tostring( name ) ) .. "'"
+			else
+				name = nil
+			end
+			if id == 7 then
+				value = string.format("%13.0f",value)
+			end
+			local index, error = exports.sql:query_insertid( "INSERT INTO maleteros (vehicleID, item, value, name) VALUES (" .. vehicleID .. ", " .. id .. ", '%s', " .. name2 .. ")", value )
+			if index and not error then
+				take( source, foundSlot )
+				if value2 then
+					exports.sql:query_free("UPDATE maleteros SET value2 = "..tonumber(value2).." WHERE `index` = "..index)
+				end
+				if id == 9 then
+					if has(source, 9) then
+						setPlayerHudComponentVisible(source, "clock", true)
+						setElementData(source, "tieneReloj", true)
+					else
+						setPlayerHudComponentVisible(source, "clock", false)
+						removeElementData(source, "tieneReloj")
+					end
+				elseif id == 32 then
+					if getElementData(source, "radio:Estado") == true then
+						setPlayerRadioVisualState(source, false)
+						triggerClientEvent(source, "voice:ConfigurarVozAlEntrar", source, source, true)
+					end
+				elseif id == 12 then
+					if has(source, 12) then
+						local i1, i2, t = has(source, 12)
+						if tonumber(t.value) > 5 then
+							if getElementData ( source, "Bags" ) then
+								removeElementData ( source, "Bags" )
+								removeElementData ( source, "BagsModel" )
+								destroyElement (mochila [source])
+							end
+							setElementData ( source, "Bags", true )
+							setElementData ( source, "BagsModel", tonumber(t.value) )
+							local x,y,z = getElementPosition (source)
+							local dim = getElementDimension (source)
+							local int = getElementInterior (source)
+							if isElement (mochila [source]) then destroyElement (mochila [source]) end
+							mochila [source] = createObject ( t.value, x, y, z )
+							setElementDimension ( mochila [source], dim )
+							setElementInterior ( mochila [source], int )
+							if tonumber(t.value) == 2081 then
+								exports.bone_attach:attachElementToBone(mochila [source],source,3,0,-0.2,0,90,0,0)
+							elseif tonumber(t.value) == 2082 then
+								exports.bone_attach:attachElementToBone(mochila [source],source,3,0,0,-0.15,0,0,180)
+							elseif tonumber(t.value) == 2083 then
+								exports.bone_attach:attachElementToBone(mochila [source],source,3,0,0,-0.2,0,0,180)
+							elseif tonumber(t.value) == 2084 then
+								exports.bone_attach:attachElementToBone(mochila [source],source,3,0,-0.14,0, 90,0,0)
+							end
+						else
+							outputChatBox("Por favor, usa las mochila/s de tu inventario para actualizarlas al nuevo sistema.", source, 255, 0, 0)
+						end
+					else
+						if getElementData ( source, "Bags" ) then
+							removeElementData ( source, "Bags" )
+							removeElementData ( source, "BagsModel" )
+							destroyElement (mochila [source])
+						end
+					end
+				end
+				inserted = inserted + 1
+			else
+				outputDebugString(error)
+				break
+			end
+		end
+		if inserted > 0 then
+			local itemName = ref.name or exports.items:getName( ref.item )
+			local msg = inserted == 1 and ("guarda un/a "..itemName.." en el maletero.") or ("guarda "..inserted.." "..itemName.." en el maletero.")
+			exports.chat:me( source, msg )
+		end
+		local sql2 = exports.sql:query_assoc("SELECT `index`, item, value, value2, name FROM maleteros WHERE vehicleID = "..vehicleID)
+		triggerClientEvent(source, "onAbrirMaletero", source, source, vehicleID, 3, sql2)
+	end
+)
+
+-- Compara dos valores para un item (usa normalización)
+local function valuesMatch(itemId, v1, v2)
+	if itemId == 7 then
+		return string.format("%13.0f", tonumber(v1) or 0) == string.format("%13.0f", tonumber(v2) or 0)
+	end
+	if itemId == 29 or itemId == 43 or itemId == 40 or itemId == 59 or itemId == 62 then
+		return tonumber(v1) == tonumber(v2)
+	end
+	return tostring(v1 or "") == tostring(v2 or "")
+end
+
+local ITEMS_IGNORE_VALUE2_TRANSFER = {
+	[22]=true, [23]=true, [24]=true, [25]=true, [26]=true, [27]=true, [28]=true,
+	[29]=true, [30]=true, [31]=true, [32]=true, [33]=true, [34]=true,
+	[40]=true, [43]=true, [59]=true, [62]=true,
+}
+local function itemMatchesForTransfer(id, a, b)
+	if not a or not b or a.item ~= id or b.item ~= id then return false end
+	if not valuesMatch(id, a.value, b.value) then return false end
+	if (a.name or "") ~= (b.name or "") then return false end
+	if ITEMS_IGNORE_VALUE2_TRANSFER[id] then return true end
+	return tostring(a.value2 or "") == tostring(b.value2 or "")
+end
+
+addEvent( "items:getFromMueble", true )
+addEventHandler( "items:getFromMueble", root,
+	function( slot, amount )
+		if source and exports.players:isLoggedIn( source ) and client == source and slot then
+			amount = tonumber(amount) or 1
+			if amount < 1 then return end
+			local sql = exports.sql:query_assoc("SELECT * FROM items_muebles WHERE `index` = "..slot)
+			local muebleID = tonumber(getElementData(source, "muebleID"))
+			if not muebleID or not sql or #sql == 0 then return end
+			local v = sql[1]
+			if v.item == 7 or v.item == 47 then amount = 1 end
+			local taken = 0
+			for _ = 1, amount do
+				local rows = exports.sql:query_assoc("SELECT * FROM items_muebles WHERE muebleID = "..muebleID.." AND item = "..v.item.." AND value = '"..exports.sql:escape_string(tostring(v.value)).."' AND "..(v.name and ("name = '"..exports.sql:escape_string(tostring(v.name)).."'") or "name IS NULL").." ORDER BY `index` LIMIT 1")
+				if not rows or #rows == 0 then break end
+				local row = rows[1]
+				local idx = row.index
+				if row.item == 7 then
+					if not give(source, row.item, string.format("%13.0f",row.value), (tostring(row.name) or exports.items:getName(row.item)), tonumber(row.value2)) then break end
+				else
+					if tonumber(row.value) ~= nil then
+						if not give(source, row.item, tonumber(row.value), (tostring(row.name) or exports.items:getName(row.item)), tonumber(row.value2)) then break end
+					else
+						if not give(source, row.item, tostring(row.value), (tostring(row.name) or exports.items:getName(row.item)), tonumber(row.value2)) then break end
+					end
+				end
+				exports.sql:query_free("DELETE FROM items_muebles WHERE `index` = "..idx)
+				taken = taken + 1
+			end
+			if taken > 0 then
+				local itemName = v.name or exports.items:getName(v.item)
+				local msg = taken == 1 and ("coge un/a "..itemName.." del mueble.") or ("coge "..taken.." "..itemName.." del mueble.")
+				exports.chat:me(source, msg)
+			end
+			local sql2 = exports.sql:query_assoc("SELECT `index`, item, value, value2, name FROM items_muebles WHERE muebleID = "..getElementData(source, "muebleID"))
+			triggerClientEvent(source, "onAbrirMueble", source, source, getElementData(source, "muebleID"), 2, sql2)
+		end
+	end
+)
+ 
+addEvent( "items:giveToMueble", true )
+addEventHandler( "items:giveToMueble", root,
+	function( slot, amount )
+		if source == client and slot then
+			if exports.players:isLoggedIn( source ) then
+				amount = tonumber(amount) or 1
+				if amount < 1 then return end
+				local item = get( source )[ slot ]
+				if not item then return end
+				local id = item.item
+				local muebleID = tonumber(getElementData(source, "muebleID"))
+				if not muebleID then return end
+				if item.value == "Objeto Robado" then
+					outputChatBox("No esta permitido hacer esto.", source, 234, 90, 33)
+					return
+				end
+				if id == 12 or id == 47 then amount = 1 end
+				local stored = 0
+				for _ = 1, amount do
+					local inv = get(source) or {}
+					local foundSlot, foundItem
+					for s = #inv, 1, -1 do
+						if itemMatchesForTransfer(id, inv[s], item) then
+							foundSlot = s
+							foundItem = inv[s]
+							break
+						end
+					end
+					if not foundSlot then break end
+					local value = foundItem.value
+					local value2 = foundItem.value2
+					local name = foundItem.name or exports.items:getName(id)
+					local name2 = name and ("'" .. exports.sql:escape_string( tostring(name) ) .. "'") or "NULL"
+					if id == 7 then value = string.format("%13.0f", value) end
+					local idx, err = exports.sql:query_insertid("INSERT INTO items_muebles (muebleID, item, value, name) VALUES (" .. muebleID .. ", " .. id .. ", '%s', " .. name2 .. ")", value)
+					if idx and not err then
+						take(source, foundSlot)
+						if value2 then exports.sql:query_free("UPDATE items_muebles SET value2 = " .. tonumber(value2) .. " WHERE `index` = " .. idx) end
+						stored = stored + 1
+					else break end
+				end
+				if stored > 0 then
+					local name = item.name or exports.items:getName(id)
+					local msg = stored == 1 and ("guarda un/a " .. name .. " en el mueble.") or ("guarda " .. stored .. " objetos en el mueble.")
+					exports.chat:me( source, msg )
+					if id == 9 then
+						if has(source, 9) then
+							setPlayerHudComponentVisible(source, "clock", true)
+							setElementData(source, "tieneReloj", true)
+						else
+							setPlayerHudComponentVisible(source, "clock", false)
+							removeElementData(source, "tieneReloj")
+						end
+					elseif id == 32 then
+						if getElementData(source, "radio:Estado") == true then
+							setPlayerRadioVisualState(source, false)
+							triggerClientEvent(source, "voice:ConfigurarVozAlEntrar", source, source, true)
+						end
+					elseif id == 12 then
+						if has(source, 12) then
+							local i1, i2, t = has(source, 12)
+							if t and tonumber(t.value) > 5 then
+								if getElementData(source, "Bags") then
+									removeElementData(source, "Bags")
+									removeElementData(source, "BagsModel")
+									destroyElement(mochila[source])
+								end
+								setElementData(source, "Bags", true)
+								setElementData(source, "BagsModel", tonumber(t.value))
+								local x,y,z = getElementPosition(source)
+								local dim = getElementDimension(source)
+								local int = getElementInterior(source)
+								if isElement(mochila[source]) then destroyElement(mochila[source]) end
+								mochila[source] = createObject(t.value, x, y, z)
+								setElementDimension(mochila[source], dim)
+								setElementInterior(mochila[source], int)
+								if tonumber(t.value) == 2081 then
+									exports.bone_attach:attachElementToBone(mochila[source], source, 3, 0, -0.2, 0, 90, 0, 0)
+								elseif tonumber(t.value) == 2082 then
+									exports.bone_attach:attachElementToBone(mochila[source], source,3,0,0,-0.15,0,0,180)
+								elseif tonumber(t.value) == 2083 then
+									exports.bone_attach:attachElementToBone(mochila[source], source,3,0,0,-0.2,0,0,180)
+								elseif tonumber(t.value) == 2084 then
+									exports.bone_attach:attachElementToBone(mochila[source], source, 3, 0, -0.14, 0, 90, 0, 0)
+								end
+							else
+								outputChatBox("Por favor, usa las mochila/s de tu inventario para actualizarlas al nuevo sistema.", source, 255, 0, 0)
+							end
+						else
+							if getElementData(source, "Bags") then
+								removeElementData(source, "Bags")
+								removeElementData(source, "BagsModel")
+								destroyElement(mochila[source])
+							end
+						end
+					elseif id == 47 then
+						local i1, i2, t = has(source, 47)
+						if t and has(source, 47) and tonumber(t.value) > 5 then
+							if getElementData(source, "Boxes") then
+								removeElementData(source, "Boxes")
+								removeElementData(source, "BoxesModel")
+								destroyElement(caja[source])
+							end
+							setElementData(source, "Boxes", true)
+							setElementData(source, "BoxesModel", tonumber(t.value))
+							local x, y, z = getElementPosition(source)
+							local dim, int = getElementDimension(source), getElementInterior(source)
+							if isElement(caja[source]) then destroyElement(caja[source]) end
+							caja[source] = createObject(t.value, x, y, z)
+							setElementDimension(caja[source], dim)
+							setElementInterior(caja[source], int)
+							setPedAnimation(source, "CARRY", "crry_prtial", 0, true, false, true, true)
+							triggerClientEvent(source, "toggleActions", source, false)
+							if tonumber(t.value) == 1271 then
+								exports.bone_attach:attachElementToBone(caja[source], source, 3, 0, 0.5, 0.35, 0, 0, 0)
+							end
+						else
+							if getElementData(source, "Boxes") then
+								removeElementData(source, "Boxes")
+								removeElementData(source, "BoxesModel")
+								destroyElement(caja[source])
+							end
+						end
+					end
+					local sql2 = exports.sql:query_assoc("SELECT `index`, item, value, value2, name FROM items_muebles WHERE muebleID = "..getElementData(source, "muebleID"))
+					triggerClientEvent(source, "onAbrirMueble", source, source, getElementData(source, "muebleID"), 3, sql2)
+				end
+			end
+		end
+	end
+)
+
+
+addEvent( "items:getFromMochila", true )
+addEventHandler( "items:getFromMochila", root,
+	function( slot, amount )
+		if not (source and exports.players:isLoggedIn( source ) and client == source and slot) then return end
+		if getElementData(source, "crp_fabricV2:crafting") then
+			outputChatBox("No puedes mover objetos mientras fabricas.", source, 255, 0, 0)
+			return
+		end
+		local mochilaID = tonumber(getElementData(source, "mochilaID"))
+		if not mochilaID then return end
+		amount = tonumber(amount) or 1
+		if amount < 1 then return end
+		local refRows = exports.sql:query_assoc("SELECT `index`, item, value, value2, name FROM items_mochilas WHERE `index` = "..tonumber(slot).." AND mochilaID = "..mochilaID.." LIMIT 1")
+		if not refRows or not refRows[1] then return end
+		local ref = refRows[1]
+		local function giveFromRow(row)
+			if row.item == 7 then
+				give( source, row.item, string.format("%13.0f",row.value), (tostring(row.name) or exports.items:getName( row.item )), tonumber(row.value2))
+			else
+				give( source, row.item, tostring(row.value), (tostring(row.name) or exports.items:getName( row.item )), tonumber(row.value2))
+			end
+			exports.sql:query_free("DELETE FROM items_mochilas WHERE `index` = "..tonumber(row.index))
+		end
+		local taken = 0
+		local itemName = ref.name or exports.items:getName( ref.item )
+		while taken < amount do
+			local row
+			if taken == 0 then
+				row = ref
+			else
+				local nameCond = ref.name and ("name = '"..exports.sql:escape_string(tostring(ref.name)).."'") or "name IS NULL"
+				local valueCond = "value = '"..exports.sql:escape_string(tostring(ref.value)).."'"
+				local value2Cond = ref.value2 and ("value2 = "..tonumber(ref.value2)) or "value2 IS NULL"
+				local q = string.format(
+					"SELECT `index`, item, value, value2, name FROM items_mochilas WHERE mochilaID = %d AND item = %d AND %s AND %s AND %s LIMIT 1",
+					mochilaID, ref.item, valueCond, value2Cond, nameCond
+				)
+				local rows = exports.sql:query_assoc(q)
+				if rows and rows[1] then
+					row = rows[1]
+				else
+					row = nil
+				end
+			end
+			if not row then break end
+			giveFromRow(row)
+			taken = taken + 1
+		end
+		if taken > 0 then
+			local msg = taken == 1 and ("saca un/a "..itemName.." de la mochila.") or ("saca "..taken.." "..itemName.." de la mochila.")
+			exports.chat:me(source, msg)
+		end
+		local sql2 = exports.sql:query_assoc("SELECT `index`, item, value, value2, name FROM items_mochilas WHERE mochilaID = "..mochilaID)
+		triggerClientEvent(source, "onAbrirMochila", source, mochilaID, 2, sql2)
+	end
+)
+ 
+ 
+addEvent( "items:giveToMochila", true )
+addEventHandler( "items:giveToMochila", root,
+	function( slot, amount )
+		if source ~= client or not slot then return end
+		if not exports.players:isLoggedIn( source ) then return end
+		if getElementData(source, "crp_fabricV2:crafting") then
+			outputChatBox("No puedes mover objetos mientras fabricas.", source, 255, 0, 0)
+			return
+		end
+		amount = tonumber(amount) or 1
+		if amount < 1 then return end
+		local mochilaID = tonumber(getElementData(source, "mochilaID"))
+		if not mochilaID then return end
+		local function sameItem(a, b)
+			if not a or not b then return false end
+			if a.item ~= b.item then return false end
+			if tostring(a.value) ~= tostring(b.value) then return false end
+			if tostring(a.value2 or "") ~= tostring(b.value2 or "") then return false end
+			if tostring(a.name or "") ~= tostring(b.name or "") then return false end
+			return true
+		end
+		local inv = get( source )
+		if not inv then return end
+		local ref = inv[slot]
+		if not ref then return end
+		local inserted = 0
+		while inserted < amount do
+			local currentInv = get(source) or {}
+			local foundSlot
+			for s = #currentInv, 1, -1 do
+				if sameItem(currentInv[s], ref) then
+					foundSlot = s
+					break
+				end
+			end
+			if not foundSlot then break end
+			local item = currentInv[foundSlot]
+			if not item then break end
+			local id = item.item
+			local value = item.value
+			local value2 = item.value2
+			local name = item.name or exports.items:getName( id )
+			if id == 12 then return end
+			local name2 = "NULL"
+			if name then
+				name2 = "'" .. exports.sql:escape_string( tostring( name ) ) .. "'"
+			else
+				name = nil
+			end
+			if id == 7 then
+				value = string.format("%13.0f",value)
+			end
+			local index, error = exports.sql:query_insertid( "INSERT INTO items_mochilas (mochilaID, item, value, name) VALUES (" .. mochilaID .. ", " .. id .. ", '%s', " .. name2 .. ")", value )
+			if index and not error then
+				take( source, foundSlot )
+				if value2 then
+					exports.sql:query_free("UPDATE items_mochilas SET value2 = "..tonumber(value2).." WHERE `index` = "..index)
+				end
+				if id == 9 then
+					if has(source, 9) then
+						setPlayerHudComponentVisible(source, "clock", true)
+						setElementData(source, "tieneReloj", true)
+					else
+						setPlayerHudComponentVisible(source, "clock", false)
+						removeElementData(source, "tieneReloj")
+					end
+				elseif id == 32 then
+					if getElementData(source, "radio:Estado") == true then
+						setPlayerRadioVisualState(source, false)
+						triggerClientEvent(source, "voice:ConfigurarVozAlEntrar", source, source, true)
+					end
+				elseif id == 12 then
+					if has(source, 12) then
+						local i1, i2, t = has(source, 12)
+						if tonumber(t.value) > 5 then
+							if getElementData ( source, "Bags" ) then
+								removeElementData ( source, "Bags" )
+								removeElementData ( source, "BagsModel" )
+								destroyElement (mochila [source])
+							end
+							setElementData ( source, "Bags", true )
+							setElementData ( source, "BagsModel", tonumber(t.value))
+							local x,y,z = getElementPosition (source)
+							local dim = getElementDimension (source)
+							local int = getElementInterior (source)
+							if isElement (mochila [source]) then destroyElement (mochila [source]) end
+							mochila [source] = createObject ( t.value, x, y, z )
+							setElementDimension ( mochila [source], dim )
+							setElementInterior ( mochila [source], int )
+							if tonumber(t.value) == 2081 then
+								exports.bone_attach:attachElementToBone(mochila [source],source,3,0,-0.2,0,90,0,0)
+							elseif tonumber(t.value) == 2082 then
+								exports.bone_attach:attachElementToBone(mochila [source],source,3,0,0,-0.15,0,0,180)
+							elseif tonumber(t.value) == 2083 then
+								exports.bone_attach:attachElementToBone(mochila [source],source,3,0,0,-0.2,0,0,180)
+							elseif tonumber(t.value) == 2084 then
+								exports.bone_attach:attachElementToBone(mochila [source],source,3,0,-0.14,0, 90,0,0)
+							end
+						else
+							outputChatBox("Por favor, usa las mochila/s de tu inventario para actualizarlas al nuevo sistema.", source, 255, 0, 0)
+						end
+					else
+						if getElementData ( source, "Bags" ) then
+							removeElementData ( source, "Bags" )
+							removeElementData ( source, "BagsModel" )
+							destroyElement (mochila [source])
+						end
+					end
+				end
+				inserted = inserted + 1
+			else
+				outputDebugString(error)
+				break
+			end
+		end
+		if inserted > 0 then
+			local itemName = ref.name or exports.items:getName( ref.item )
+			local msg = inserted == 1 and ("guarda un/a "..itemName.." en la mochila.") or ("guarda "..inserted.." "..itemName.." en la mochila.")
+			exports.chat:me( source, msg )
+		end
+		local sql2 = exports.sql:query_assoc("SELECT `index`, item, value, value2, name FROM items_mochilas WHERE mochilaID = "..mochilaID)
+		triggerClientEvent(source, "onAbrirMochila", source, mochilaID, 3, sql2)
+	end
+)
+
+
+function cerrarMochila()
+	exports.chat:me(source, "cierra la mochila.", "(Mochila)")
+	removeElementData(source, "nogui")
+	removeElementData(source, "mochilaID")
+end 
+addEvent("onCerrarMochila", true)
+addEventHandler("onCerrarMochila", getRootElement(), cerrarMochila)
+
+
+addEvent( "items:destroy", true )
+addEventHandler( "items:destroy", root,
+	function( slot )
+		if source == client then
+			if exports.players:isLoggedIn( source ) then
+				local item = get( source )[ slot ]
+				if item then
+					local id = item.item
+					local value = item.value
+					local name = item.name or getName( id )
+					take( source, slot )
+					if id == 27 then
+						exports.chat:me( source, "se deshizo de un/a " .. exports.muebles:getNombreMueble(value) .. "." )
+					else
+
+						if id == 9 then
+							if has(source, 9) then
+								setPlayerHudComponentVisible(source, "clock", true)
+								setElementData(source, "tieneReloj", true)
+							else
+								setPlayerHudComponentVisible(source, "clock", false)
+								removeElementData(source, "tieneReloj")
+							end
+						elseif id == 123 then
+							local t = fromJSON(value)
+							_toys[t[2]] = _toys[t[2]] or {}
+							_toys[t[2]][source] = _toys[t[2]][source] or {}
+
+							if isElement(_toys[t[2]][source][1]) and _toys[t[2]][source][2] == t[1] then
+								exports.bone_attach:detachElementFromBone(_toys[t[2]][source][1])
+								destroyElement(_toys[t[2]][source][1])
+							end
+						elseif id == 32 then
+							if getElementData(source, "radio:Estado") == true then
+								setPlayerRadioVisualState(source, false)
+
+								triggerClientEvent(source, "voice:ConfigurarVozAlEntrar", source, source, true)
+							end
+						elseif id == 12 then
+							if has(source, 12) then
+								local i1, i2, t = has(source, 12)
+								if tonumber(t.value) > 5 then
+									if getElementData ( source, "Bags" ) then
+										removeElementData ( source, "Bags" )
+										removeElementData ( source, "BagsModel" )
+										destroyElement (mochila [source])
+									end
+									setElementData ( source, "Bags", true )
+									setElementData ( source, "BagsModel", tonumber(t.value))
+									local x,y,z = getElementPosition (source)
+									local dim = getElementDimension (source)
+									local int = getElementInterior (source)
+									if isElement (mochila [source]) then destroyElement (mochila [source]) end						 
+									mochila [source] = createObject ( t.value, x, y, z )
+									setElementDimension ( mochila [source], dim )
+									setElementInterior ( mochila [source], int )
+									if tonumber(t.value) == 2081 then
+										exports.bone_attach:attachElementToBone(mochila [source],source,3,0,-0.2,0,90,0,0)
+									elseif tonumber(t.value) == 2082 then
+										exports.bone_attach:attachElementToBone(mochila [source],source,3,0,0,-0.15,0,0,180)
+									elseif tonumber(t.value) == 2083 then
+										exports.bone_attach:attachElementToBone(mochila [source],source,3,0,0,-0.2,0,0,180)
+									elseif tonumber(t.value) == 2084 then
+										exports.bone_attach:attachElementToBone(mochila [source],source,3,0,-0.14,0, 90,0,0)
+									end
+								else
+									outputChatBox("Por favor, usa las mochila/s de tu inventario para actualizarlas al nuevo sistema.", source, 255, 0, 0)
+								end
+							else
+								if getElementData ( source, "Bags" ) then
+									removeElementData ( source, "Bags" )
+									removeElementData ( source, "BagsModel" )
+									destroyElement (mochila [source])
+								end
+							end
+						end
+						exports.chat:me( source, "se deshizo de un/a " .. name .. "." )
+					end
+				end
+			end
+		end
+	end
+)
+
+addCommandHandler( "giveitem",
+	function( player, commandName, other, id, ... )
+		local id = tonumber( id )
+		if other and id and ( ... ) then
+			local other, pname = exports.players:getFromName( player, other )
+			if other then
+				-- check if it's a valid item id
+				if id >= 0 and id <= #item_list then
+					-- we need to split our name and value apart
+					local arguments = { ... }
+					local value = { }
+					local name
+					for k, v in ipairs( arguments ) do
+						if not name then
+							if v == "--" then
+								name = { }
+							else
+								table.insert( value, v )
+							end
+						else
+							table.insert( name, v )
+						end
+					end
+					
+					-- get nicer values
+					value = table.concat( value, " " )
+					value = tonumber( value ) or value
+					if name then
+						name = table.concat( name, " " )
+						if #name == 0 then
+							name = nil
+						end
+					end
+					
+					-- phone workaround: we need at this point make sure we have a unique phone with a non-arbitrary number
+					if id == 7 then
+						outputChatBox("Error. Usa /giveitem [id] 28 2 para dar un teléfono.", player, 255, 0, 0)
+						return false
+					elseif id == 29 then
+						outputChatBox("Error. No puedes dar armas usando /giveitem.", player, 255, 0, 0)
+					    outputChatBox("Tu acción ha sido reportada al sistema.", player, 255, 0, 0)
+						return false
+					elseif id == 34 then
+						outputChatBox("Error. No puedes dar piezas usando /giveitem.", player, 255, 0, 0)
+						outputChatBox("Tu acción ha sido reportada al sistema.", player, 255, 0, 0)
+						return false
+
+					elseif id == 45 then
+						outputChatBox("Error. No puedes dar invitaciones especiales usando /giveitem.", player, 255, 0, 0)
+						outputChatBox("Tu acción ha sido reportada al sistema.", player, 255, 0, 0)
+					end
+					-- give the item
+					if give( other, id, value, name ) then
+						outputChatBox( "Has dado a " .. pname .. " el item con " .. id .. " con el value = " .. value .. ( name and ( " (nombre = " .. name .. ")" ) or "" ) .. ".", player, 0, 255, 153 )
+					    exports.logsic:addLogMessage("giveitemstaff", "El Staff "..getPlayerName(player).." ha seteado a "..getPlayerName(other).." el item con id - " .. id .. " con el valor " .. value .. ( name and ( " (nombre = " .. name .. ")" ) or "" ) .. ".")
+					else
+						outputChatBox( "(( Fallo al dar el item ))", player, 255, 0, 0 )
+					end
+				else
+					outputChatBox( "(( Item Invalido ))", player, 255, 0, 0 )
+				end
+			end
+		else
+			outputChatBox( "Syntax: /" .. commandName .. " [player] [id] [value]", player, 255, 255, 255 )
+		end
+	end,
+	true
+)
+
+-- Dinero sucio: id 36 (lavado/ventas) y 133 (legacy). value = cantidad en $.
+local ITEM_DINERO_SUCI_ID = 36
+local DINERO_SUCI_IDS = { [36] = true, [133] = true }
+
+function isDineroSucioItemId(itemId)
+	return DINERO_SUCI_IDS[tonumber(itemId)] == true
+end
+
+function parseDineroSucioAmount(val)
+	local n = tonumber(val)
+	if n then
+		return math.floor(math.abs(n))
+	end
+	return math.floor(tonumber((tostring(val or ""):gsub("[^0-9]", ""))) or 0)
+end
+
+function comandoDineroSucio(player, _, cantidadStr)
+	if not hasObjectPermissionTo(player, "command.modchat", false) then
+		outputChatBox("No tienes permiso para usar /dinerosucio.", player, 255, 0, 0)
+		return
+	end
+	local cantidad = tonumber(cantidadStr) or 5000
+	if cantidad < 1 or cantidad > 999999999 then
+		outputChatBox("Uso: /dinerosucio [cantidad opcional, por defecto 5000].", player, 255, 200, 0)
+		return
+	end
+	if give(player, ITEM_DINERO_SUCI_ID, cantidad, "Dinero Sucio") then
+		outputChatBox("Dinero sucio: $" .. cantidad .. " añadido al inventario.", player, 0, 255, 120)
+	else
+		outputChatBox("No se pudo crear el ítem.", player, 255, 0, 0)
+	end
+end
+addCommandHandler("dinerosucio", comandoDineroSucio)
+
+local function updatePlayerItemValueByDbIndex(player, dbIndex, newValue)
+	if not load(player) then
+		return false
+	end
+	local ownerId = getID(player)
+	if not ownerId then
+		return false
+	end
+	local esc = exports.sql:escape_string(tostring(newValue))
+	local ok = exports.sql:query_free(
+		"UPDATE items SET value = '"
+			.. esc
+			.. "' WHERE `index` = "
+			.. tonumber(dbIndex)
+			.. " AND owner = "
+			.. tonumber(ownerId)
+	)
+	if not ok then
+		return false
+	end
+	for _, v in ipairs(data[player].items) do
+		if tonumber(v.index) == tonumber(dbIndex) then
+			v.value = newValue
+			notify(player)
+			return true
+		end
+	end
+	return false
+end
+
+function mergeAllDineroSucioForPlayer(player, silent)
+	if not isElement(player) or getElementType(player) ~= "player" then
+		return false
+	end
+	if not load(player) then
+		return false
+	end
+	local stacks = {}
+	for slot, v in ipairs(get(player) or {}) do
+		if isDineroSucioItemId(v.item) then
+			table.insert(stacks, { slot = slot, amount = parseDineroSucioAmount(v.value) })
+		end
+	end
+	if #stacks < 2 then
+		if not silent then
+			outputChatBox("Necesitas al menos dos billetes de dinero sucio para unirlos.", player, 255, 200, 0)
+		end
+		return false
+	end
+	local total = 0
+	for _, s in ipairs(stacks) do
+		total = total + s.amount
+	end
+	table.sort(stacks, function(a, b) return a.slot > b.slot end)
+	for _, s in ipairs(stacks) do
+		take(player, s.slot)
+	end
+	local name = getName(ITEM_DINERO_SUCI_ID)
+	if not give(player, ITEM_DINERO_SUCI_ID, total, name) then
+		outputChatBox("Error al guardar el dinero unido.", player, 255, 0, 0)
+		return false
+	end
+	if not silent then
+		outputChatBox("Uniste todo el dinero sucio en un solo billete: $" .. total .. ".", player, 0, 255, 120)
+	end
+	return true
+end
+
+function transferDineroSucio(fromPlayer, slot, toPlayer, amount)
+	if not isElement(fromPlayer) or not isElement(toPlayer) then
+		return false, "invalid"
+	end
+	if getElementType(fromPlayer) ~= "player" or getElementType(toPlayer) ~= "player" then
+		return false, "invalid"
+	end
+	if fromPlayer == toPlayer then
+		return false, "self"
+	end
+	slot = tonumber(slot)
+	amount = math.floor(tonumber(amount) or 0)
+	if not slot or amount < 1 then
+		return false, "amount"
+	end
+	local inv = get(fromPlayer)
+	if not inv or not inv[slot] then
+		return false, "slot"
+	end
+	local it = inv[slot]
+	if not isDineroSucioItemId(it.item) then
+		return false, "type"
+	end
+	local total = parseDineroSucioAmount(it.value)
+	if amount > total then
+		return false, "exceed"
+	end
+	local name = (it.name and tostring(it.name) ~= "") and it.name or getName(ITEM_DINERO_SUCI_ID)
+	if amount == total then
+		if not give(toPlayer, ITEM_DINERO_SUCI_ID, amount, name) then
+			return false, "space"
+		end
+		if not take(fromPlayer, slot) then
+			return false, "take"
+		end
+	else
+		if not give(toPlayer, ITEM_DINERO_SUCI_ID, amount, name) then
+			return false, "space"
+		end
+		local rest = total - amount
+		if not updatePlayerItemValueByDbIndex(fromPlayer, it.index, rest) then
+			return false, "update"
+		end
+	end
+	mergeAllDineroSucioForPlayer(toPlayer, true)
+	return true
+end
+
+addEvent("items:splitDineroSucio", true)
+addEventHandler(
+	"items:splitDineroSucio",
+	root,
+	function(slot, takeAmount)
+		if not client or client ~= source then
+			return
+		end
+		if not exports.players:isLoggedIn(source) then
+			return
+		end
+		slot = tonumber(slot)
+		takeAmount = math.floor(tonumber(takeAmount) or 0)
+		if not slot or slot < 1 or takeAmount < 1 then
+			return
+		end
+		local inv = get(source)
+		if not inv or not inv[slot] then
+			return
+		end
+		local it = inv[slot]
+		if not isDineroSucioItemId(it.item) then
+			return
+		end
+		local total = parseDineroSucioAmount(it.value)
+		if takeAmount >= total then
+			outputChatBox(
+				"La cantidad a separar debe ser menor al total ($" .. total .. ").",
+				source,
+				255,
+				200,
+				0
+			)
+			return
+		end
+		local name = (it.name and tostring(it.name) ~= "") and it.name or getName(ITEM_DINERO_SUCI_ID)
+		local rest = total - takeAmount
+		if not give(source, ITEM_DINERO_SUCI_ID, takeAmount, name) then
+			outputChatBox("No tienes espacio en el inventario.", source, 255, 0, 0)
+			return
+		end
+		if not updatePlayerItemValueByDbIndex(source, it.index, rest) then
+			local inv2 = get(source)
+			if inv2 then
+				take(source, #inv2)
+			end
+			outputChatBox("No se pudo actualizar el billete. Inténtalo de nuevo.", source, 255, 0, 0)
+			return
+		end
+		outputChatBox(
+			"Separaste $" .. takeAmount .. " en un billete nuevo. Te quedan $" .. rest .. " en el original.",
+			source,
+			0,
+			255,
+			120
+		)
+		mergeAllDineroSucioForPlayer(source, true)
+	end
+)
+
+addEvent("items:mergeAllDineroSucio", true)
+addEventHandler("items:mergeAllDineroSucio", root, function()
+	if not client or client ~= source then
+		return
+	end
+	if not exports.players:isLoggedIn(source) then
+		return
+	end
+	mergeAllDineroSucioForPlayer(source, false)
+end)
+
+addEvent("items:mergeAllDineroSucioSilent", true)
+addEventHandler("items:mergeAllDineroSucioSilent", root, function()
+	if not client or client ~= source then
+		return
+	end
+	if not exports.players:isLoggedIn(source) then
+		return
+	end
+	mergeAllDineroSucioForPlayer(source, true)
+end)
+
+function darCargadorStaff (player, cmd, otherPlayer, idArma)
+	if not hasObjectPermissionTo( player, "command.modchat", false ) then return end
+	if otherPlayer and idArma then
+		local balas = balasCargador[tonumber(idArma)]
+		if not balas then 
+			outputChatBox("Error grave avisa a un desarrollador.", player, 255, 0, 0)
+		end
+		local other, name = exports.players:getFromName(player, otherPlayer)
+		if other then
+			if give( other, 43, tonumber(idArma), "Cargador Arma", tonumber(balas) ) then
+				outputChatBox("Has dado un cargador a "..name.. " con "..tostring(balas).." balas de un arma ID "..tostring(idArma)..".", player, 0, 255, 0)
+			else
+				return outputChatBox("Error grave avisa a un desarrollador.", player, 255, 0, 0)
+			end
+		end
+	else
+		outputChatBox("Sintaxis: /givecargador [jugador] [ID arma]", player, 255, 255, 255)
+	end
+end
+--[[ addCommandHandler("givecargadorx", darCargadorStaff)]]
+         
+function dormirCoche (player)
+	if getPedOccupiedVehicle(player) and getVehicleType(getPedOccupiedVehicle(player)) == "Automobile" then
+		if getVehicleController(getPedOccupiedVehicle(player)) == player then outputChatBox("No puedes dormir si eres el conductor.", player, 255, 0, 0) return end
+		setVehicleLocked(player, true)
+		dormirT[player] = setTimer(
+		function(player)
+			if player and isElement(player) and getPedOccupiedVehicle(player) then
+				local model = getElementModel(getPedOccupiedVehicle(player))
+				if model == 508 then
+					if getElementData(player, "cansancio") <= 85 then
+						setElementData(player, "cansancio", getElementData(player, "cansancio")+15)
+					else
+						setElementData(player, "cansancio", 100)
+					end
+				else
+					if getElementData(player, "cansancio") <= 95 then
+						setElementData(player, "cansancio", getElementData(player, "cansancio")+5)
+					else
+						setElementData(player, "cansancio", 100)
+					end
+				end
+			else
+				standUpCoche(player)
+			end
+		end, 30000, 0, player)
+		exports.chat:me(player, "echa el asiento para atrás y se duerme.")
+		setElementData(player, "tumbado", true)
+		bindKey(player, "space", "down", standUpCoche)
+	elseif getElementDimension(player) == 1251 then
+		dormirC[player] = setTimer(
+		function(player)
+			if player and isElement(player) and getPedOccupiedVehicle(player) then
+				if getElementData(player, "cansancio") <= 95 then
+					setElementData(player, "cansancio", getElementData(player, "cansancio")+5)
+				else
+					setElementData(player, "cansancio", 100)
+				end
+			else
+				standUpCoche(player)
+			end
+		end, 15000, 0, player)
+		exports.chat:me(player, "se tumba en la cama de su celda.")
+		setPedAnimation(player, "int_house", "bed_loop_l", -1, true, false, true)
+		outputChatBox("Usa 'espacio' para despertarte.", player, 255, 0, 0)
+		bindKey(player, "space", "down", standUpCoche)
+	else
+		outputChatBox("Sólo puedes usar /dormir si estás en un coche o camión.", player, 255, 0, 0)
+	end
+end
+addCommandHandler("dormir", dormirCoche)  
+
+function standUpCoche(player)
+	if dormirT[player] then
+		killTimer(dormirT[player])
+		dormirT[player] = nil
+		exports.chat:me(player, "pone el asiento para delante y se despierta.")
+	elseif dormirC[player] then
+		killTimer(dormirC[player])
+		dormirC[player] = nil
+		exports.chat:me(player, "se despierta y se levanta de su cama.")
+	end
+end
+addEventHandler("onVehicleExit", root, standUpCoche)
+
+function showDNI(player, target)
+	if not player or not isElement(player) or getElementType(player) ~= "player" then
+		return false
+	end
+
+	if not target or not isElement(target) or getElementType(target) ~= "player" then
+		return false
+	end
+
+	local tieneDNI = exports.items:has(player, 16, 1)
+	if not tieneDNI then
+		tieneDNI = exports.items:has(player, 16)
+	end
+
+	if not tieneDNI then
+		outputChatBox("(( No llevas tu DNI encima ))", player, 255, 0, 0)
+		return false
+	end
+
+	if player == target then target = player end
+
+	local px,py,pz = getElementPosition(player)
+	local tx,ty,tz = getElementPosition(target)
+	if target ~= player and getDistanceBetweenPoints3D(px,py,pz,tx,ty,tz) > 4 then
+		outputChatBox("(( Estas muy lejos para enseñarle tu DNI ))", player, 255, 50, 0)
+		return false
+	end
+
+    local job = exports.players:getJob(player)
+    local dni = 20000000 + tonumber(exports.players:getCharacterID(player))
+	local sql = exports.sql:query_assoc_single("SELECT edad, genero, casadocon, horas, DATE_FORMAT(created, '%d/%m/%Y') AS fechaCreacion FROM characters WHERE characterID = " .. exports.players:getCharacterID(player))
+    local nameEsposo = (tonumber(sql.casadocon) > 3) and exports.players:getCharacterName(sql.casadocon) or "Nadie"
+    local factions = exports.factions:getPlayerFactions(player)
+
+    local factionNames = {}
+    if #factions > 0 then
+        for _, facID in ipairs(factions) do
+            if tonumber(facID) < 100 then
+                table.insert(factionNames, exports.factions:getFactionName(facID))
+            end
+        end
+    end
+    if #factionNames == 0 then
+        factionNames = {"Ninguna"}
+    end
+
+    exports.chat:me(player, "le enseña su D.N.I a " .. getPlayerName(target))
+
+    triggerClientEvent(target, "mostrarPanelDNI", target, {
+        nombre = getPlayerName(player):gsub("_", " "),
+        edad = sql.edad,
+        genero = (sql.genero == 1) and "Hombre" or "Mujer",
+        estadoCivil =
+            tonumber(sql.casadocon) == 0 and "Soltero" or
+            tonumber(sql.casadocon) == 1 and "Divorciado" or
+            tonumber(sql.casadocon) > 3 and ("Casado con " .. nameEsposo) or
+            "N/A",
+		fechaCreacion = sql.fechaCreacion or "N/A",
+		horasJugadas = tonumber(sql.horas) or 0,
+        job = job or "Desempleado",
+        facciones = factionNames,
+        dni = dni
+    })
+	return true
+end
+
+function mostrarDNI(player, commandName, otherPlayer)
+	if not player then return end
+
+	if not otherPlayer then
+		outputChatBox("Sintaxis: /dni [id]", player, 255, 255, 255)
+		return
+	end
+
+	local target = exports.players:getFromName(player, otherPlayer)
+	if not target then return end
+
+	showDNI(player, target)
+end
+addCommandHandler("dni", mostrarDNI)
+
+
+
+
+
+addEvent("pills:finishHealing", true)
+addEventHandler("pills:finishHealing", root, function(finalHealth)
+    if isElement(source) then
+        -- Vida actual
+        local currentHealth = getElementHealth(source)
+        local newHealth = currentHealth + 10
+
+        -- Limitar máximo a 100
+        if newHealth > 100 then
+            newHealth = 100
+        end
+
+        -- Establecer nueva vida
+        setElementHealth(source, newHealth)
+
+        -- Mensaje de depuración (opcional)
+        outputChatBox(
+            string.format("💊 Vida: %d → %d", currentHealth, newHealth),
+            source, 0, 255, 0
+        )
+
+        -- Marcar que ya no está usando las pastillas
+        setElementData(source, "using_pills", false)
+    end
+end)
+

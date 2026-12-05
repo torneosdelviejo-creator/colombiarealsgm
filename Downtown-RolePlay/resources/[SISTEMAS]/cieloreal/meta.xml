@@ -1,0 +1,13 @@
+<meta>
+	<info name="Shader Skybox Alternative" author="No autor" version="0.47" type="script" />
+	<script src="c_shader_skybox_alt.lua" type="client" />
+	<script src="c_switch.lua" type="client" />
+	<file src="shaders/shader_skydome.fx" type="client" />
+	<file src="shaders/shader_null.fx" type="client" />
+	<file src="textures/skydome.jpg" type="client" />
+	<file src="models/skybox_model.dff" type="client" />
+	<file src="models/skybox_model.txd" type="client" />
+	<export function="setSkyboxEnabled" type="client" />
+	<export function="isSkyboxEnabled" type="client" />
+	<export function="getSkyboxPrefEnabled" type="client" />
+</meta>

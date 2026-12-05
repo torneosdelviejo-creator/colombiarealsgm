@@ -1,0 +1,9 @@
+<map edf:definitions="editor_main">
+    <object id="object (BillBd3) (3)" breakable="false" interior="0" alpha="255" dimension="0" model="1260" scale="1" doublesided="false" collisions="true" posX="1130.8" posY="-965.79999" posZ="45.1" rotX="0" rotY="0" rotZ="-89.5"></object>
+    <object id="object (BillBd3) (4)" breakable="false" interior="0" alpha="255" dimension="0" model="1260" scale="1" doublesided="false" collisions="true" posX="1022.7" posY="-1059.4" posZ="45" rotX="0" rotY="0" rotZ="-89.75"></object>
+    <object id="object (BillBd3) (5)" breakable="false" interior="0" alpha="255" dimension="0" model="1260" scale="1" doublesided="false" collisions="true" posX="1217" posY="-1328.5" posZ="17.6" rotX="0" rotY="0" rotZ="0.247"></object>
+    <object id="object (BillBd3) (7)" breakable="false" interior="0" alpha="255" dimension="0" model="1260" scale="1" doublesided="false" collisions="true" posX="885" posY="-1836.2002" posZ="13" rotX="0" rotY="0" rotZ="-95.757"></object>
+    <object id="object (BillBd3) (8)" breakable="false" interior="0" alpha="255" dimension="0" model="1260" scale="1" doublesided="false" collisions="true" posX="2066.6006" posY="-1769.5996" posZ="19.1" rotX="0" rotY="0" rotZ="-179.5"></object>
+</map>
+
+

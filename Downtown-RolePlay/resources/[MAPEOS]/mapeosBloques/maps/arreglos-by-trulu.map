@@ -1,0 +1,9 @@
+<map xmlns:edf="https://wiki.multitheftauto.com/wiki/Resource:Editor/EDF" edf:definitions="editor_main">
+    <object id="object (fencesmallb) (12)" breakable="false" interior="0" alpha="255" dimension="0" model="970" scale="0" doublesided="false" collisions="true" posX="1956.3" posY="-1773.4" posZ="13.1" rotX="0" rotY="0" rotZ="90"></object>
+    <object id="object (DYN_DUMPSTER) (1)" breakable="true" interior="0" alpha="255" dimension="0" model="1415" scale="1" doublesided="false" collisions="true" posX="1831.7" posY="-1742.9" posZ="12.5" rotX="0" rotY="0" rotZ="-24.104"></object>
+    <object id="object (DYN_BOX_PILE_3) (1)" breakable="true" interior="0" alpha="255" dimension="0" model="1440" scale="1" doublesided="false" collisions="true" posX="1830.5" posY="-1745.4" posZ="13.1" rotX="0" rotY="0" rotZ="-34.206"></object>
+    <object id="object (fencesmallb) (13)" breakable="false" interior="0" alpha="255" dimension="0" model="970" scale="1" doublesided="false" collisions="true" posX="1930.2" posY="-1760.6" posZ="13.1" rotX="0" rotY="0" rotZ="90"></object>
+    <object id="object (fencesmallb) (14)" breakable="false" interior="0" alpha="255" dimension="0" model="970" scale="1" doublesided="false" collisions="true" posX="8" posY="-1763.7" posZ="13.1" rotX="0" rotY="0" rotZ="90"></object>
+    <object id="object (kb_planter_bush) (1)" breakable="false" interior="0" alpha="255" dimension="0" model="638" scale="1" doublesided="false" collisions="true" posX="2101.3" posY="-1772.5" posZ="13.1" rotX="0" rotY="0" rotZ="-9.75"></object>
+    <object id="object (kb_planter_bush) (2)" breakable="false" interior="0" alpha="255" dimension="0" model="638" scale="1" doublesided="false" collisions="true" posX="1954" posY="-1763.2" posZ="13.2" rotX="0" rotY="0" rotZ="92"></object>
+</map>

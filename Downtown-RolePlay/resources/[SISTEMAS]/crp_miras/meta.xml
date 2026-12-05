@@ -1,0 +1,35 @@
+<meta>
+    <info author="Cursor" name="crp_miras" version="1.0.0" type="script" description="Interfaz moderna de miras SVG + mira custom configurable" />
+    <script src="client.lua" type="client" />
+    <export function="getMirasPrefsForPanel" type="client" />
+    <export function="getMirasCatalogForPanel" type="client" />
+    <export function="getMirasColorsForPanel" type="client" />
+    <export function="setMirasToggleKey" type="client" />
+    <export function="setMirasPrefKey" type="client" />
+    <export function="setMirasCrosshairId" type="client" />
+    <export function="setMirasColorIndex" type="client" />
+    <export function="openMirasColorPickerForPanel" type="client" />
+    <export function="resetMirasPrefsForPanel" type="client" />
+    <file src="assets/ui/bg_blur.svg" />
+    <file src="assets/ui/icon_close.svg" />
+    <file src="assets/ui/icon_palette.svg" />
+    <file src="assets/ui/icon_check.svg" />
+    <file src="assets/ui/icon_crosshair.svg" />
+    <file src="assets/ui/card.svg" />
+    <file src="assets/ui/toggle_box.svg" />
+    <file src="assets/ui/slider_track.svg" />
+    <file src="assets/ui/slider_thumb.svg" />
+    <file src="assets/crosshairs/dot.svg" />
+    <file src="assets/crosshairs/plus.svg" />
+    <file src="assets/crosshairs/circle.svg" />
+    <file src="assets/crosshairs/circle_dot.svg" />
+    <file src="assets/crosshairs/chevron.svg" />
+    <file src="assets/crosshairs/x.svg" />
+    <file src="assets/crosshairs/gap_plus.svg" />
+    <file src="assets/crosshairs/hollow_plus.svg" />
+    <file src="assets/crosshairs/t.svg" />
+    <file src="assets/crosshairs/cross4.svg" />
+    <file src="assets/crosshairs/diamond_dot.svg" />
+    <file src="assets/crosshairs/minimal.svg" />
+</meta>
+

@@ -1,0 +1,79 @@
+<meta>
+
+    <info name="Colombia-RP Notify" author="Colombia-RP" description="Sistema de notificaciones" />
+
+
+
+    <script src="settings.lua" type="shared" cache="false" />
+
+
+
+    <script src="server.lua" type="server" />
+
+
+
+    <script src="client/assets.lua" type="client" cache="false" />
+
+    <script src="client/Notify.lua" type="client" cache="false" />
+
+    <script src="client/NotifyManager.lua" type="client" cache="false" />
+
+    <script src="client/main.lua" type="client" cache="false" />
+
+
+
+    <file src="assets/font/sfprodisplay-bold.ttf" />
+    <file src="assets/sounds/notify.mp3" />
+    <file src="assets/icons/success.png" />
+    <file src="assets/icons/error.png" />
+    <file src="assets/icons/warning.png" />
+    <file src="assets/icons/info.png" />
+    <file src="assets/icons/default.png" />
+    <file src="assets/icons/interact.png" />
+    <file src="assets/icons/objective.png" />
+    <file src="assets/icons/timer.png" />
+    <file src="assets/icons/announce.png" />
+    <file src="assets/icons/alert.png" />
+    <file src="assets/fx/kill_blur.fx" />
+    <file src="assets/ui/plate_top.png" />
+    <file src="assets/ui/plate_mid.png" />
+    <file src="assets/ui/plate_bottom.png" />
+
+    <export function="AddDefault" type="server" />
+
+    <export function="AddSuccess" type="server" />
+
+    <export function="AddError" type="server" />
+
+    <export function="AddWarning" type="server" />
+
+    <export function="AddInfo" type="server" />
+
+    <export function="AddInteract" type="server" />
+
+    <export function="AddObjective" type="server" />
+
+    <export function="AddTimer" type="server" />
+
+
+
+    <export function="AddDefault" type="client" />
+
+    <export function="AddSuccess" type="client" />
+
+    <export function="AddError" type="client" />
+
+    <export function="AddWarning" type="client" />
+
+    <export function="AddInfo" type="client" />
+
+    <export function="AddInteract" type="client" />
+
+    <export function="AddObjective" type="client" />
+
+    <export function="AddTimer" type="client" />
+
+    <export function="DismissTag" type="client" />
+
+</meta>
+

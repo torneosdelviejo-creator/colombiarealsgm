@@ -1,0 +1,33 @@
+<meta>
+    <include resource="cr_target" />
+    <include resource="crp_notify" />
+    <include resource="items" />
+    <include resource="factions" />
+    <include resource="dx_world_markers" />
+
+    <script src="permiss.lua" type="server" />
+    <script src="sourceS.lua" type="server" />
+    <script src="sourceC.lua" type="client" />
+
+    <file src="assets/fonts/Poppins-Bold.ttf" />
+    <file src="assets/fonts/Poppins-Medium.ttf" />
+    <file src="assets/fonts/Poppins-Regular.ttf" />
+    <file src="assets/fonts/Poppins-SemiBold.ttf" />
+
+    <file src="assets/UI/button.png" />
+    <file src="assets/UI/rectangle1.png" />
+    <file src="assets/UI/rectangle2.png" />
+    <file src="assets/UI/rectangle3.png" />
+    <file src="assets/UI/rectangle6.png" />
+    <file src="assets/UI/rectangle_items.png" />
+    <file src="assets/UI/rectangle_product.png" />
+
+    <file src="assets/imgs/ak.png" />
+    <file src="assets/imgs/colt.png" />
+    <file src="assets/imgs/cr_charger.png" />
+    <file src="assets/imgs/cr_charger2.png" />
+    <file src="assets/imgs/cr_charger3.png" />
+    <file src="assets/imgs/tec.png" />
+    <file src="assets/imgs/info.png" />
+</meta>
+

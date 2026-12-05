@@ -1,0 +1,27 @@
+<meta>
+	<info author="Colombia Reals" name="crp_pico" version="1.1.0" type="script"
+		description="Pico de evento y Halloween Temporada 1" />
+	<min_mta_version server="1.5.9" client="1.5.9" />
+	<include resource="crp_attach" />
+	<include resource="players" />
+
+	<script src="server.lua" type="server" />
+	<script src="client.lua" type="client" cache="false" />
+	<script src="halloween/shared.lua" type="server" />
+	<script src="halloween/shared.lua" type="client" cache="false" />
+	<script src="halloween/server.lua" type="server" />
+	<script src="halloween/client.lua" type="client" cache="false" />
+
+	<file src="baston.txd" />
+	<file src="baston.dff" />
+	<file src="halloween/img/fondo.png" />
+	<file src="halloween/img/calabaza.png" />
+	<file src="halloween/fonts/title-italic.ttf" />
+	<file src="halloween/fonts/bold.ttf" />
+	<file src="halloween/fonts/regular.ttf" />
+	<file src="halloween/fonts/pricedown.ttf" />
+	<file src="halloween/skins/fantasma.dff" />
+	<file src="halloween/skins/fantasma.txd" />
+	<file src="halloween/skins/ghostface.dff" />
+	<file src="halloween/skins/ghostface.txd" />
+</meta>

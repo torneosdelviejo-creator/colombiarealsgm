@@ -1,0 +1,37 @@
+<meta>
+    <info author="Colombia Reals" name="ak_skins" version="1.2.1" type="script"
+          description="Skins AK/M4: casillero Fortnite, rareza, espalda" />
+    <min_mta_version server="1.5.6-9.18728" client="1.5.6-9.18728" />
+
+    <include resource="weaponsBloques" />
+    <include resource="players" />
+    <include resource="factions" />
+    <include resource="crp_notify" />
+
+    <script src="config.lua" type="shared" cache="false" />
+    <script src="shared.lua" type="shared" cache="false" />
+    <script src="server.lua" type="server" />
+    <script src="shop_s.lua" type="server" />
+    <script src="events_c.lua" type="client" cache="false" />
+    <script src="client.lua" type="client" cache="false" />
+    <script src="shop_c.lua" type="client" cache="false" />
+    <script src="panel_c.lua" type="client" cache="false" />
+
+    <file src="shader.fx" />
+    <file src="assets/**/*" />
+    <file src="textures/**/*.png" />
+    <file src="previews/**/*.png" />
+
+    <export function="setPlayerAkSkin" type="server" />
+    <export function="getPlayerAkSkin" type="server" />
+    <export function="setPlayerM4Skin" type="server" />
+    <export function="getPlayerM4Skin" type="server" />
+    <export function="AKSkin_getPanelData" type="server" />
+    <export function="AKSkin_equipFromPanel" type="server" />
+    <export function="AKSkin_buyFromPanel" type="server" />
+    <export function="getAkSkinsPanelData" type="client" />
+    <export function="requestAkSkinsPanelData" type="client" />
+    <export function="equipAkSkinFromPanel" type="client" />
+    <export function="getAkSkinsCatalogForPanel" type="client" />
+    <export function="AKSkin_helpGetThumb" type="client" />
+</meta>

@@ -1,0 +1,33 @@
+<meta>
+    <script src="c_replace.lua" type="client" cache="false" />
+    <script src="mods/etvx" type="client" cache="false" />
+
+    <!-- MODS LIST -->
+    <file src="mods/Dor1.dff.etvxstore" />
+    <file src="mods/Dor1.txd" />
+    <file src="mods/Dor1.col.etvxstore" />
+    
+    <file src="mods/Dor2.dff.etvxstore" />
+    <file src="mods/Dor2.txd" />
+    <file src="mods/Dor2.col.etvxstore" />
+    
+    <file src="mods/texturas.txd" />
+    
+    <file src="mods/Mec1.dff.etvxstore" />
+    <file src="mods/Mec1.col.etvxstore" />
+    
+    <file src="mods/MesaMec2.dff.etvxstore" />
+    <file src="mods/MesaMec2.col.etvxstore" />
+    
+    <file src="mods/MesaMec3.dff.etvxstore" />
+    <file src="mods/MesaMec3.col.etvxstore" />
+    
+    <file src="mods/MesaMec4.dff.etvxstore" />
+    <file src="mods/MesaMec4.col.etvxstore" />
+    
+    <file src="mods/MesaMec5.dff.etvxstore" />
+    <file src="mods/MesaMec5.col.etvxstore" />
+
+    <!-- required because of 'etvx' which is compiled -->
+    <min_mta_version client="1.5.6-9.18728" server="1.5.6-9.18728"></min_mta_version>
+</meta>

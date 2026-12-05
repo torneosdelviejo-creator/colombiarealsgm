@@ -1,0 +1,13 @@
+<meta>
+	<script src="utils.lua" type="client" />
+	<script src="client.lua" type="client" />
+	<script src="server.lua" type="server" />
+	<file src="stroke.fx" />
+	<file src="assets/sound.mp3" />
+	<file src="assets/sura.png" />
+    <file src="assets/meca.png" />
+    <file src="assets/ejer.png" />
+	<file src="assets/pd.png" />
+	<file src="assets/fonts/sfprodisplay-bold.ttf" /> 
+	<file src="assets/fonts/sfprodisplay-regular.otf" />
+</meta>

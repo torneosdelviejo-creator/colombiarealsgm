@@ -1,0 +1,55 @@
+<meta>
+    <info author="ColombiaRealsRP" name="GMCO" description="Gestor unificado de rutas + ranking (IPB idle bajo)" version="1.1.0" type="script" />
+
+    <include resource="vehicles" />
+    <include resource="factions" />
+    <include resource="players" />
+    <include resource="items" />
+    <include resource="sql" />
+    <include resource="crp_notify" />
+
+    <!-- Shared -->
+    <script src="shared/config.lua" type="shared" />
+
+    <!-- Datos de rutas (coordenadas) -->
+    <script src="data/ecopetrol.lua" type="server" />
+    <script src="data/mercadolibre.lua" type="server" />
+    <script src="data/prosegur.lua" type="server" />
+    <script src="data/cocacola.lua" type="server" />
+    <script src="data/quipitos.lua" type="server" />
+    <script src="data/bolivariano.lua" type="server" />
+    <script src="data/taxis.lua" type="server" />
+    <script src="data/taxis_cadillac.lua" type="server" />
+    <script src="data/stafford_catrina.lua" type="server" />
+    <script src="data/postobon.lua" type="server" />
+    <script src="data/avianca.lua" type="server" />
+    <script src="data/ganaderiafj.lua" type="server" />
+    <script src="data/lancha_catrina.lua" type="server" />
+    <script src="data/sanchez_catrina.lua" type="server" />
+
+    <!-- Ranking (antes RutasRanking) -->
+    <script src="ranking/sourceS.lua" type="server" />
+    <script src="ranking/sourceC.lua" type="client" />
+
+    <!-- Server rutas -->
+    <script src="server/historial.lua" type="server" />
+    <script src="server/engine.lua" type="server" />
+
+    <!-- Client rutas (sin render en idle) -->
+    <script src="client/main.lua" type="client" />
+
+    <!-- Assets ranking -->
+    <file src="Assets/IMG/rectangle0.png" />
+    <file src="Assets/IMG/list0.png" />
+    <file src="Assets/IMG/input0.png" />
+    <file src="Assets/IMG/search.png" />
+    <file src="Assets/fonchis/Poppins-Bold.ttf" />
+    <file src="Assets/fonchis/Poppins-Medium.ttf" />
+    <file src="Assets/fonchis/Poppins-Regular.ttf" />
+    <file src="Assets/fonchis/Poppins-SemiBold.ttf" />
+
+    <export function="sumarRuta" type="server" />
+    <export function="registrarRutaHistorial" type="server" />
+
+    <min_mta_version server="1.5.6-9.18728" client="1.5.6-9.18728" />
+</meta>

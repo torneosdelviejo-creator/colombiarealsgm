@@ -1,0 +1,9 @@
+<meta>
+    <info author="Colombia-RP" name="crp_options_default" version="1.0"
+          description="HUD nativo y opciones por defecto del cliente (única fuente)." />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" />
+
+    <export function="applyNativeHudDefaults" type="client" />
+    <min_mta_version client="1.6.0-9.22228" server="1.5.5" />
+</meta>

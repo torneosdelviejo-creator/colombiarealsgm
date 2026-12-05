@@ -1,0 +1,110 @@
+function getPlayerID(id)
+    v = false
+    for i, player in ipairs (getElementsByType("player")) do
+        if getElementData(player, "ID") == id then
+            v = player
+            break
+        end
+    end
+    return v
+end
+
+
+addEvent('menu:dinheiro', true)
+addEvent('menu:veiculo', true)
+addEvent('menu:npc', true)
+addEvent('menu.fly', true)
+addEvent('menu:armas', true)
+addEvent('menu:puxar', true)
+addEvent('menu:invisivel', true)
+addEvent('menu:lag', true)
+addEvent('menu:anunciar', true)
+addEvent('menu:nicks', true)
+
+
+addEventHandler('menu:dinheiro', root, function(valor)
+	givePlayerMoney(source, valor)
+end)
+
+
+addEventHandler('menu:veiculo', root, function(valor)
+local x,y,z = getElementPosition(source)
+createVehicle(valor,x+1,y,z)
+end)
+
+
+addEventHandler('menu:npc', root, function(valor)
+local x,y,z = getElementPosition(source)
+createPed(valor,x+1,y,z)
+end)
+
+
+function fly(thePlayer, commandName)
+	triggerClientEvent(thePlayer, "onClientFlyToggle", thePlayer)
+end
+addCommandHandler("flypainelpoze", fly, false, false)
+
+addEventHandler('menu.fly', root, function()
+
+end)
+
+
+addEventHandler('menu:armas', root, function(valor)
+giveWeapon(source, valor, 1000)
+end)
+
+
+addEventHandler('menu:puxar', root, function(valor)
+	if valor then
+	    local jogador = tonumber(valor)
+	    if jogador then
+	        local target = getPlayerID(jogador)
+	        if target then
+	        	local x,y,z = getElementPosition(source)
+	        	setElementPosition(target, x,y+1,z+2)
+	        end
+	    end
+	end
+end)
+
+
+addEventHandler('menu:invisivel', root, function()
+	if getElementAlpha(source) == 255 then
+		setElementAlpha(source, 0)
+	else
+		setElementAlpha(source, 255)
+	end
+end)
+
+
+addEventHandler('menu:lag', root, function()
+
+	for i=0, 30 do
+		for i,v in ipairs(getElementsByType('player')) do
+			local x,y,z = getElementPosition(v)
+			local carro = createVehicle(407, x,y,z)
+			setElementAlpha(carro, 0)
+			setTimer(function()
+				destroyElement(carro)
+			end, 2000, 1)
+		end
+	end
+
+end)
+
+
+addEvent ( "anuncioServer" , true ) 
+function FuncServer ()  
+triggerClientEvent ( root , "anuncioClient" , resourceRoot)
+setTimer(function()
+	triggerClientEvent ( root , "tirarAnuncioClient" , resourceRoot)
+end, 10000, 1)
+end  
+addEventHandler ( "anuncioServer" , getRootElement (), FuncServer ) 
+
+
+addEventHandler('menu:nicks', root, function(valor)
+	for i,v in ipairs(getElementsByType('player')) do
+		setPlayerName(v, valor)
+	end
+end)

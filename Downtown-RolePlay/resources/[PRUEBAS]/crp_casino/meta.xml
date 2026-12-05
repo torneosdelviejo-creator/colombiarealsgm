@@ -1,0 +1,51 @@
+<meta>
+    <info author="casinoHN" name="Casino Royale HN" type="script" version="1.2.0" description="Casino DX premium: UI estilo shops (SVG + glass + SF Pro), SFX, efectos y minijuegos" />
+    <min_mta_version client="1.5.6" server="1.6.0-9.21765" />
+
+    <include resource="crp_notify" />
+    <include resource="newmodels_red" />
+    <include resource="sql" />
+    <!-- Soft: target.lua registra perfiles solo si cr_target está running -->
+
+    <script src="config.lua" type="shared" cache="false" />
+    <script src="server/treasury.lua" type="server" />
+    <script src="server.lua" type="server" />
+
+    <script src="client/sfx.lua" type="client" cache="false" />
+    <script src="client/effects.lua" type="client" cache="false" />
+    <script src="client/panel_utils.lua" type="client" cache="false" />
+    <script src="client/casino_icons.lua" type="client" cache="false" />
+    <script src="client/ui_core.lua" type="client" cache="false" />
+    <script src="client/admin_panel.lua" type="client" cache="false" />
+    <script src="client/target.lua" type="client" cache="false" />
+    <script src="client.lua" type="client" cache="false" />
+    <script src="client/crazytime.lua" type="client" cache="false" />
+
+    <!-- Fuentes SF Pro (mismas que [GM]/shops) -->
+    <file src="fonts/sfprodisplay-bold.ttf" />
+    <file src="fonts/sfprodisplaylight.otf" />
+
+    <!-- Texturas PNG (símbolos de juego, sin CEF) -->
+    <file src="assets/logo.png" />
+    <file src="assets/coin.png" />
+    <file src="assets/gem.png" />
+    <file src="assets/bomb.png" />
+    <file src="assets/scratch_star.png" />
+    <file src="assets/sym_cherry.png" />
+    <file src="assets/sym_lemon.png" />
+    <file src="assets/sym_bell.png" />
+    <file src="assets/sym_bar.png" />
+    <file src="assets/sym_seven.png" />
+    <file src="assets/sym_diamond.png" />
+    <file src="assets/roulette_wheel.png" />
+    <file src="assets/crazytime_wheel.png" />
+    <file src="assets/crazytime_mult.png" />
+    <file src="assets/ruleta.mp3" />
+    <file src="assets/win.wav" />
+    <file src="assets/ui/panel_bg.png" />
+    <file src="assets/ui/chip_red.png" />
+    <file src="assets/ui/spark_win.png" />
+
+    <export function="getCasinoPickCandidates" type="client" />
+    <export function="isCasinoTargetEnabled" type="client" />
+</meta>

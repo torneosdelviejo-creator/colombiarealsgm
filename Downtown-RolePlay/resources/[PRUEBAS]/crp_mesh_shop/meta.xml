@@ -1,0 +1,32 @@
+<meta>
+    <info author="Colombia-RP" name="crp_mesh_shop" description="Tienda de ropa mesh (skins 7/9)" version="1.0.0" />
+    <min_mta_version client="1.5.7" server="1.5.7" />
+
+    <include resource="crp_mesh_character" />
+    <include resource="colocar-vip" />
+    <include resource="sql" />
+    <include resource="players" />
+    <include resource="dx_world_markers" />
+
+    <script src="shared/config.lua" type="shared" cache="false" />
+    <script src="shared/catalog.lua" type="shared" cache="false" />
+
+    <file src="fonts/bold.ttf" />
+    <file src="fonts/medium.ttf" />
+    <file src="fonts/regular.ttf" />
+    <file src="sounds/click.mp3" />
+    <file src="sounds/buy.mp3" />
+    <file src="assets/ui/*.png" />
+
+    <script src="client/ui_utils.lua" type="client" cache="false" />
+    <script src="client/preview.lua" type="client" cache="false" />
+    <script src="client/markers.lua" type="client" cache="false" />
+    <script src="client/shop.lua" type="client" cache="false" />
+
+    <script src="server/main.lua" type="server" />
+
+    <export function="getClothingLabel" type="shared" />
+    <export function="getShopPricePerSlot" type="server" />
+    <export function="openShopForPlayer" type="server" />
+    <export function="openCreateForPlayer" type="server" />
+</meta>

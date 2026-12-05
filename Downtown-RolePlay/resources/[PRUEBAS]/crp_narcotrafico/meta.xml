@@ -1,0 +1,22 @@
+<meta>
+    <info author="Colombia Reals" name="crp_narcotrafico" description="Misión de narcotráfico — camión, remolque y entrega" type="script" version="1.0.0" />
+    <min_mta_version server="1.5.9-9.11342" client="1.5.8-9.20704" />
+
+    <include resource="items" />
+    <include resource="factions" />
+    <include resource="pAttach" />
+    <include resource="crp_notify" />
+    <include resource="crp_progress" />
+
+    <script src="settings.lua" type="shared" cache="false" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+
+    <file src="fx/circle.fx" />
+    <file src="img/aceptar.png" />
+    <file src="img/cerrar.png" />
+    <file src="img/ambient.png" />
+    <file src="fonts/Roboto-Bold.ttf" />
+    <file src="fonts/Roboto-Medium.ttf" />
+    <file src="fonts/Roboto-Regular.ttf" />
+</meta>

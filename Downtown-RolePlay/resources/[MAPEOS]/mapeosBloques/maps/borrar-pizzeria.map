@@ -1,0 +1,13 @@
+<map edf:definitions="editor_main">
+    <removeWorldObject id="removeWorldObject (vgs_palm03) (1)" radius="14.100514" interior="-1" model="712" lodModel="0" posX="2100.8125" posY="-1764.375" posZ="21.39063" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (MTraffic1) (1)" radius="11.08576" interior="-1" model="1283" lodModel="0" posX="2094.6797" posY="-1762.9531" posZ="15.72656" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (veg_palm04) (1)" radius="22.657042" interior="-1" model="620" lodModel="0" posX="2105.0859" posY="-1765.6094" posZ="10.80469" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (MTraffic1) (2)" radius="11.08576" interior="-1" model="1283" lodModel="0" posX="2069.2578" posY="-1752.9141" posZ="15.69531" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (telgrphpole02) (1)" radius="8.5308437" interior="-1" model="1308" lodModel="0" posX="2071.8281" posY="-1762.3125" posZ="12.70313" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (MTraffic1) (3)" radius="11.08576" interior="-1" model="1283" lodModel="0" posX="2080.9375" posY="-1800.9453" posZ="15.61719" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (MTraffic1) (4)" radius="11.08576" interior="-1" model="1283" lodModel="0" posX="2070.2109" posY="-1812.8828" posZ="15.60156" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (MTraffic1) (5)" radius="11.08576" interior="-1" model="1283" lodModel="0" posX="2082.2734" posY="-1823.9141" posZ="15.60156" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (lamppost3) (1)" radius="6.6149273" interior="-1" model="1226" lodModel="0" posX="2085.75" posY="-1809.7031" posZ="16.40625" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (MTraffic1) (6)" radius="11.08576" interior="-1" model="1283" lodModel="0" posX="2104.4766" posY="-1751.8281" posZ="15.59375" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (lamppost3) (2)" radius="6.6149273" interior="-1" model="1226" lodModel="0" posX="2125.0859" posY="-1748.1328" posZ="16.39844" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+</map>

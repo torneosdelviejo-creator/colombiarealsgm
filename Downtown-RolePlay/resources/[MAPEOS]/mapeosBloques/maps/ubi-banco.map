@@ -1,0 +1,6 @@
+<map xmlns:edf="https://wiki.multitheftauto.com/wiki/Resource:Editor/EDF" edf:definitions="editor_main">
+    <removeWorldObject id="removeWorldObject (lamppost1) (1)" radius="6.0116315" interior="-1" model="1297" lodModel="0" posX="922.75" posY="-1683.3437" posZ="15.9375" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (tree_hipoly19) (1)" radius="20.921576" interior="-1" model="726" lodModel="0" posX="958.03906" posY="-1678.0547" posZ="10.74219" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (tree_hipoly07) (1)" radius="12.792648" interior="-1" model="729" lodModel="0" posX="940.92969" posY="-1668.8594" posZ="11.32031" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <object id="object (sw_LastDrop) (1)" breakable="false" interior="0" alpha="255" dimension="0" model="12941" scale="1" doublesided="false" collisions="true" posX="944.70001" posY="-1678" posZ="12.7" rotX="0" rotY="0" rotZ="-90"></object>
+</map>

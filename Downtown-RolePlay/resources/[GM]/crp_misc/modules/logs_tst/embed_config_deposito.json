@@ -1,0 +1,17 @@
+{
+  "webhook_name": "Logs Cepos - TST",
+  "logo_url": "https://i.imgur.com/ns3nUux.png", 
+  "embed_color": 3066993, 
+  "footer_text": "Sistema de Logs TST — Desarrollado Por Toto",
+  "embeds": {
+    "retire_vehicle": {
+      "title": "Logs Cepos — Colombia Reals",
+      "fields": [
+        { "name": "👮 Oficial", "key": "officerName", "inline": false },
+        { "name": "🚗 Vehiculo Retirado", "key": "vehicleInfo", "inline": false },
+        { "name": "⏱ Horario", "key": "time", "inline": true },
+        { "name": "📅 Fecha", "key": "date", "inline": true }
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+<meta>
+    <info author="ColombiaRealsRP" name="mansion_guette" type="script" version="1.7.0"
+        description="Mansión Guette — licencia IP + modelos pcrypt en memoria" />
+    <min_mta_version server="1.5.8-9.20957" client="1.5.8-9.20957" />
+
+    <include resource="newmodels_red" />
+    <include resource="cr_target" />
+    <include resource="crp_fabricV2" />
+
+    <fetchRemote src="http://127.0.0.1:3000/health" method="GET" />
+    <fetchRemote src="http://127.0.0.1:3000/api/render" method="POST" />
+    <fetchRemote src="https://api.ipify.org/" />
+    <fetchRemote src="https://backend.realsstore.shop/api/validate" />
+
+    <!-- Credenciales / configs en claro -->
+    <script src="license_config.lua" type="server" />
+    <script src="doors_config.lua" type="shared" cache="false" />
+    <script src="whitelist_config.lua" type="shared" cache="false" />
+    <script src="whitelist_ui_config.lua" type="shared" cache="false" />
+    <script src="garage_door_config.lua" type="shared" cache="false" />
+    <script src="fabric_table_config.lua" type="shared" cache="false" />
+    <script src="models_config.lua" type="shared" cache="false" />
+
+    <!-- Lógica compilada (.luac) -->
+    <script src="license_server.lua" type="server" />
+    <script src="models_server.luac" type="server" />
+    <script src="map_spawn.luac" type="server" />
+    <script src="whitelist_server.lua" type="server" />
+    <script src="fabric_table_server.lua" type="server" />
+    <script src="garage_door_server.luac" type="server" />
+    <script src="doors_server.luac" type="server" />
+    <script src="remove_world.luac" type="server" />
+    <script src="pool_water.luac" type="server" />
+
+    <!-- pcrypt: key ANTES del loader; mesh solo en memoria -->
+    <script src="key.pcrypt" type="client" cache="false" />
+    <script src="models_pcrypt_client.lua" type="client" cache="false" />
+
+    <script src="doors_ui_assets.luac" type="client" cache="false" />
+    <script src="doors_client.luac" type="client" cache="false" />
+    <script src="whitelist_client.luac" type="client" cache="false" />
+    <script src="fabric_table_client.luac" type="client" cache="false" />
+
+    <file src="assets/ui/cache/panel_frame.png" />
+    <file src="assets/ui/cache/header_bar.png" />
+    <file src="assets/ui/cache/input_bg.png" />
+    <file src="assets/ui/cache/input_focus.png" />
+    <file src="assets/ui/cache/btn_unlock.png" />
+    <file src="assets/ui/cache/btn_unlock_hot.png" />
+    <file src="assets/ui/cache/btn_cancel.png" />
+    <file src="assets/ui/cache/btn_cancel_hot.png" />
+
+    <map src="maps/remove_faro.map" dimension="0" />
+    <map src="maps/mansion_guette.map" dimension="0" />
+
+    <!-- Solo cifrado — no hay DFF/TXD/COL descargables -->
+    <file src="pcrypted/mh1.dff.pcrypt" />
+    <file src="pcrypted/mh1.txd.pcrypt" />
+    <file src="pcrypted/mh1.col.pcrypt" />
+    <file src="pcrypted/mh2.dff.pcrypt" />
+    <file src="pcrypted/mh2.txd.pcrypt" />
+    <file src="pcrypted/mh2.col.pcrypt" />
+    <file src="pcrypted/puerta_mansion.dff.pcrypt" />
+    <file src="pcrypted/puerta_mansion.txd.pcrypt" />
+    <file src="pcrypted/puerta_mansion.col.pcrypt" />
+
+    <file src="sounds/lock.wav" />
+    <file src="sounds/unlock.wav" />
+
+    <export function="registerGuetteModels" type="server" />
+    <export function="areGuetteModelsReady" type="server" />
+    <export function="getGuetteModelId" type="server" />
+    <export function="getGuetteModelKeys" type="server" />
+    <export function="getGuetteKitToken" type="server" />
+    <export function="getGuetteKitPrimary" type="server" />
+    <export function="getGuetteKitParts" type="server" />
+    <export function="isGuetteKitToken" type="server" />
+    <export function="isGuettePartToken" type="server" />
+    <export function="createGuetteObject" type="server" />
+    <export function="isGuetteWhitelistAdmin" type="server" />
+    <export function="isGuetteGuest" type="server" />
+    <export function="canUseGuetteFabric" type="server" />
+    <export function="canShowGuetteFabricTarget" type="client" />
+
+    <aclrequest>
+        <right name="function.fetchRemote" access="true" />
+    </aclrequest>
+</meta>

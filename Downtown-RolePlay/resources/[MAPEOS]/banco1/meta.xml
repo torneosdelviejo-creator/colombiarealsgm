@@ -1,0 +1,9 @@
+<meta>
+ 
+     <script src="replace.lua" type="client" cache="false" validate="true" />
+     <file src="CPX.col" />
+     <file src="CPX.dff" />
+     <file src="CPX.txd" />
+
+     
+</meta>

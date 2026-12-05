@@ -1,0 +1,6 @@
+<meta>
+    <info name="preview ints" author="Colombia-RP" description="Previsualiza espacios de interiores de usuarios inactivos" type="script" />
+    <include resource="sql" />
+    <include resource="interiors" />
+    <script src="server.lua" type="server" />
+</meta>

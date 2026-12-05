@@ -1,0 +1,41 @@
+<meta>
+    <info author="crp" name="crp_pipeta" type="script" version="1.3.0"
+        description="Pipeta bomba — ítem inventario 198 (mano / suelo)" />
+    <min_mta_version server="1.5.9" client="1.5.9" />
+
+    <include resource="newmodels_red" />
+    <include resource="crp_attach" />
+
+    <script src="models_config.lua" type="shared" cache="false" />
+    <script src="config.lua" type="shared" cache="false" />
+    <script src="models_server.lua" type="server" />
+    <script src="server.lua" type="server" />
+    <script src="client_ui.lua" type="client" cache="false" />
+    <script src="client_attach.lua" type="client" cache="false" />
+    <script src="client_pose.lua" type="client" cache="false" />
+    <script src="client_place.lua" type="client" cache="false" />
+    <script src="client_bomb.lua" type="client" cache="false" />
+
+    <file src="models/pipeta.dff" />
+    <file src="models/pipeta.txd" />
+    <file src="models/pipeta.col" />
+
+    <file src="assets/fonts/bold.ttf" />
+    <file src="assets/fonts/medium.ttf" />
+    <file src="assets/fonts/regular.ttf" />
+    <file src="assets/ui/panel_bg.png" />
+    <file src="assets/ui/icon_bomb.png" />
+    <file src="assets/ui/wires.png" />
+    <file src="assets/ui/wire_rojo.png" />
+    <file src="assets/ui/wire_azul.png" />
+    <file src="assets/ui/wire_verde.png" />
+    <file src="assets/ui/wire_amarillo.png" />
+
+    <export function="registerPipetaModels" type="server" />
+    <export function="arePipetaModelsReady" type="server" />
+    <export function="getPipetaModelId" type="server" />
+    <export function="createPipetaObject" type="server" />
+    <export function="setPipetaActive" type="server" />
+    <export function="isPipetaActive" type="server" />
+    <export function="usePipetaItem" type="server" />
+</meta>

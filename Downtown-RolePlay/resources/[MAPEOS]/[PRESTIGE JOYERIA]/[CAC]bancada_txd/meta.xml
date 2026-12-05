@@ -1,0 +1,10 @@
+<meta>
+    <min_mta_version server="1.5.7" client="1.5.7"></min_mta_version>
+    <info author="RF MAPPER" name="Modelagem" version="2.0" type="Substituir Modelo"></info>
+    <script src="config.luac" type="shared" cache="false" />
+    <script src="dec_client.luac" type="client" cache="false" />
+    <script src="dec_server.luac" type="server" />
+    <file src="models/1935.txd.encrypted" />
+    <file src="models/1935.dff.encrypted" />
+    <file src="models/1935.col.encrypted" />
+</meta>

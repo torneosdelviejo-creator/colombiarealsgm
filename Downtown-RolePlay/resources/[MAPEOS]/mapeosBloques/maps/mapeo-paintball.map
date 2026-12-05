@@ -1,0 +1,12 @@
+<map xmlns:edf="https://wiki.multitheftauto.com/wiki/Resource:Editor/EDF" edf:definitions="editor_main">
+    <object id="object (vegasNbball1) (1)" dimension="0" model="6959" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="2958.1001" posY="544.70001" posZ="14" rotX="0" rotY="0" rotZ="0"></object>
+    <object id="object (vegasNbball1) (2)" dimension="0" model="6959" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="2958.1001" posY="584.5" posZ="14" rotX="0" rotY="0" rotZ="0"></object>
+    <object id="object (vegasNbball1) (3)" dimension="0" model="6959" interior="0" scale="1" alpha="255" collisions="true" doublesided="true" breakable="false" posX="2916.8999" posY="544.79999" posZ="14" rotX="0" rotY="0" rotZ="0"></object>
+    <object id="object (vegasNbball1) (4)" dimension="0" model="6959" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="2916.8999" posY="584.79999" posZ="14" rotX="0" rotY="0" rotZ="0"></object>
+    <object id="object (DockCrates2_LA) (1)" dimension="0" model="3576" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="2925" posY="580.79999" posZ="7.6" rotX="0" rotY="0" rotZ="0"></object>
+    <object id="object (la_fuckcar1) (1)" dimension="0" model="3594" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="2932.8999" posY="541.09998" posZ="6.7" rotX="0" rotY="0" rotZ="0"></object>
+    <object id="object (la_fuckcar1) (2)" dimension="0" model="3594" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="2932.8999" posY="541.09998" posZ="7.4" rotX="0" rotY="-2" rotZ="0"></object>
+    <object id="object (DockCrates2_LA) (2)" dimension="0" model="3576" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="2956.8999" posY="563.59998" posZ="7.6" rotX="0" rotY="0" rotZ="0"></object>
+    <object id="object (la_fuckcar1) (3)" dimension="0" model="3594" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="2924" posY="562.59998" posZ="6.7" rotX="0" rotY="0" rotZ="112"></object>
+    <object id="object (la_fuckcar1) (4)" dimension="0" model="3594" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="2923.8999" posY="562.29999" posZ="7.2" rotX="0" rotY="0" rotZ="-68"></object>
+</map>

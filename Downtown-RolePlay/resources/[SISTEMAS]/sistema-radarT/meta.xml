@@ -1,0 +1,207 @@
+<meta>
+    <info author="Colombia-RP" name="sistema-radarT" version="0.2.1" type="script" description="Radar, minimapa y GPS modular"/>
+
+    <min_mta_version client="1.5.9" server="1.5.9"/>
+
+    <script src="shared/config.lua" type="shared" cache="false"/>
+    <script src="shared/math.lua" type="shared" cache="false"/>
+    <script src="shared/user_settings.lua" type="shared" cache="false"/>
+
+    <script src="nodos/vehiclesNodesV2.lua" type="client" cache="true"/>
+
+    <script src="client/utils.lua" type="client" cache="false"/>
+    <script src="client/perspective.lua" type="client" cache="false"/>
+    <script src="client/render.lua" type="client" cache="false"/>
+    <script src="client/blips.lua" type="client" cache="false"/>
+    <script src="client/radar.lua" type="client" cache="false"/>
+    <script src="client/bigmap.lua" type="client" cache="false"/>
+    <script src="client/gps/nodes.lua" type="client" cache="false"/>
+    <script src="client/gps/spatial.lua" type="client" cache="false"/>
+    <script src="client/gps/pathfinder.lua" type="client" cache="false"/>
+    <script src="client/gps.lua" type="client" cache="false"/>
+    <script src="client/visibility.lua" type="client" cache="false"/>
+    <script src="client/zones.lua" type="client" cache="false"/>
+    <script src="client/exports_api.lua" type="client" cache="false"/>
+    <script src="client/integrations.lua" type="client" cache="false"/>
+    <script src="client/maximap_compat.lua" type="client" cache="false"/>
+    <script src="client/panel_utils.lua" type="client" cache="false"/>
+    <script src="client/panel_icons.lua" type="client" cache="false"/>
+    <script src="client/ui_utils.lua" type="client" cache="false"/>
+    <script src="client/settings.lua" type="client" cache="false"/>
+    <script src="client/panel.lua" type="client" cache="false"/>
+    <script src="client/main.lua" type="client" cache="false"/>
+
+    <script src="server/persistence.lua" type="server"/>
+    <script src="server/zones.lua" type="server"/>
+    <script src="server/exports_api.lua" type="server"/>
+    <script src="server/main.lua" type="server"/>
+
+    <file src="assets/images/radar.png"/>
+    <file src="assets/images/map_gtav.png"/>
+    <file src="assets/images/map_dark.png"/>
+    <file src="assets/shaders/radar_perspective.fx"/>
+    <file src="assets/shaders/radar_mask.fx"/>
+    <file src="assets/shaders/circle_mask.fx"/>
+    <file src="assets/shaders/radar_scroll.fx"/>
+    <file src="assets/images/corner_cover.png"/>
+    <file src="assets/images/mask.png"/>
+    <file src="assets/images/mask_hexa.png"/>
+    <file src="assets/images/mask_rec.png"/>
+    <file src="assets/images/overlay.png"/>
+    <file src="assets/images/player_arrow.png"/>
+    <file src="assets/images/cursor_arrow.png"/>
+    <file src="assets/images/map_cross.png"/>
+    <file src="assets/images/map_cursor.png"/>
+    <file src="assets/images/radar_square_bg.png"/>
+    <file src="assets/images/player_marker.png"/>
+    <file src="assets/images/selected_spot.png"/>
+    <file src="assets/images/target.png"/>
+    <file src="assets/images/waypoint.png"/>
+    <file src="assets/blips/0.png"/>
+    <file src="assets/blips/1.png"/>
+    <file src="assets/blips/10.png"/>
+    <file src="assets/blips/11.png"/>
+    <file src="assets/blips/12.png"/>
+    <file src="assets/blips/13.png"/>
+    <file src="assets/blips/14.png"/>
+    <file src="assets/blips/15.png"/>
+    <file src="assets/blips/16.png"/>
+    <file src="assets/blips/17.png"/>
+    <file src="assets/blips/18.png"/>
+    <file src="assets/blips/19.png"/>
+    <file src="assets/blips/2.png"/>
+    <file src="assets/blips/20.png"/>
+    <file src="assets/blips/21.png"/>
+    <file src="assets/blips/22.png"/>
+    <file src="assets/blips/23.png"/>
+    <file src="assets/blips/24.png"/>
+    <file src="assets/blips/25.png"/>
+    <file src="assets/blips/26.png"/>
+    <file src="assets/blips/27.png"/>
+    <file src="assets/blips/28.png"/>
+    <file src="assets/blips/29.png"/>
+    <file src="assets/blips/3.png"/>
+    <file src="assets/blips/30.png"/>
+    <file src="assets/blips/31.png"/>
+    <file src="assets/blips/32.png"/>
+    <file src="assets/blips/33.png"/>
+    <file src="assets/blips/34.png"/>
+    <file src="assets/blips/35.png"/>
+    <file src="assets/blips/36.png"/>
+    <file src="assets/blips/37.png"/>
+    <file src="assets/blips/38.png"/>
+    <file src="assets/blips/39.png"/>
+    <file src="assets/blips/4.png"/>
+    <file src="assets/blips/40.png"/>
+    <file src="assets/blips/41.png"/>
+    <file src="assets/blips/42.png"/>
+    <file src="assets/blips/43.png"/>
+    <file src="assets/blips/44.png"/>
+    <file src="assets/blips/45.png"/>
+    <file src="assets/blips/46.png"/>
+    <file src="assets/blips/47.png"/>
+    <file src="assets/blips/48.png"/>
+    <file src="assets/blips/49.png"/>
+    <file src="assets/blips/5.png"/>
+    <file src="assets/blips/50.png"/>
+    <file src="assets/blips/51.png"/>
+    <file src="assets/blips/52.png"/>
+    <file src="assets/blips/53.png"/>
+    <file src="assets/blips/54.png"/>
+    <file src="assets/blips/55.png"/>
+    <file src="assets/blips/56.png"/>
+    <file src="assets/blips/57.png"/>
+    <file src="assets/blips/58.png"/>
+    <file src="assets/blips/59.png"/>
+    <file src="assets/blips/6.png"/>
+    <file src="assets/blips/60.png"/>
+    <file src="assets/blips/61.png"/>
+    <file src="assets/blips/62.png"/>
+    <file src="assets/blips/63.png"/>
+    <file src="assets/blips/64.png"/>
+    <file src="assets/blips/65.png"/>
+    <file src="assets/blips/66.png"/>
+    <file src="assets/blips/67.png"/>
+    <file src="assets/blips/68.png"/>
+    <file src="assets/blips/69.png"/>
+    <file src="assets/blips/7.png"/>
+    <file src="assets/blips/70.png"/>
+    <file src="assets/blips/71.png"/>
+    <file src="assets/blips/72.png"/>
+    <file src="assets/blips/73.png"/>
+    <file src="assets/blips/74.png"/>
+    <file src="assets/blips/75.png"/>
+    <file src="assets/blips/76.png"/>
+    <file src="assets/blips/77.png"/>
+    <file src="assets/blips/78.png"/>
+    <file src="assets/blips/79.png"/>
+    <file src="assets/blips/8.png"/>
+    <file src="assets/blips/80.png"/>
+    <file src="assets/blips/81.png"/>
+    <file src="assets/blips/82.png"/>
+    <file src="assets/blips/9.png"/>
+    <file src="assets/blips/cross.png"/>
+    <file src="assets/blips/zones.png"/>
+    <file src="assets/fonts/Montserrat-Medium.ttf"/>
+    <file src="assets/fonts/DMSans-Black.ttf"/>
+    <file src="assets/fonts/DMSans-Bold.ttf"/>
+    <file src="assets/fonts/DMSans-ExtraBold.ttf"/>
+    <file src="assets/fonts/DMSans-Medium.ttf"/>
+    <file src="assets/fonts/DMSans-Regular.ttf"/>
+    <file src="assets/fonts/DMSans-SemiBold.ttf"/>
+    <file src="assets/fonts/Inter-Bold.ttf"/>
+    <file src="assets/fonts/Inter-Medium.ttf"/>
+    <file src="assets/fonts/Inter-Regular.ttf"/>
+
+    <export function="changeMinimapVisualization" type="client"/>
+    <export function="changeBigmapVisualization" type="client"/>
+    <export function="setCustomRadarVisible" type="client"/>
+    <export function="isCustomRadarVisible" type="client"/>
+    <export function="setRadarRoute" type="client"/>
+    <export function="clearRadarRoute" type="client"/>
+    <export function="createGPSRoute" type="client"/>
+    <export function="getRandomRoadPoint" type="client"/>
+
+    <!-- Compatibilidad con maximap (mapa grande F11) -->
+    <!-- Ajustes del minimapa para paneles externos (PanelAyuda / F1) -->
+    <export function="getRadarUserSettings" type="client"/>
+    <export function="applyRadarUserSettings" type="client"/>
+    <export function="setRadarLiveValue" type="client"/>
+    <export function="saveRadarUserSettings" type="client"/>
+    <export function="resetRadarUserSettings" type="client"/>
+    <export function="setRadarPanelPreview" type="client"/>
+    <export function="setRadarPositionTrial" type="client"/>
+    <export function="clearRadarPanelOverrides" type="client"/>
+    <export function="setRadarPositionLive" type="client"/>
+
+    <export function="isPlayerMapVisible" type="client"/>
+    <export function="setPlayerMapVisible" type="client"/>
+    <export function="getMapFromWorldPosition" type="client"/>
+    <export function="getWorldFromMapPosition" type="client"/>
+    <export function="getPlayerMapBoundingBox" type="client"/>
+    <export function="setPlayerMapBoundingBox" type="client"/>
+    <export function="getPlayerMapImage" type="client"/>
+    <export function="setPlayerMapImage" type="client"/>
+    <export function="setPlayerMapColor" type="client"/>
+    <export function="getPlayerMapColor" type="client"/>
+    <export function="getPlayerMapMovementSpeed" type="client"/>
+    <export function="setPlayerMapMovementSpeed" type="client"/>
+    <export function="getPlayerMapZoomFactor" type="client"/>
+    <export function="setPlayerMapZoomFactor" type="client"/>
+    <export function="getPlayerMapZoomRate" type="client"/>
+    <export function="setPlayerMapZoomRate" type="client"/>
+    <export function="getPlayerMapMinZoomLimit" type="client"/>
+    <export function="setPlayerMapMinZoomLimit" type="client"/>
+    <export function="getPlayerMapMaxZoomLimit" type="client"/>
+    <export function="setPlayerMapMaxZoomLimit" type="client"/>
+    <export function="setBlipShowingOnMaximap" type="client"/>
+    <export function="getBlipShowingOnMaximap" type="client"/>
+    <export function="setCustomMapZones" type="client"/>
+    <export function="getCustomMapZones" type="client"/>
+    <export function="changeMinimapVisualization" type="server"/>
+    <export function="changeBigmapVisualization" type="server"/>
+    <export function="createGPSRoute" type="server"/>
+    <export function="createRadarZone" type="server"/>
+    <export function="removeRadarZone" type="server"/>
+    <export function="getRadarZones" type="server"/>
+</meta>

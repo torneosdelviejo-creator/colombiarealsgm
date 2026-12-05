@@ -1,0 +1,19 @@
+<meta>
+    <info name="crp_tactical_recoil" author="Colombia-RP" version="1.0.1" type="script"
+        description="Recoil por arma con apuntado GTA nativo. Compatible con resource miras." />
+
+    <!-- Arrancar después de items (también toca setWeaponProperty). -->
+    <include resource="items" />
+
+    <script src="config.lua" type="client" cache="false" />
+    <script src="config.lua" type="server" cache="false" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+
+    <export function="startTacticalAim" type="server" />
+    <export function="stopTacticalAim" type="server" />
+    <export function="addWeaponRecoil" type="server" />
+    <export function="isPlayerTacticalAiming" type="server" />
+
+    <min_mta_version client="1.5.9" server="1.5.9" />
+</meta>

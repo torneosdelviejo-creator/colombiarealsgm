@@ -1,0 +1,17 @@
+{
+  "webhook_name": "Logs Arrestos",
+  "logo_url": "https://i.imgur.com/ns3nUux.png",
+  "embed_color": 3447003,
+  "footer_text": "Sistema de Arrestos — Desarrollado Por Toto",
+  "embeds": {
+    "arrest": {
+      "title": "Logs Arrestos — Colombia Reals",
+      "fields": [
+        { "name": "👮‍♂️ Policia Encargado", "key": "officerName", "inline": false },
+        { "name": "🔒 Arrestado", "key": "arrestedName", "inline": false },
+        { "name": "📜 Razon", "key": "reason", "inline": false },
+        { "name": "⏱ Tiempo", "key": "time", "inline": false }
+      ]
+    }
+  }
+}

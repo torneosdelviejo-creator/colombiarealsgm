@@ -1,0 +1,7 @@
+<meta>
+<info name='n-sei' type='misc' />
+<script src='client.lua' type='client' cache='false' />
+<script src='vehmods_pack.lua' type='client' cache='false' />
+<file src='trash.txd' download='false' />
+<file src='trash.dff' download='false' />
+</meta>

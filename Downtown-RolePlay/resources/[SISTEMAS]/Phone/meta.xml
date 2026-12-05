@@ -1,0 +1,205 @@
+<meta>
+    <info author="Colombia Reals" name="Phone System" version="1.0.0" type="script" />
+    <min_mta_version server="1.5.8-9.20979" client="1.5.8-9.20979"/>
+    <oop>true</oop>
+    <include resource="sql" />
+    <include resource="players" />
+    <include resource="vehicles" />
+    <include resource="bank" />
+    <include resource="bone_attach" />
+    <include resource="crp_notify" />
+    <include resource="items" />
+
+    <file src="assets/archives/imgs/icons/padlock.png" />
+    <file src="assets/archives/modelPhone/cellphone.dff" />
+    <file src="assets/archives/modelPhone/cellphone.txd" />
+    <file src="assets/archives/imgs/apps/icons/galeria.png" />
+    <file src="assets/archives/imgs/apps/garaje/icons/maps.png" />
+    <file src="assets/archives/imgs/apps/icons/camera.png" />
+    <file src="assets/archives/imgs/apps/icons/instagram.png" />
+    <file src="assets/archives/imgs/apps/ios/flash.png" />
+    <file src="assets/archives/imgs/apps/ios/flip.png" />
+    <file src="assets/archives/imgs/apps/ios/trash.png" />
+    <file src="assets/archives/imgs/apps/ios/like.png" />
+    <file src="assets/archives/imgs/apps/ios/dislike.png" />
+    <file src="assets/archives/imgs/apps/ios/globe.png" />
+    <file src="assets/archives/imgs/apps/ios/upload.png" />
+    <file src="assets/archives/imgs/apps/ios/posts.png" />
+    <file src="assets/archives/imgs/apps/ios/back.png" />
+    <file src="assets/archives/sounds/ios/phone_close.mp3" />
+    <file src="assets/archives/sounds/ios/shutter.wav" />
+    <file src="assets/archives/sounds/ios/camera_sound.mp3" />
+    <file src="assets/archives/imgs/apps/camera/cam_flip.png" />
+    <file src="assets/archives/imgs/apps/camera/cam_seta.png" />
+    <file src="assets/archives/imgs/apps/camera/flash_cam.png" />
+    <file src="assets/archives/imgs/apps/camera/MASK_PHOTO_RECENT.png" />
+    <file src="assets/archives/imgs/apps/camera/off_cam.png" />
+    <file src="assets/archives/imgs/apps/camera/PHOTO_MASK.png" />
+    <file src="assets/archives/imgs/apps/camera/screen_bg.png" />
+    <file src="assets/archives/imgs/apps/camera/seila_cam.png" />
+    <file src="assets/archives/imgs/apps/camera/takephoto_cam.png" />
+    <file src="assets/archives/imgs/apps/camera/textosinferiores_cam.png" />
+    <file src="assets/archives/imgs/apps/vibe/icons.png" />
+
+    <file src="assets/archives/imgs/apps/whatsapp/icons/bg-settings.png" />
+    <file src="assets/archives/imgs/apps/whatsapp/icons/settings.png" />
+    <file src="assets/archives/imgs/apps/whatsapp/icons/enviar.png" />
+    <file src="assets/archives/imgs/apps/whatsapp/wallpaper.png" />
+    <file src="assets/archives/imgs/apps/whatsapp/icon.png" />
+
+    <file src="assets/archives/imgs/apps/fortune_tiger/sub-panel/icons/correct.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/sub-panel/background.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/loading/background.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/home/background.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/loading/loading.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/loading/button.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/home/details.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/cards/orange.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/home/reward.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/home/button.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/home/layer.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/cards/gold.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/cards/wild.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/cards/blue.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/cards/coin.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/cards/card.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/cards/gem.png" />
+    <file src="assets/archives/imgs/apps/fortune_tiger/icon.png" />
+
+    <file src="assets/archives/imgs/apps/settings/check/background.png" />
+    <file src="assets/archives/imgs/apps/settings/check/circle.png" />
+    <file src="assets/archives/imgs/apps/settings/background.png" />
+    <file src="assets/archives/imgs/apps/settings/wallpaper.png" />
+    <file src="assets/archives/imgs/apps/settings/selected.png" />
+    <file src="assets/archives/imgs/apps/settings/hover/03.png" />
+    <file src="assets/archives/imgs/apps/settings/hover/02.png" />
+    <file src="assets/archives/imgs/apps/settings/hover/01.png" />
+    <file src="assets/archives/imgs/apps/settings/loading.png" />
+    <file src="assets/archives/imgs/apps/settings/home.png" />
+    <file src="assets/archives/imgs/apps/settings/icon.png" />
+
+    <file src="assets/archives/imgs/apps/calculator/background.png" />
+    <file src="assets/archives/imgs/apps/calculator/loading.png" />
+    <file src="assets/archives/imgs/apps/calculator/home.png" />
+    <file src="assets/archives/imgs/apps/calculator/icon.png" />
+
+    <file src="assets/archives/imgs/apps/contact/icons/mechanic.png" /> 
+    <file src="assets/archives/imgs/apps/contact/icons/contact.png" /> 
+    <file src="assets/archives/imgs/apps/contact/sub-panel/03.png" /> 
+    <file src="assets/archives/imgs/apps/contact/sub-panel/02.png" /> 
+    <file src="assets/archives/imgs/apps/contact/sub-panel/01.png" /> 
+    <file src="assets/archives/imgs/apps/contact/icons/police.png" /> 
+    <file src="assets/archives/imgs/apps/contact/icons/medic.png" /> 
+    <file src="assets/archives/imgs/apps/contact/icons/staff.png" /> 
+    <file src="assets/archives/imgs/apps/contact/icons/trash.png" /> 
+    <file src="assets/archives/imgs/apps/contact/icons/copy.png" /> 
+    <file src="assets/archives/imgs/apps/contact/icons/call.png" /> 
+    <file src="assets/archives/imgs/apps/contact/background.png" /> 
+    <file src="assets/archives/imgs/apps/contact/icons/add.png" /> 
+    <file src="assets/archives/imgs/apps/contact/icons/msg.png" /> 
+    <file src="assets/archives/imgs/apps/contact/loading.png" /> 
+    <file src="assets/archives/imgs/apps/contact/view.png" /> 
+    <file src="assets/archives/imgs/apps/contact/home.png" /> 
+    <file src="assets/archives/imgs/apps/contact/icon.png" /> 
+
+    <file src="assets/archives/imgs/apps/dark/background.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/header.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/card.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/tab_active.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/tab_idle.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/chip_active.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/chip_idle.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/btn_minus.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/btn_plus.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/btn_qty.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/btn_remove.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/btn_cash.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/btn_transfer.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/btn_collect.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/checkout_bar.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/icon_slot.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/badge.png" />
+    <file src="assets/archives/imgs/apps/dark/ui/order_card.png" />
+
+    <file src="assets/archives/imgs/apps/phone/buttons/button-01.png" />
+    <file src="assets/archives/imgs/apps/phone/icons/contact.png" />
+    <file src="assets/archives/imgs/apps/phone/icons/eraser.png" />
+    <file src="assets/archives/imgs/apps/phone/icons/phone.png" />
+    <file src="assets/archives/imgs/apps/phone/icons/mute.png" />
+    <file src="assets/archives/imgs/apps/phone/background.png" />
+    <file src="assets/archives/imgs/apps/phone/icons/top.png" />
+    <file src="assets/archives/imgs/apps/phone/loading.png" />
+    <file src="assets/archives/imgs/apps/phone/home.png" />
+    <file src="assets/archives/imgs/apps/phone/icon.png" />
+
+    <file src="assets/archives/imgs/apps/bank/buttons/button01.png" />
+    <file src="assets/archives/imgs/apps/bank/buttons/circle01.png" />
+    <file src="assets/archives/imgs/apps/bank/icons/extract.png" />
+    <file src="assets/archives/imgs/apps/bank/sub-panel/03.png" />
+    <file src="assets/archives/imgs/apps/bank/sub-panel/02.png" />
+    <file src="assets/archives/imgs/apps/bank/sub-panel/01.png" />
+    <file src="assets/archives/imgs/apps/bank/icons/papper.png" />
+    <file src="assets/archives/imgs/apps/bank/icons/eye02.png" />
+    <file src="assets/archives/imgs/apps/bank/icons/money.png" />
+    <file src="assets/archives/imgs/apps/bank/icons/eye01.png" />
+    <file src="assets/archives/imgs/apps/bank/icons/send.png" />
+    <file src="assets/archives/imgs/apps/bank/background.png" />
+    <file src="assets/archives/imgs/apps/bank/extract.png" />
+    <file src="assets/archives/imgs/apps/bank/loading.png" />
+    <file src="assets/archives/imgs/apps/bank/home.png" />
+    <file src="assets/archives/imgs/apps/bank/icon.png" />
+
+    <file src="assets/archives/imgs/icons/header_home.png" />
+    <file src="assets/archives/imgs/wallpapers/10.png" />
+    <file src="assets/archives/imgs/wallpapers/09.png" />
+    <file src="assets/archives/imgs/wallpapers/08.png" />
+    <file src="assets/archives/imgs/wallpapers/07.png" />
+    <file src="assets/archives/imgs/wallpapers/06.png" />
+    <file src="assets/archives/imgs/wallpapers/05.png" />
+    <file src="assets/archives/imgs/wallpapers/04.png" />
+    <file src="assets/archives/imgs/wallpapers/03.png" />
+    <file src="assets/archives/imgs/wallpapers/02.png" />
+    <file src="assets/archives/imgs/wallpapers/01.png" />
+    <file src="assets/archives/imgs/footer.png" />
+    <file src="assets/archives/imgs/status.png" />
+    <file src="assets/archives/imgs/model.png" />
+
+    <file src="assets/archives/fonts/sfprodisplay-semibold.ttf" />
+    <file src="assets/archives/fonts/sfprodisplay-regular.ttf" />
+    <file src="assets/archives/fonts/sfprodisplay-medium.ttf" />
+    <file src="assets/archives/fonts/sfprodisplay-bold.ttf" />
+    <file src="assets/archives/fonts/mogra-regular.ttf" />
+
+    <file src="assets/archives/sounds/fortune/background.mp3" />
+    <file src="assets/archives/sounds/calling.mp3" />
+    <file src="assets/archives/sounds/hang_up.mp3" />
+    <file src="assets/archives/sounds/ring.mp3" />
+    <file src="assets/archives/sounds/ring_message.mp3" />
+
+    <script src="g-roman.lua" type="shared" />
+    <script src="shared/darkweb_config.lua" type="shared" />
+
+    <script src="assets/source/utils/c-animation.lua" type="client" />
+    <script src="assets/source/utils/c-roullete.lua" type="client" />
+    <script src="assets/source/utils/scrollbar.lua" type="client" />
+    <script src="assets/source/utils/c-utils.lua" type="client" />
+    <script src="assets/source/utils/s-utils.lua" type="server" />
+    <script src="assets/source/utils/async.lua" type="server" />
+
+    <script src="assets/source/client/c-main.lua" type="client" />
+    <script src="assets/source/client/c-darkweb.lua" type="client" />
+    <script src="assets/source/client/c-camera.lua" type="client" />
+    <script src="assets/source/server/s-backend-adapter.lua" type="server" />
+    <script src="assets/source/server/s-darkweb.lua" type="server" />
+    <script src="assets/source/server/s-camera.lua" type="server" />
+    <script src="assets/source/server/s-main.lua" type="server" />
+
+    <export function="setPlayerPhoneNumber" type="server" />
+    <export function="isPlayerNumberExists" type="server" />
+    <export function="getPlayerFromNumber" type="server" />
+    <export function="openPhone" type="server" />
+    <export function="isPhoneOpen" type="server" />
+    <export function="closePhone" type="server" />
+    <export function="isPhoneOpen" type="client" />
+    <export function="getPhoneScreenRect" type="client" />
+</meta>

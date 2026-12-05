@@ -1,0 +1,22 @@
+<meta>
+    <info name="Produccion de Coca" author="Server" type="script" version="1.0.0" description="Sistema de produccion de coca: /cosechar, /recortar, /recoger y entrega" />
+
+    <include resource="items" />
+    <include resource="crp_notify" />
+    <include resource="pAttach" />
+    <include resource="factions" />
+
+    <script src="settings.lua" type="shared" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" />
+
+    <file src="img_creciendo.png" />
+    <file src="img_lista.png" />
+    <file src="img_entrega.png" />
+    <file src="img_camion.png" />
+    <file src="panel_fondo.png" />
+    <file src="panel_boton.png" />
+    <file src="Font1.ttf" />
+    <file src="tijeras.mp3" />
+    <file src="notify.ogg" />
+</meta>

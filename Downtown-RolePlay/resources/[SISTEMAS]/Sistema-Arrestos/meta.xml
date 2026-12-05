@@ -1,0 +1,18 @@
+<meta>
+    <info author="[Samuelito]" description="Sistema de Arrestos" version="1.0" />
+    
+    <script src="G_Config.lua" type="shared" />
+    <script src="Main/S_Main.lua" type="server" />
+    <script src="Main/C_Main.lua" type="client" />
+    
+    <file src="Assets/Jud.png" />
+    <file src="Assets/Search.png" />
+    <file src="Assets/Esposas.png" />
+    <file src="Assets/Add.png" />
+    <file src="Assets/FontSamu.ttf" />
+    
+    <include resource="carcel-celdas-la-modelo" />
+    <include resource="cr_puertas_1492" />
+
+    <min_mta_version server="1.5.2" client="1.5.2" />
+</meta>

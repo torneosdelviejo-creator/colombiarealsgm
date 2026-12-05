@@ -1,0 +1,33 @@
+<meta>
+    <info author="Colombia Reals" name="veh_stickers" version="1.1.0" type="script"
+          description="Vinilos en capa (no pisan reflejos). /sticker N" />
+    <min_mta_version server="1.5.8-9.20979" client="1.5.8-9.20979" />
+    <include resource="players" />
+
+    <script src="shared.lua" type="shared" cache="false" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+    <file src="sticker.fx" />
+    <file src="sticker_camo.fx" />
+
+    <file src="img/01_garras.png" />
+    <file src="img/02_alemania.png" />
+    <file src="img/03_colombia.png" />
+    <file src="img/04_brasil.png" />
+    <file src="img/05_monster.png" />
+    <file src="img/06_redbull.png" />
+    <file src="img/07_rojas.png" />
+    <file src="img/08_m3.png" />
+    <file src="img/09_japon.png" />
+    <file src="img/10_italia.png" />
+    <file src="img/11_garras_rojas.png" />
+    <file src="img/13_camo_verde.png" />
+    <file src="img/14_camo_rojo.png" />
+    <file src="img/15_camo_azul.png" />
+
+    <export function="previewSticker" type="client" />
+    <export function="previewLayers" type="client" />
+    <export function="restoreSticker" type="client" />
+    <export function="applyVehicleSticker" type="server" />
+    <export function="applyVehicleStickers" type="server" />
+</meta>

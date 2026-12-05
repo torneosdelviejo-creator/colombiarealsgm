@@ -1,0 +1,67 @@
+<meta>
+    <script src="config.lua" type="client" cache="false" />
+    <script src="config.lua" type="server" />
+    <script src="perf_bridge.lua" type="client" cache="false" />
+    <script src="normativa_data.lua" type="client" cache="false" />
+    <script src="panel_utils.lua" type="client" cache="false" />
+    <script src="panel_icons.lua" type="client" cache="false" />
+    <script src="keyboardLayout.lua" type="client" cache="false" />
+    <script src="antilag_section.lua" type="client" cache="false" />
+    <script src="radar_section.lua" type="client" cache="false" />
+    <script src="miras_section.lua" type="client" cache="false" />
+    <script src="inventario_section.lua" type="client" cache="false" />
+    <script src="chat_section.lua" type="client" cache="false" />
+    <script src="camuflaje_section.lua" type="client" cache="false" />
+    <script src="helpC.lua" type="client" />
+    <script src="helpS.lua" type="server" />
+
+    <dependency resource="colocar-vip" />
+    <dependency resource="players" />
+    <dependency resource="sql" />
+    <dependency resource="chat" />
+    <include resource="sz_shaders" />
+    <include resource="ak_skins" />
+
+    <export function="isHelpPanelOpen" type="client" />
+    <file src="assets/UI/bg_icon.png" />
+    <file src="assets/UI/jobicons.png" />
+    <file src="assets/UI/job_pizza.png" />
+    <file src="assets/UI/claro.png" />
+    <file src="assets/UI/conce.png" />
+    <file src="assets/UI/ropa.png" />
+    <file src="assets/UI/driver-license.png" />
+    <file src="assets/UI/barber.png" />
+    <file src="assets/UI/Button_List.png" />
+    <file src="assets/UI/blur.png" />
+    <file src="assets/UI/effect.png" />
+    <file src="assets/UI/backgroundLight.png" />
+    <file src="assets/UI/keyboard.png" />
+    <file src="assets/UI/atajos.png" />
+    <file src="assets/UI/command.png" />
+    <file src="assets/UI/reglas.png" />
+    <file src="assets/UI/icon_graficos.png" />
+    <file src="assets/UI/icon_radar.png" />
+    <file src="assets/UI/icon_miras.png" />
+    <file src="assets/UI/icon_inventario.png" />
+    <file src="assets/UI/preview_inv_center.png" />
+    <file src="assets/UI/preview_inv_vertical.png" />
+    <file src="assets/UI/comunidad.svg" />
+    <file src="assets/UI/discord_community.png" />
+    <file src="assets/UI/comunidad/principal.png" />
+    <file src="assets/UI/comunidad/gobernacion.png" />
+    <file src="assets/UI/comunidad/ejercito.png" />
+    <file src="assets/UI/comunidad/policia.png" />
+    <file src="assets/UI/comunidad/mecanicos.png" />
+    <file src="assets/UI/comunidad/sura.png" />
+    <file src="assets/UI/home.png" />
+    <file src="assets/UI/box.png" />
+    <file src="assets/UI/logo.png" />
+    <file src="assets/UI/avatar.png" />
+    <file src="assets/UI/vip/1.png" />
+    <file src="assets/UI/vip/2.png" />
+    <file src="assets/UI/vip/3.png" />
+    <file src="assets/UI/vip/4.png" />
+    <file src="assets/fonts/regular.ttf" />
+    <file src="assets/fonts/medium.ttf" />
+    <file src="assets/fonts/bold.ttf" />
+</meta>

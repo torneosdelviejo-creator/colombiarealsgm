@@ -1,0 +1,58 @@
+<meta>
+    <info author="Colombia Reals" name="crp_basurero_new" version="1.0.0" type="script"
+          description="Panel de labores del basurero" />
+    <min_mta_version server="1.6.0-9.21765" client="1.5.6-9.18728" />
+
+    <script src="config.lua" type="shared" cache="false" />
+    <script src="server.lua" type="server" />
+    <script src="server_recycle.lua" type="server" />
+    <script src="client_npc.lua" type="client" cache="false" />
+    <script src="client_panel.lua" type="client" cache="false" />
+    <script src="client_mark.lua" type="client" cache="false" />
+    <script src="client_bag.lua" type="client" cache="false" />
+    <script src="client_recycle.lua" type="client" cache="false" />
+    <script src="client_models.lua" type="client" cache="false" />
+
+    <file src="files/models/17689.txd" />
+    <file src="files/models/17689.dff" />
+    <file src="files/models/17689.col" />
+
+    <file src="files/ui/head.png" />
+    <file src="files/ui/row.png" />
+    <file src="files/ui/row_on.png" />
+    <file src="files/ui/row_off.png" />
+    <file src="files/ui/btn.png" />
+    <file src="files/ui/btn_go.png" />
+    <file src="files/ui/foot.png" />
+    <file src="files/ui/recycle_bg.png" />
+    <file src="files/ui/recycle_card.png" />
+    <file src="files/ui/recycle_card_on.png" />
+    <file src="files/ui/recycle_bin_organic.png" />
+    <file src="files/ui/recycle_bin_recyclable.png" />
+    <file src="files/ui/recycle_bin_reject.png" />
+    <file src="files/items/bread.png" />
+    <file src="files/items/apple.png" />
+    <file src="files/items/bones.png" />
+    <file src="files/items/paper.png" />
+    <file src="files/items/bottle.png" />
+    <file src="files/items/soda.png" />
+    <file src="files/items/water.png" />
+    <file src="files/items/newspaper.png" />
+    <file src="files/items/wine.png" />
+    <file src="files/items/lottery.png" />
+    <file src="files/items/box.png" />
+    <file src="files/items/gloves.png" />
+    <file src="files/items/can.png" />
+    <file src="files/items/bag.png" />
+    <file src="files/items/blade.png" />
+    <file src="files/items/scissors.png" />
+    <file src="files/items/spring.png" />
+    <file src="files/items/shock.png" />
+    <file src="files/items/ilegal/acetona.png" />
+    <file src="files/items/ilegal/bidon_gasolina.png" />
+    <file src="files/items/ilegal/hojas_coca.png" />
+    <file src="files/items/ilegal/lampara.png" />
+    <file src="files/items/ilegal/quimico.png" />
+    <file src="files/fonts/bold.ttf" />
+    <file src="files/fonts/regular.ttf" />
+</meta>

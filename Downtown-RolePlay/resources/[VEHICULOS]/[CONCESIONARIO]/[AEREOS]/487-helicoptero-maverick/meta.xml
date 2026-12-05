@@ -1,0 +1,7 @@
+<meta>
+<info author="CarlitosGround" description="reemplazador" version="1.5" type="script" />
+<script src="client.lua" type="client" cache="false"/>
+<script src="vehmods_pack.lua" type="client" cache="false"/>
+<file src="Heli.txd" type="client" download="false"/>
+<file src="Heli.dff" type="client" download="false"/>
+</meta>

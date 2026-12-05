@@ -1,0 +1,16 @@
+<meta>
+    <info author="Colombia Reals" name="crp_robo_tiendas" description="Robo a tiendas" type="script" version="1.0.0" />
+    <min_mta_version server="1.5.9-9.11342" client="1.5.9-9.11342" />
+
+    <include resource="players" />
+    <include resource="factions" />
+    <include resource="chat" />
+
+    <script src="shared.lua" type="shared" cache="false" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+
+    <file src="files/sfprodisplay-bold.ttf" />
+    <file src="files/font.ttf" />
+    <file src="files/timbre.mp3" />
+</meta>

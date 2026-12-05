@@ -1,0 +1,10 @@
+#define v34  5
+uniform float v09 = 1.5;
+#define v35 32
+#define v36 1.5
+uniform float v10 = 0.25;
+#define v38  3
+#define v37 2.0
+uniform float v08 = 0.7;
+uniform float v11 = 0.90;
+uniform float v12 = 0.95;

@@ -1,0 +1,77 @@
+<meta>
+    <info author="ColombiaRealsRP" name="ModelosPack" type="script" version="1.0.0"
+        description="Reemplazos de modelos unificados de [MAPEOS] con config on/off." />
+    <min_mta_version client="1.5.8-9.20957" />
+
+    <script src="config.lua" type="client" cache="false" />
+    <script src="loader_c.lua" type="client" cache="false" />
+
+    <!-- BCO-Edificios -->
+    <file src="models/BCO-Edificios/texturas.txd" />
+    <file src="models/BCO-Edificios/edificio.dff" />
+    <file src="models/BCO-Edificios/edificio.col" />
+
+    <!-- eld1_modelo -->
+    <file src="models/eld1_modelo/placa.txd" />
+    <file src="models/eld1_modelo/placa.dff" />
+    <file src="models/eld1_modelo/placa.col" />
+
+    <!-- letrerocolombiareals2 -->
+    <file src="models/letrerocolombiareals2/placa.txd" />
+    <file src="models/letrerocolombiareals2/placa.dff" />
+    <file src="models/letrerocolombiareals2/placa.col" />
+
+    <!-- Mecanico -->
+    <file src="models/Mecanico/obj.txd" />
+    <file src="models/Mecanico/obj.dff" />
+    <file src="models/Mecanico/obj.col" />
+    <file src="models/Mecanico/texturas.txd" />
+    <file src="models/Mecanico/mc1.dff" />
+    <file src="models/Mecanico/mc1.col" />
+    <file src="models/Mecanico/mc2.dff" />
+    <file src="models/Mecanico/mc2.col" />
+    <file src="models/Mecanico/mc3.dff" />
+    <file src="models/Mecanico/mc3.col" />
+    <file src="models/Mecanico/puerta.dff" />
+    <file src="models/Mecanico/puerta.col" />
+
+    <!-- TiendadeRopa -->
+    <file src="models/TiendadeRopa/6036.txd" />
+    <file src="models/TiendadeRopa/6036.dff" />
+    <file src="models/TiendadeRopa/6036.col" />
+
+    <!-- DC-Restaurant -->
+    <file src="models/DC-Restaurant/TXD.txd" />
+    <file src="models/DC-Restaurant/Restaurant.dff" />
+    <file src="models/DC-Restaurant/Restaurant.col" />
+    <file src="models/DC-Restaurant/LOD.dff" />
+    <file src="models/DC-Restaurant/Light.dff" />
+    <file src="models/DC-Restaurant/Light.col" />
+    <file src="models/DC-Restaurant/Glass.dff" />
+    <file src="models/DC-Restaurant/Glass.col" />
+
+    <!-- halloween -->
+    <file src="models/halloween/pumpkin.txd" />
+    <file src="models/halloween/pumpkin.dff" />
+    <file src="models/halloween/pumpkin.col" />
+    <file src="models/halloween/tree1.txd" />
+    <file src="models/halloween/tree1.dff" />
+    <file src="models/halloween/tree2.txd" />
+    <file src="models/halloween/tree2.dff" />
+    <file src="models/halloween/Stump.txd" />
+    <file src="models/halloween/Stump.dff" />
+
+    <!-- mansao-nottuju -->
+    <file src="models/mansao-nottuju/1.txd" />
+    <file src="models/mansao-nottuju/1.dff" />
+    <file src="models/mansao-nottuju/1.col" />
+
+    <!-- casa-simon -->
+    <file src="models/casa-simon/casa_simon.txd" />
+    <file src="models/casa-simon/casa_simon.dff" />
+    <file src="models/casa-simon/casa_simon.col" />
+
+    <!-- skin-zamp -->
+    <file src="models/skin-zamp/model.txd" />
+    <file src="models/skin-zamp/model.dff" />
+</meta>

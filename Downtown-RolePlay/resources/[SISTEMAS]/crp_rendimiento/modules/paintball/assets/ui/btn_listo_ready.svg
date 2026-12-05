@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="80" viewBox="0 0 560 80">
+  <defs>
+    <linearGradient id="listoR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#52c46a"/>
+      <stop offset="100%" stop-color="#2d9a47"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="556" height="76" rx="12" fill="url(#listoR)" stroke="#7ee095" stroke-width="2"/>
+</svg>

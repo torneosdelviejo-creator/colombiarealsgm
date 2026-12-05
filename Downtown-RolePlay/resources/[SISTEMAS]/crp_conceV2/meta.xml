@@ -1,0 +1,21 @@
+<meta>
+    <include resource="newmodels_red" />
+    <include resource="crp_vehicle_models" />
+    <script src="source_G.lua" type="shared" cache="false"/>
+    <script src="source_S.lua" type="server" cache="false"/>
+    <script src="source_C.lua" type="client" cache="false"/>
+    <file src="assets/TotoInterface/bg_izq.png"/>
+    <file src="assets/TotoInterface/bg_der.png"/>
+    <file src="assets/TotoInterface/bg_center.png"/>
+    <file src="assets/TotoInterface/button_leave.png"/>
+    <file src="assets/TotoInterface/leave_icon.png"/>
+    <file src="assets/TotoInterface/button67.png"/>
+    <file src="assets/TotoInterface/button69.png"/>
+    <file src="assets/TotoInterface/punto.png"/>
+    <file src="assets/TotoInterface/check.png"/>
+    <file src="assets/fonts/Poppins-Regular.ttf"/>
+    <file src="assets/fonts/Poppins-Bold.ttf"/>
+    <file src="assets/fonts/Poppins-Medium.ttf"/>
+    <file src="assets/fonts/Poppins-SemiBold.ttf"/>
+    <export function="getPrecioByModel" type="server"/>
+</meta>

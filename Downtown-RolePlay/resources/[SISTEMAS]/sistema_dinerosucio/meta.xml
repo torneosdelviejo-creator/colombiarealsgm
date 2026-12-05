@@ -1,0 +1,14 @@
+<meta>
+    <info author="ColombiaRP" type="script" version="2.0.0" description="Lavado de dinero sucio: UI con porcentajes, tiers, alerta a la policía y eventos aleatorios" />
+
+    <script src="config.lua" type="shared" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+
+    <file src="assets/font/sfprodisplay-bold.ttf" />
+
+    <include resource="items" />
+    <include resource="players" />
+    <include resource="crp_notify" />
+    <include resource="factions" />
+</meta>

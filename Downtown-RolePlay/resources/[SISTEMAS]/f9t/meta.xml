@@ -1,0 +1,15 @@
+<meta>
+	<info name="F9 Rankings" author="alejandro.cossi.teclab" version="1.5.0" type="script" description="Ranking millonarios y organizaciones" />
+
+	<include resource="sql" />
+	<include resource="crp_rendimiento" />
+
+	<script src="server/main.lua" type="server" />
+	<script src="client/main.lua" type="client" cache="false" />
+
+	<!-- assets / interfaz -->
+	<file src="assets/ui/*.png" />
+	<file src="assets/fonts/bold.ttf" />
+	<file src="assets/fonts/medium.ttf" />
+	<file src="assets/fonts/regular.ttf" />
+</meta>

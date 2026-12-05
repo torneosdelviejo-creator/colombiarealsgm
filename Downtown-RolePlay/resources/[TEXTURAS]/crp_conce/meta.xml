@@ -1,0 +1,7 @@
+<meta>  
+<info author='alejandro.cossi soyzekko' description='' version='1.0' type='script' />  
+<script src='script.lua' type='client' />  
+<file src='4604.txd' type='client' />  
+<file src='4604.col' type='client' />
+<file src='4604.dff' type='client' />
+</meta>

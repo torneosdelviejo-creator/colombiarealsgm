@@ -1,0 +1,149 @@
+<meta>
+    <info author="Colombia-RP" name="crp_hud_pro" version="1.4.1" type="script"
+        description="HUD hexagonal + velocímetro + placas + logo + arma" />
+
+    <script src="src/server/main.lua" type="server" />
+    <script src="src/client/weapon_hud.lua" type="client" cache="false" />
+    <script src="src/client/main.lua" type="client" cache="false" />
+    <script src="src/client/velocimetro.lua" type="client" cache="false" />
+    <script src="src/client/placas.lua" type="client" cache="false" />
+    <script src="src/client/logo.lua" type="client" cache="false" />
+
+    <file src="assets/images/row.png" />
+    <file src="assets/images/health.png" />
+    <file src="assets/images/armor.png" />
+    <file src="assets/images/seed.png" />
+    <file src="assets/images/foot.png" />
+    <file src="assets/images/calendario.png" />
+    <file src="assets/images/zona.png" />
+    <file src="assets/images/radio.png" />
+    <file src="assets/images/banco.png" />
+    <file src="assets/images/dinero.png" />
+    <file src="assets/images/id.png" />
+    <file src="assets/images/voice.png" />
+    <file src="assets/images/bg_fecha.png" />
+    <file src="assets/images/bg_banco.png" />
+    <file src="assets/images/bg_id.png" />
+    <file src="assets/images/bg_dinero.png" />
+    <file src="assets/images/bg_voz.png" />
+    <file src="assets/images/bg_voz_on.png" />
+    <file src="assets/images/bg_arma.png" />
+    <file src="assets/images/base_info.png" />
+    <file src="assets/images/pistol.png" />
+    <file src="assets/fonts/hud-regular.ttf" />
+    <file src="assets/fonts/hud-medium.ttf" />
+    <file src="assets/fonts/hud-semibold.ttf" />
+    <file src="assets/fonts/hud-black.ttf" />
+    <file src="assets/fonts/tahoma.ttf" />
+    <file src="assets/fonts/britanica-regular.ttf" />
+    <file src="assets/fonts/britanica-condensed-bold.ttf" />
+
+    <!-- Velocímetro V2 -->
+    <file src="assets/velocimetro/fonts/black.ttf" />
+    <file src="assets/velocimetro/fonts/medium.ttf" />
+    <file src="assets/velocimetro/interfaz/bb_rect.png" />
+    <file src="assets/velocimetro/interfaz/bb_rect1.png" />
+    <file src="assets/velocimetro/interfaz/bb_line.png" />
+    <file src="assets/velocimetro/interfaz/cinturon.png" />
+    <file src="assets/velocimetro/interfaz/cerrado.png" />
+    <file src="assets/velocimetro/interfaz/fuel.png" />
+    <file src="assets/velocimetro/interfaz/luces.png" />
+
+    <!-- Placas / nametags -->
+    <file src="assets/placas/RobotoL.ttf" />
+    <file src="assets/placas/checkpoint_ring.png" />
+    <file src="assets/placas/img/gm.png" />
+    <file src="assets/placas/img/lowhp.png" />
+    <file src="assets/placas/img/mask.png" />
+    <file src="assets/placas/img/armour.png" />
+    <file src="assets/placas/img/vip.png" />
+    <file src="assets/placas/img/chat.png" />
+    <file src="assets/placas/img/console.png" />
+    <file src="assets/placas/img/cinturon.png" />
+    <file src="assets/placas/img/new_user.png" />
+    <file src="assets/placas/img/dev.png" />
+
+    <!-- Logo Colombia Reals -->
+    <file src="assets/logo/apartamentos_sup.png" />
+    <file src="assets/logo/palmera_izq.png" />
+    <file src="assets/logo/palmera_der.png" />
+    <file src="assets/logo/texto_inf.png" />
+    <file src="assets/logo/spark.png" />
+
+    <!-- Armas / puño -->
+    <file src="assets/Weapons/0.png" />
+    <file src="assets/Weapons/1.png" />
+    <file src="assets/Weapons/2.png" />
+    <file src="assets/Weapons/3.png" />
+    <file src="assets/Weapons/4.png" />
+    <file src="assets/Weapons/5.png" />
+    <file src="assets/Weapons/6.png" />
+    <file src="assets/Weapons/7.png" />
+    <file src="assets/Weapons/8.png" />
+    <file src="assets/Weapons/9.png" />
+    <file src="assets/Weapons/10.png" />
+    <file src="assets/Weapons/11.png" />
+    <file src="assets/Weapons/12.png" />
+    <file src="assets/Weapons/14.png" />
+    <file src="assets/Weapons/15.png" />
+    <file src="assets/Weapons/16.png" />
+    <file src="assets/Weapons/17.png" />
+    <file src="assets/Weapons/18.png" />
+    <file src="assets/Weapons/22.png" />
+    <file src="assets/Weapons/23.png" />
+    <file src="assets/Weapons/24.png" />
+    <file src="assets/Weapons/25.png" />
+    <file src="assets/Weapons/26.png" />
+    <file src="assets/Weapons/27.png" />
+    <file src="assets/Weapons/28.png" />
+    <file src="assets/Weapons/29.png" />
+    <file src="assets/Weapons/30.png" />
+    <file src="assets/Weapons/31.png" />
+    <file src="assets/Weapons/32.png" />
+    <file src="assets/Weapons/33.png" />
+    <file src="assets/Weapons/34.png" />
+    <file src="assets/Weapons/35.png" />
+    <file src="assets/Weapons/36.png" />
+    <file src="assets/Weapons/37.png" />
+    <file src="assets/Weapons/38.png" />
+    <file src="assets/Weapons/39.png" />
+    <file src="assets/Weapons/40.png" />
+    <file src="assets/Weapons/41.png" />
+    <file src="assets/Weapons/42.png" />
+    <file src="assets/Weapons/43.png" />
+    <file src="assets/Weapons/44.png" />
+    <file src="assets/Weapons/45.png" />
+    <file src="assets/Weapons/46.png" />
+
+    <export function="setHudAvanzadoVisible" type="client" />
+    <export function="getHudAvanzadoVisible" type="client" />
+    <export function="isHudAvanzadoShowing" type="client" />
+    <export function="setHudAvanzadoStat" type="client" />
+    <export function="getHudAvanzadoRect" type="client" />
+    <export function="getHudAvanzadoBottomY" type="client" />
+
+    <!-- Aliases HudPro (selector, ruleta, conce, paintball, inventory) -->
+    <export function="setHudProVisible" type="client" />
+    <export function="getHudProVisible" type="client" />
+    <export function="isHudProShowing" type="client" />
+    <export function="getHudProFullRect" type="client" />
+    <export function="getHudProBarRect" type="client" />
+    <export function="getHudProWeaponRect" type="client" />
+    <export function="setHudProStat" type="client" />
+
+    <export function="iniciarVelocimetro" type="client" />
+    <export function="detenerVelocimetro" type="client" />
+    <export function="getVelocimetroRect" type="client" />
+    <export function="getVelocimetroPhoneSlot" type="client" />
+    <export function="getVelocimetroRadioSlot" type="client" />
+    <export function="isVelocimetroActive" type="client" />
+    <export function="getPlacasHudIconsBottom" type="client" />
+    <export function="getPlacasHudIconsRect" type="client" />
+    <export function="getLogoBottom" type="client" />
+    <export function="setLogoVisible" type="client" />
+    <export function="isLogoVisible" type="client" />
+    <export function="isScreenShowingLogo" type="client" />
+    <export function="setScreenShowingLogo" type="client" />
+
+    <min_mta_version client="1.5.9" server="1.5.9" />
+</meta>

@@ -1,0 +1,49 @@
+<!--
+Copyright (c) 2010 MTA: Paradise
+Copyright (c) 2020 DownTown RolePlay
+
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <http://www.gnu.org/licenses/>.
+-->
+<meta>
+    <script src="shop_configurations.lua" />
+    <script src="shop_configurations.lua" type="client" />
+
+    <!-- Logica (usar .lua; shop_c.luac se desactualiza y chocaba con medico_ilegal) -->
+    <script src="shop.lua" />
+    <file src="fonts/sfprodisplay-bold.ttf" />
+    <file src="fonts/sfprodisplaylight.otf" />
+    <script src="shop_icons.lua" type="client" cache="false" />
+    <script src="shop_panel_c.lua" type="client" cache="false" />
+    <script src="shop_c.lua" type="client" cache="false" />
+    <script src="shop_notify_c.lua" type="client" cache="false" />
+    <file src="files/*.png" />
+    <file src="files/icons/*.png" />
+    <file src="sound.mp3" />
+    
+    <!-- Removes all shops from a dimension.
+		parameters:
+			(number) dimension - the dimension to remove all shops from.
+	-->
+    <export function="clearDimension" />
+    
+    <!-- Returns all dimensions with shops.
+		returns:
+			(table) a table of all dimensions with shops ( { dimension1 = true, dimension2 = true, ... } )
+	-->
+    <export function="getAllDimensions" />
+    
+    <include resource="sql" />
+    <include resource="items" />
+    <min_mta_version server="1.5.6-9.18728" client="1.5.6-9.18728"></min_mta_version>
+</meta>

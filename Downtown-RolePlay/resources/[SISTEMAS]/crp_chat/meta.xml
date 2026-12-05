@@ -1,0 +1,59 @@
+<meta>
+    <info author="Colombia-RP" name="crp_chat" version="1.0.1" type="script"
+        description="Chat custom estilo Colombia Reals (reemplaza visual del chat MTA)" />
+
+    <include resource="chat" />
+    <include resource="PanelAyuda" />
+
+    <script src="shared/config.lua" type="shared" cache="false" />
+    <script src="server/main.lua" type="server" />
+    <script src="client/perf_bridge.lua" type="client" cache="false" />
+    <script src="client/prefs.lua" type="client" cache="false" />
+    <script src="client/avatars.lua" type="client" cache="false" />
+    <script src="client/main.lua" type="client" cache="false" />
+
+    <file src="assets/panel.png" />
+    <file src="assets/messages_bg.png" />
+    <file src="assets/input.png" />
+    <file src="assets/input_focus.png" />
+    <file src="assets/btn_send.png" />
+    <file src="assets/btn_send_hover.png" />
+    <file src="assets/btn_extra.png" />
+    <file src="assets/btn_extra_hover.png" />
+    <file src="assets/scroll_track.png" />
+    <file src="assets/scroll_thumb.png" />
+    <file src="assets/select_btn.png" />
+    <file src="assets/select_btn_hover.png" />
+    <file src="assets/select_btn_open.png" />
+    <file src="assets/select_menu.png" />
+    <file src="assets/select_row.png" />
+    <file src="assets/select_row_hover.png" />
+    <file src="assets/select_row_active.png" />
+    <file src="assets/select_chevron.png" />
+    <file src="assets/select_arrow_up.png" />
+    <file src="assets/select_arrow_down.png" />
+    <file src="assets/icon_send.png" />
+    <file src="assets/icon_scroll_up.png" />
+    <file src="assets/icon_scroll_down.png" />
+
+    <file src="fonts/Font1.ttf" />
+    <file src="fonts/Font2.otf" />
+    <file src="fonts/bold.ttf" />
+    <file src="fonts/ui-bold.ttf" />
+    <file src="fonts/ui-regular.ttf" />
+    <file src="shaders/avatar_circle.fx" />
+
+    <export function="setCustomChatVisible" type="client" />
+    <export function="isCustomChatVisible" type="client" />
+    <export function="isCustomChatInputOpen" type="client" />
+    <export function="syncAuthChatVisibility" type="client" />
+    <export function="getChatPrefsForPanel" type="client" />
+    <export function="applyChatPrefNumber" type="client" />
+    <export function="applyChatPrefBool" type="client" />
+    <export function="applyChatPrefString" type="client" />
+    <export function="applyChatChannelEnabled" type="client" />
+    <export function="resetChatPrefsForPanel" type="client" />
+    <export function="drawChatPreviewForPanel" type="client" />
+
+    <min_mta_version client="1.5.8" server="1.5.8" />
+</meta>

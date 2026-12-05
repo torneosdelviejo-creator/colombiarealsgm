@@ -1,0 +1,20 @@
+<meta>
+    <info author="Colombia Reals" name="crp_avisos" description="Avisos unificados médico + mecánico" type="script" version="1.0.0" />
+    <include resource="crp_notify" />
+
+    <script src="G_Config.lua" type="shared" cache="false" />
+    <script src="Main/S_Main.lua" type="server" />
+    <script src="Main/C_Main.lua" type="client" cache="false" />
+
+    <file src="Assets/Fonts/FontSamu.ttf" />
+    <file src="Assets/Shader/Degrade.fx" />
+    <file src="Assets/sound/avisos_sura.mp3" />
+
+    <export function="avisarMD" type="server" />
+    <export function="avisarMeca" type="server" />
+    <export function="createNpcMDCall" type="server" />
+    <export function="cancelMDCallsForClient" type="server" />
+    <export function="isMDCallTaken" type="server" />
+    <export function="openPanelForMedic" type="server" />
+    <export function="openPanelForMeca" type="server" />
+</meta>

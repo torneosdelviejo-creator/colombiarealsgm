@@ -1,0 +1,22 @@
+<meta>
+    <info author="Samuelito" type="script" version="1.1.0" />
+
+    <include resource="cr_target" />
+    <include resource="crp_bolsa_basura" />
+
+    <export function="releaseIcPrisoner" type="server" />
+    <export function="Jobs_HasIcSentence" type="server" />
+    <export function="Jobs_CanDoPrisonWork" type="server" />
+
+    <!-- client+server: shared a veces no expone globals al VM del cliente -->
+    <script src="G_Config.lua" type="server" />
+    <script src="G_Config.lua" type="client" cache="false" />
+    <script src="Main/S_Target.lua" type="server" />
+    <script src="Main/S_Main.lua" type="server" />
+    <script src="Main/C_Target.lua" type="client" cache="false" />
+    <script src="Main/C_Main.lua" type="client" cache="false" />
+
+    <file src="Assets/Shader/Degrade.fx" />
+    <file src="Assets/Fonts/FontSamu.ttf" />
+    <file src="Assets/Imgs/Job.png" />
+</meta>

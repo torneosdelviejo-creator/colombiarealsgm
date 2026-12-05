@@ -1,0 +1,38 @@
+<meta>
+    <info author="Colombia-RP" type="script" name="Ventanas y Puertas" description="Panel inferior para puertas, ventanas, capó y maletero" />
+    <min_mta_version client="1.5.4-9.11342" server="1.5.4-9.11342" />
+
+    <include resource="LocalizarPlayers" />
+    <include resource="cr_target" />
+
+    <script src="config.lua" type="shared" />
+    <script src="shared/vehicle_parts.lua" type="shared" />
+
+    <script src="server/main.lua" type="server" />
+    <script src="client/utils.lua" type="client" />
+    <script src="client/main.lua" type="client" />
+
+    <file src="assets/fonts/bold.ttf" />
+    <file src="assets/fonts/medium.ttf" />
+    <file src="assets/fonts/regular.ttf" />
+
+    <file src="assets/ui/panel_bg.png" />
+    <file src="assets/ui/btn_cell.png" />
+    <file src="assets/ui/btn_cell_hover.png" />
+    <file src="assets/ui/btn_cell_disabled.png" />
+    <file src="assets/ui/badge_bg.png" />
+    <file src="assets/ui/section_line.png" />
+
+    <file src="assets/icons/capo_abrir.png" />
+    <file src="assets/icons/capo_cerrar.png" />
+    <file src="assets/icons/maletero_abrir.png" />
+    <file src="assets/icons/maletero_cerrar.png" />
+    <file src="assets/icons/puerta_abrir_izq.png" />
+    <file src="assets/icons/puerta_cerrar_izq.png" />
+    <file src="assets/icons/puerta_abrir_der.png" />
+    <file src="assets/icons/puerta_cerrar_der.png" />
+    <file src="assets/icons/vnt_abrir_izq.png" />
+    <file src="assets/icons/vnt_cerrar_izq.png" />
+    <file src="assets/icons/vnt_abrir_der.png" />
+    <file src="assets/icons/vnt_cerrar_der.png" />
+</meta>

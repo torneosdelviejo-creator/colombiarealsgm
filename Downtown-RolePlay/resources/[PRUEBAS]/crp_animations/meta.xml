@@ -1,0 +1,114 @@
+<meta>
+
+    <info author = 'discord.gg/XBXNPtBTsm ou dc: pedrodeveloper' name = 'GOIABA - ANIMATIONS'/>
+
+    <min_mta_version server="1.5.8-9.20957" client="1.5.8-9.20957" />
+
+    <script src = 'LDg.lua'  type = 'shared' cache = 'false' />
+    <script src = 'assets/main/LDcFavorites.lua' type = 'client' cache = 'false'/>
+    <script src = 'assets/main/LDc.lua' type = 'client' cache = 'false'/>
+    <script src = 'assets/main/LDcAnimPhysics.lua' type = 'client' cache = 'false'/>
+    <script src = 'assets/main/LDcCoupleSync.lua' type = 'client' cache = 'false'/>
+    <script src = 'assets/main/LDcDanceInviteKeys.lua' type = 'client' cache = 'false'/>
+    <script src = 'assets/main/LDs.lua' type = 'server'/>
+
+    <file src = 'assets/fonts/inter28pt_extrabold.ttf'/>
+    <file src = 'assets/fonts/Inter_24pt-MediumItalic.ttf'/>
+    <file src = 'assets/fonts/Inter_28pt-ExtraLightItalic.ttf'/>
+
+    <file   src = 'assets/images/bg.png'/>
+    <file   src = 'assets/images/panel_emotes.png'/>
+    <file   src = 'assets/images/chip.png'/>
+    <file   src = 'assets/images/chip_on.png'/>
+    <file   src = 'assets/images/row.png'/>
+    <file   src = 'assets/images/row_on.png'/>
+    <file   src = 'assets/images/search_bar.png'/>
+    <file   src = 'assets/images/icon_btn.png'/>
+    <file   src = 'assets/images/scroll_cap.png'/>
+    <file   src = 'assets/images/scroll_body.png'/>
+    <file   src = 'assets/images/cats/todos.png'/>
+    <file   src = 'assets/images/cats/walk.png'/>
+    <file   src = 'assets/images/cats/hands.png'/>
+    <file   src = 'assets/images/cats/chat.png'/>
+    <file   src = 'assets/images/cats/dance.png'/>
+    <file   src = 'assets/images/cats/box.png'/>
+    <file   src = 'assets/images/cats/spark.png'/>
+    <file   src = 'assets/images/cats/fight.png'/>
+    <file   src = 'assets/images/cats/classic.png'/>
+    <file   src = 'assets/images/cats/wrench.png'/>
+    <file   src = 'assets/images/cats/crown.png'/>
+    <file   src = 'assets/images/cats/user.png'/>
+    <file   src = 'assets/images/cats/search.png'/>
+    <file   src = 'assets/images/cats/star.png'/>
+    <file   src = 'assets/images/cats/star_on.png'/>
+    <file   src = 'assets/images/cats/close.png'/>
+    <file   src = 'assets/images/cats/users.png'/>
+    <file   src = 'assets/images/cats/gear.png'/>
+    <file   src = 'assets/images/exit.png'/>
+    <file   src = 'assets/images/favorite.png'/>
+    <file   src = 'assets/images/favoriteEffect.png'/>
+    <file   src = 'assets/images/info.png'/>
+    <file   src = 'assets/images/search.png'/>
+    <file   src = 'assets/images/invite.png'/>
+    <file   src = 'assets/images/x.png'/>
+    <file   src = 'assets/images/circle.png'/>
+    <file   src = 'assets/images/circle_seg.png'/>
+    <file   src = 'assets/images/circle_seg_on.png'/>
+    <file   src = 'assets/images/empty.png'/>
+    <file   src = 'assets/images/triangle.png'/>
+    
+    <file   src = 'assets/images/windows/1.png'/>
+    <file   src = 'assets/images/windows/2.png'/>
+    <file   src = 'assets/images/windows/3.png'/>
+    <file   src = 'assets/images/windows/4.png'/>
+    <file   src = 'assets/images/windows/5.png'/>
+    <file   src = 'assets/images/windows/6.png'/>
+    <file   src = 'assets/images/windows/7.png'/>
+
+    <file src="assets/ifp/abdominal.ifp" />
+    <file src="assets/ifp/breakdance1.ifp" />
+    <file src="assets/ifp/breakdance2.ifp" />
+    <file src="assets/ifp/continencia.ifp" />
+    <file src="assets/ifp/flexao.ifp" />
+    <file src="assets/ifp/fortnite1.ifp" />
+    <file src="assets/ifp/fortnite2.ifp" />
+    <file src="assets/ifp/fortnite3.ifp" />
+    <file src="assets/ifp/newAnims.ifp" />
+    <file src="assets/ifp/render.ifp" />
+    <file src="assets/ifp/sex.ifp" />    
+    <file src="assets/ifp/anims.ifp" />
+    <file src="assets/ifp/guitarra.ifp" /> 
+    <file src="assets/ifp/NewAnims22.ifp" />
+    <file src="assets/ifp/custom.ifp" />  
+    <file src="assets/ifp/Matrimonio.ifp" /> 
+    <file src="assets/ifp/revisando.ifp" /> 
+    <file src="assets/ifp/dembow01.ifp" /> 
+    <file src="assets/ifp/dembow02.ifp" /> 
+    <file src="assets/ifp/bailesSALSAcouple.ifp" />
+    <file src="assets/ifp/ncrp_animations.ifp" />
+    <file src="assets/ifp/2026.ifp" />
+    <file src="assets/ifp/celebration.ifp" />
+    <file src="assets/ifp/roll.ifp" />
+    <file src="assets/ifp/violao.ifp" />
+    <file src="assets/ifp/mtabrasil.ifp" />
+    <file src="assets/object/prancheta.txd" />
+    <file src="assets/object/prancheta.dff" />
+    <file src="assets/object/maleta.txd" />
+    <file src="assets/object/maleta.dff" />
+    <file src="assets/object/umbrella.txd" />
+    <file src="assets/object/umbrella.dff" />
+    <file src="assets/object/camera.txd" />
+    <file src="assets/object/camera.dff" />
+    <file src="assets/object/microfono.txd" />
+    <file src="assets/object/microfono.dff" />
+    <file src="assets/object/peluche.txd" />
+    <file src="assets/object/peluche.dff" />
+
+    <file src="assets/images/windows/8.png"/>
+    <file src="assets/images/windows/9.png"/>
+    <file src="assets/images/windows/10.png"/>
+
+    <export function="playPanelAnim" type="server" />
+    <export function="stopPanelAnim" type="server" />
+
+</meta> 

@@ -1,0 +1,11 @@
+<meta>
+	<info author="ColombiaReals" name="colocar-vip" version="1.2" description="VIP por personaje + insignias tier 1-4 (MySQL). Permiso: altos mandos ACL" />
+	<dependency resource="players" />
+	<dependency resource="sql" />
+	<script src="server.lua" type="server" />
+	<export function="isCharacterVip" type="server" />
+	<export function="isPlayerVipColocado" type="server" />
+	<export function="getCharacterVipInsignias" type="server" />
+	<export function="getPlayerVipInsignias" type="server" />
+	<export function="playerHasVipTier" type="server" />
+</meta>

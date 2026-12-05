@@ -1,0 +1,5 @@
+<map edf:definitions="editor_main">
+    <object id="object (VineSign1_cunte01) (2)" breakable="false" interior="0" alpha="255" dimension="0" model="13831" scale="1" doublesided="false" collisions="true" posX="1414.6" posY="-808.59998" posZ="85.2" rotX="0" rotY="0" rotZ="-178"></object>
+    <removeWorldObject id="removeWorldObject (VineSign1_cunte01) (2)" radius="44.933712" interior="-1" model="13831" lodModel="0" posX="1413.4141" posY="-804.74219" posZ="83.4375" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <removeWorldObject id="removeWorldObject (VineSign1_cunte) (2)" radius="43.415749" interior="-1" model="13722" lodModel="13759" posX="1413.4141" posY="-804.74219" posZ="83.4375" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+</map>

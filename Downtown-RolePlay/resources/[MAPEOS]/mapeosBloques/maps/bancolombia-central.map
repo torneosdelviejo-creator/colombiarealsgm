@@ -1,0 +1,8 @@
+<map xmlns:edf="https://wiki.multitheftauto.com/wiki/Resource:Editor/EDF" edf:definitions="editor_main">
+    <removeWorldObject id="removeWorldObject (mis1_LAn) (1)" radius="45.491421" interior="-1" model="3986" lodModel="4070" posX="1719.7422" posY="-1770.7812" posZ="23.42969" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <object id="object (sw_LastDrop) (1)" dimension="0" model="12941" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="1717.7" posY="-1756.4" posZ="12.8" rotX="0" rotY="0" rotZ="179.25"></object>
+    <object id="object (sw_lasershop) (1)" dimension="0" model="12944" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="1710.2" posY="-1787.2" posZ="12.7" rotX="0" rotY="0" rotZ="0"></object>
+    <object id="object (lasdkrtgrp2) (1)" dimension="0" model="3574" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="1733.4" posY="-1791.4" posZ="15.2" rotX="0" rotY="0" rotZ="90"></object>
+    <object id="object (bustopm) (1)" dimension="0" model="1257" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="1695.6" posY="-1756.5" posZ="13.8" rotX="0" rotY="0" rotZ="0"></object>
+    <object id="object (bustopm) (2)" dimension="0" model="1257" interior="0" scale="1" alpha="255" collisions="true" doublesided="false" breakable="false" posX="1695.5" posY="-1761.5" posZ="13.8" rotX="0" rotY="0" rotZ="0"></object>
+</map>

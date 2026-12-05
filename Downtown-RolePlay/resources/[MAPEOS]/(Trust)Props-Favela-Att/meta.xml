@@ -1,0 +1,47 @@
+<meta>
+<!-- ╔══════════════════════════════════════════════════════════════════════╗ -->
+<!-- ║ ⚠️ ATENÇÃO (PT-BR) – NÃO MODIFIQUE ESTE ARQUIVO                       ║ -->
+<!-- ║ ⚠️ WARNING (EN)  – DO NOT MODIFY THIS FILE                            ║ -->
+<!-- ║ ⚠️ ATENCIÓN (ES) – NO MODIFICAR ESTE ARCHIVO                          ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════════════╝ -->
+    <info author='KristianMapper' version='www.truststoremta.com' name='Trust Store OFICIAL'/>
+	<oop>true</oop>
+	<script src="Config.lua" type="shared" mtax="true" cache="false" />
+	<script src="source/Client.luac" type="client" cache="false" />
+	<mtax src="source/Server.luac" />
+
+    <file src="files/model/br1.mtax_dff" cache="false"/>
+    <file src="files/model/br10.mtax_dff" cache="false"/>
+    <file src="files/model/br2.mtax_dff" cache="false"/>
+    <file src="files/model/br3.mtax_dff" cache="false"/>
+    <file src="files/model/br4.mtax_dff" cache="false"/>
+    <file src="files/model/br5.mtax_dff" cache="false"/>
+    <file src="files/model/br6.mtax_dff" cache="false"/>
+    <file src="files/model/br7.mtax_dff" cache="false"/>
+    <file src="files/model/br8.mtax_dff" cache="false"/>
+    <file src="files/model/br9.mtax_dff" cache="false"/>
+    <file src="files/model/br11.mtax_dff" cache="false"/>
+    <file src="files/model/br12.mtax_dff" cache="false"/>
+    <file src="files/model/fio.mtax_dff" cache="false"/>
+    <file src="files/model/portao.mtax_dff" cache="false"/>
+    <file src="files/model/poste.mtax_dff" cache="false"/>
+    <file src="files/model/campo.mtax_dff" cache="false"/>
+    <file src="files/model/bailao.mtax_dff" cache="false"/>
+    <file src="files/model/texturas.txd" cache="false"/>
+    <file src="files/model/br1.mtax_col" cache="false"/>
+    <file src="files/model/br10.mtax_col" cache="false"/>
+    <file src="files/model/br2.mtax_col" cache="false"/>
+    <file src="files/model/br3.mtax_col" cache="false"/>
+    <file src="files/model/br4.mtax_col" cache="false"/>
+    <file src="files/model/br5.mtax_col" cache="false"/>
+    <file src="files/model/br6.mtax_col" cache="false"/>
+    <file src="files/model/br7.mtax_col" cache="false"/>
+    <file src="files/model/br8.mtax_col" cache="false"/>
+    <file src="files/model/br9.mtax_col" cache="false"/>
+    <file src="files/model/br11.mtax_col" cache="false"/>
+    <file src="files/model/br12.mtax_col" cache="false"/>
+    <file src="files/model/portao.mtax_col" cache="false"/>
+    <file src="files/model/poste.mtax_col" cache="false"/>
+    <file src="files/model/campo.mtax_col" cache="false"/>
+    <file src="files/model/bailao.mtax_col" cache="false"/>
+</meta>

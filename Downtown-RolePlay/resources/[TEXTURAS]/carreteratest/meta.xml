@@ -1,0 +1,7 @@
+<meta>  
+<info author='Felipe Torres (Jordan)' description='' version='1.0' type='script' />  
+<script src='script.lua' type='client' />  
+<file src='1.txd' type='client' />  
+<file src='1.col' type='client' />
+<file src='1.dff' type='client' />
+</meta>

@@ -1,0 +1,28 @@
+<meta>
+    <info author="Colombia Reals" name="crp_parkour" version="1.0.0" type="script"
+          description="Parkour CLR: inicio, checkpoints haybale, meta y ranking" />
+    <min_mta_version server="1.5.6-9.18728" client="1.5.6-9.18728" />
+
+    <script src="settings.lua" type="server" />
+    <script src="settings.lua" type="client" cache="false" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+
+    <file src="files/ui/head.png" />
+    <file src="files/ui/foot.png" />
+    <file src="files/ui/band.png" />
+    <file src="files/ui/timeband.png" />
+    <file src="files/ui/row.png" />
+    <file src="files/ui/row_top.png" />
+    <file src="files/ui/btn.png" />
+    <file src="files/ui/btn_on.png" />
+    <file src="files/ui/btn_ok.png" />
+    <file src="files/ui/hud.png" />
+    <file src="files/fonts/bold.ttf" />
+    <file src="files/fonts/regular.ttf" />
+
+    <map src="parkour_clr.map" dimension="81" />
+
+    <include resource="sql" />
+    <include resource="players" />
+</meta>

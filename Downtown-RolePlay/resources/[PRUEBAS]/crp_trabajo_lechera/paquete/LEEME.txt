@@ -1,0 +1,15 @@
+El trabajo ya está conectado a este GM.
+
+Items (items/items_list.lua)
+- 208 Balde vacío
+- 209 Botella vacía de leche
+- 210 Balde de leche
+Los iconos salen de items/ dentro de este recurso.
+
+Dinero: players:giveMoney / takeMoney. El balde vacío se compra al encargado ($20).
+La leche se vende al comprador ($50 por balde).
+
+Target: cr_target, perfiles lechero_encargado, lechero_comprador y lechero_vaca.
+Radar: sistema-radarT, icono 82 (granja y comprador) y GPS al iniciar y al ordeñar.
+
+No hace falta pegar paquete/items.lua, tienda.lua, target.lua, jobmanager.lua ni radar.lua.

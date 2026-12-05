@@ -1,0 +1,94 @@
+{
+  "webhook_url": "https://discord.com/api/webhooks/1475572562887966741/tAxK_37rV1UiCwu3bkuft8QzEkhUdEbAUkgDJNuHqlOEVcps98nmuV1u-nOdvWWMCTKn",
+  "webhook_name": "Staff — Duty Logs",
+  "logo_url": "https://i.imgur.com/ns3nUux.png",
+  "online_color": 3066993,
+  "offline_color": 15158332,
+  "quit_color": 10038562,
+  "weekly_color": 3447003,
+  "weekly_report_weekday": 6,
+  "weekly_report_hour": 10,
+  "weekly_report_minute": 0,
+  "footer_text": "By Toto :)",
+  "embeds": {
+    "online": {
+      "title": "STAFF EN SERVICIO",
+      "fields": [
+        {
+          "name": "Staff",
+          "key": "staffName",
+          "inline": true
+        },
+        {
+          "name": "Nombre IC",
+          "key": "characterName",
+          "inline": true
+        },
+        {
+          "name": "Inicio de Servicio",
+          "key": "startTime",
+          "inline": true
+        }
+      ]
+    },
+    "offline": {
+      "title": "STAFF FUERA DE SERVICIO",
+      "fields": [
+        {
+          "name": "Staff",
+          "key": "staffName",
+          "inline": true
+        },
+        {
+          "name": "Nombre IC",
+          "key": "characterName",
+          "inline": true
+        },
+        {
+          "name": "Inicio de Servicio",
+          "key": "startTime",
+          "inline": true
+        },
+        {
+          "name": "Fin de Servicio",
+          "key": "endTime",
+          "inline": true
+        },
+        {
+          "name": "Duración",
+          "key": "duration",
+          "inline": false
+        },
+        {
+          "name": "Total Acumulado",
+          "key": "total",
+          "inline": false
+        }
+      ]
+    },
+    "quit": {
+      "title": "STAFF SALIO DEL SERVIDOR",
+      "fields": [
+        {
+          "name": "Staff",
+          "key": "staffName",
+          "inline": true
+        },
+        {
+          "name": "Nombre IC",
+          "key": "characterName",
+          "inline": true
+        },
+        {
+          "name": "Hora de Salida",
+          "key": "time",
+          "inline": true
+        }
+      ]
+    },
+    "weekly": {
+      "title": "REPORTE SEMANAL STAFF (RESET)",
+      "fields": []
+    }
+  }
+}

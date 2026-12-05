@@ -1,0 +1,42 @@
+<meta>
+    <script src="faction_limits_config.lua" type="server"/>
+    <script src="factions.lua" type="server"/>
+
+    <export function="getFactionName" type="server"/>
+    <export function="getFactionOwners" type="server"/>
+    <export function="isFactionOwner" type="server"/>
+    <export function="isFactionOwner2" type="server"/>
+    <export function="getFactionTag" type="server"/>
+    <export function="getFactionPresupuesto" type="server"/>
+    <export function="refreshFactionPresupuesto" type="server"/>
+    <export function="giveFactionPresupuesto" type="server"/>
+    <export function="takeFactionPresupuesto" type="server"/>
+    <export function="getPlayerSueldo" type="server"/>
+    <export function="getPlayerFactions" type="server"/>
+    <export function="sendMessageToFaction" type="server"/>
+    <export function="isPlayerInFaction" type="server"/>
+    <export function="isPlayerInFaction" type="client"/>
+    <export function="isPlayerInFactionType" type="server"/>
+    <export function="createFactionBlip" type="server"/>
+    <export function="createFactionBlip2" type="server"/>
+    <export function="destroyFactionBlip" type="server"/>
+    <export function="getFactionTipe" type="server"/>
+    <export function="getFactiontipe" type="server"/>
+    <export function="getFactionMemberSlotCapForFaction" type="server"/>
+    <export function="getFactionRosterCountTowardCap" type="server"/>
+    <export function="isFactionMemberCapReachedForPlayer" type="server"/>
+    <export function="joinFactionForce" type="server"/>
+    <export function="getPlayerFaction" type="server"/>
+    <export function="leaveFactionForce" type="server"/>
+    <export function="loadPlayer" type="server"/>
+    <export function="joinFactionForcex" type="server"/>
+    <export function="leaveFactionForcex" type="server"/>
+    <script src="factions_c.lua" type="client"/>
+
+    <file src="fondo.png"/>
+    <file src="Item.png"/>
+    <file src="edit.png"/>
+    <file src="Boton.png"/>
+
+    <min_mta_version server="1.3.4-0.00000" client="1.5.2-9.07903"/>
+</meta>

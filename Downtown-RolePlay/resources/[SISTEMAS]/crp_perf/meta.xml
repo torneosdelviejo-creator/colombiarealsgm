@@ -1,0 +1,17 @@
+<meta>
+	<info name="crp_perf" author="Script Zone" version="1.0.0" type="script"
+		description="Scheduler cliente: fases/stagger para no apilar onClientRender pesados." />
+
+	<script src="client/core.lua" type="client" cache="false" />
+
+	<export function="shouldRun" type="client" />
+	<export function="shouldRunThrottle" type="client" />
+	<export function="getPhase" type="client" />
+	<export function="getPhaseCount" type="client" />
+	<export function="getFrameIndex" type="client" />
+	<export function="dist2ToLocal" type="client" />
+	<export function="isNearLocal" type="client" />
+	<export function="getStats" type="client" />
+
+	<min_mta_version client="1.5.8" server="1.5.8" />
+</meta>

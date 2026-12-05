@@ -1,0 +1,54 @@
+<meta>
+    <info name="Colombia Reals Chargers" author="trululu4" />
+
+    <include resource="players" />
+    <include resource="policia" />
+    <include resource="factions" />
+    <include resource="items" />
+    <include resource="crp_notify" />
+
+    <!-- server -->
+    <script src="main/server.lua" type="server" />
+    <script src="main/metaserver.lua" type="server" />
+    <script src="main/metamarkerserver.lua" type="server" />
+
+    <!-- client -->
+    <script src="main/client.lua" type="client" />
+    <script src="main/metaclient.lua" type="client" />
+    <!-- <script src="main/utils.lua" type="client" /> -->
+    <script src="main/metamarkerclient.lua" type="client" />
+
+    <!-- assets/fonts -->
+    <file src="assets/fonts/sfprodisplay-bold.ttf" />
+
+    <!-- assets/images -->
+
+    <file src="assets/images/cr_charger2.png" />
+    <file src="assets/images/button.png" />
+    <file src="assets/images/btn-1.png" />
+    <file src="assets/images/btn-1-hover-selected.png" />
+    <file src="assets/images/btn-5.png" />
+    <file src="assets/images/btn-5-hover-selected.png" />
+    <file src="assets/images/btn-10.png" />
+    <file src="assets/images/btn-10-hover-selected.png" />
+    <file src="assets/images/btn-25.png" />
+    <file src="assets/images/btn-25-hover-selected.png" />
+    <file src="assets/images/btn-todos.png" />
+    <file src="assets/images/btn-todos-hover-selected.png" />
+    <file src="assets/images/btn-vender.png" />
+    <file src="assets/images/cerrar.png" />
+    <file src="assets/images/rectangle.png" />
+    <file src="assets/images/cuadrito.png" />
+    <file src="assets/images/list.png" />
+    <file src="assets/images/circle.png" />
+    <file src="assets/images/shop.png" />
+    <file src="assets/images/148.png" />
+    <file src="assets/images/149.png" />
+    <file src="assets/images/150.png" />
+    <file src="assets/images/151.png" />
+    <file src="assets/images/152.png" />
+    <file src="assets/images/153.png" />
+    <file src="assets/images/154.png" />
+    <file src="assets/images/155.png" />
+    <file src="assets/images/metasinproce.png" />
+</meta>

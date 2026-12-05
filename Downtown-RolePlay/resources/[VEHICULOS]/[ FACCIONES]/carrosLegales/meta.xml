@@ -1,0 +1,33 @@
+<meta>
+
+<script src="c.lua" type="client" cache="false"/>
+<script src="vehmods_pack.lua" type="client" cache="false"/>
+<file src="models/412.txd" download="false" />
+<file src="models/412.dff" download="false" />
+<file src="models/428.txd" download="false" />
+<file src="models/428.dff" download="false" />
+
+<file src="models/456.txd" download="false" />
+<file src="models/456.dff" download="false" />
+<file src="models/508.txd" download="false" />
+<file src="models/508.dff" download="false" />
+
+
+<file src="models/498.txd" download="false" />
+<file src="models/498.dff" download="false" />
+
+<file src="models/420.txd" download="false" />
+<file src="models/420.dff" download="false" />
+
+<file src="models/413.txd" download="false" />
+<file src="models/413.dff" download="false" />
+
+<file src="models/431.txd" download="false" />
+<file src="models/431.dff" download="false" />
+
+<file src="models/499.txd" download="false" />
+<file src="models/499.dff" download="false" />
+
+<file src="models/482.txd" download="false" />
+<file src="models/482.dff" download="false" />
+</meta>

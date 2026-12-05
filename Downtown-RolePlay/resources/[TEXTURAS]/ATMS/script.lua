@@ -1,0 +1,7 @@
+txd = engineLoadTXD ( "2.txd" )
+engineImportTXD ( txd, 2942 ) 
+col = engineLoadCOL ( "2.col" ) 
+engineReplaceCOL ( col, 2942 ) 
+dff = engineLoadDFF ( "2.dff", 0 ) 
+engineReplaceModel ( dff, 2942,true ) 
+setOcclusionsEnabled( false )

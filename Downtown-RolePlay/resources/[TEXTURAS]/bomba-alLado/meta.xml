@@ -1,0 +1,5 @@
+<meta>
+    <info author="BR-Benedetti" name="TXD" version="1.5.1" type="script" /> 
+    <script src="replace.lua" type="client" />
+	<file src="idlewood6_lae.txd" />
+</meta>

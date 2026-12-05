@@ -1,0 +1,30 @@
+<meta>
+	<info name="sz_sky" author="Script Zone" version="1.3.0" type="script"
+		description="Cielo Stratum: diseño sz_sky original + estrellas coronastar (sin luna)" />
+	<min_mta_version client="1.5.7" server="1.5.7" />
+
+	<script src="config.lua" type="client" cache="false" />
+	<script src="client/presets.lua" type="client" cache="false" />
+	<script src="client/outdoor.lua" type="client" cache="false" />
+	<script src="client/altitude.lua" type="client" cache="false" />
+	<script src="client/vision.lua" type="client" cache="false" />
+	<script src="client/stars.lua" type="client" cache="false" />
+	<script src="client/hd_skydome.lua" type="client" cache="false" />
+	<script src="client/main.lua" type="client" cache="false" />
+	<script src="client/commands.lua" type="client" cache="false" />
+
+	<export function="SzSky_ReapplyVisuals" type="client" />
+	<export function="SzSky_GetState" type="client" />
+	<export function="SzSky_SetEnabled" type="client" />
+	<export function="SzSky_SetQuality" type="client" />
+	<export function="SzSky_Preview" type="client" />
+	<export function="SzSky_PreviewNext" type="client" />
+	<export function="SzSky_PreviewAuto" type="client" />
+
+	<file src="shaders/shader_skydome.fx" />
+	<file src="shaders/shader_star.fx" />
+	<file src="textures/skydome.jpg" />
+	<file src="textures/coronastar.png" />
+	<file src="models/skybox_model.dff" />
+	<file src="models/skybox_model.txd" />
+</meta>

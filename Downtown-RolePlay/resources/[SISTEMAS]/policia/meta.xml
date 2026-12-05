@@ -1,0 +1,158 @@
+<meta>
+    <min_mta_version server="1.5.4-9.11413"></min_mta_version>
+    <info author="Colombia Reals" name="policia" version="1.1.0" type="script"
+          description="Policia PD (taser con cables y barra de duracion)" />
+    <script src="paths.lua" type="shared" cache="false" />
+    <script src="puertaspoli.lua" type="server" />
+    <script src="multas.lua" type="server" />
+    <script src="policia.lua" type="server" />
+    <script src="policia_c.lua" type="client" />
+    <script src="panel_s.lua" type="server" />
+    <script src="radar.lua" type="server" />
+    <script src="pinchos.lua" type="server" />
+    <script src="tazer.lua" type="server" />
+
+    <script src="theme.lua" type="client" cache="false" />
+    <script src="ui_draw.lua" type="client" cache="false" />
+    <script src="components.lua" type="client" cache="false" />
+    <script src="panel_chrome.lua" type="client" cache="false" />
+    <script src="panel_mdt.lua" type="client" cache="false" />
+
+    <script src="panel_c.lua" type="client" />
+    <script src="client_cambiador.lua" type="client" />
+    <script src="client_armeria.lua" type="client" />
+    <script src="server_armeria.lua" type="server" />
+    <script src="server_cambiador.lua" type="server" />
+    <script src="taser_s.lua" type="server" />
+    <script src="taser_c.lua" type="client" />
+    <script src="pd_skins_shared.lua" type="shared" />
+    <script src="pd_skins_s.lua" type="server" />
+    <script src="pd_skins_c.lua" type="client" cache="false" />
+
+    <include resource="ak_skins" />
+    <file src="shader_rifle.fx" />
+
+    <file src="taser.mp3"/>
+    <file src="esposas.mp3"/>
+    <file src="dealer.ifp"/>
+    <file src="cerrar.png"/>
+    <file src="angeles.png"/>
+    <file src="multas.png"/>
+    <file src="lupaIcon.png"/>
+    <file src="esposas.png"/>
+    <file src="overview.png"/>
+    <file src="jailear.png"/>
+    <file src="police.png"/>
+    <file src="iconpd.png"/>
+    <file src="Money.png"/>
+
+    <file src="fonts/bold.ttf" />
+    <file src="fonts/Font1.ttf" />
+    <file src="fonts/Font2.otf" />
+
+    <file src="img/logo_policia.png" />
+    <file src="img/logo_transito.png" />
+    <file src="img/logo_ejercito.png" />
+    <file src="img/icon_search.png" />
+    <file src="img/input.png" />
+    <file src="img/rectangle.png" />
+    <file src="img/rectangle2.png" />
+    <file src="img/rectangle3.png" />
+    <file src="img/rect_list.png" />
+    <file src="img/list_players.png" />
+
+    <file src="img/components/buttons/btn_accent.png" />
+    <file src="img/components/buttons/btn_blue.png" />
+    <file src="img/components/buttons/btn_nav.png" />
+    <file src="img/components/buttons/btn_nav_next.png" />
+    <file src="img/components/buttons/btn_nav_prev.png" />
+    <file src="img/components/buttons/btn_pill.png" />
+    <file src="img/components/buttons/btn_primary.png" />
+    <file src="img/components/buttons/btn_secondary.png" />
+    <file src="img/components/buttons/btn_success.png" />
+    <file src="img/components/chrome/app_header.png" />
+    <file src="img/components/chrome/bezel.png" />
+    <file src="img/components/chrome/dock.png" />
+    <file src="img/components/chrome/frame_app.png" />
+    <file src="img/components/chrome/frame_app_dark.png" />
+    <file src="img/components/chrome/frame_home.png" />
+    <file src="img/components/chrome/frame_home_dark.png" />
+    <file src="img/components/chrome/home_indicator.png" />
+    <file src="img/components/chrome/screen_mask.png" />
+    <file src="img/components/chrome/status_bar.png" />
+    <file src="img/components/chrome/veil.png" />
+    <file src="img/components/chrome/wallpaper.png" />
+    <file src="img/components/chrome/wallpaper_dark.png" />
+    <file src="img/components/icons/app_arrestos.png" />
+    <file src="img/components/icons/app_licencias.png" />
+    <file src="img/components/icons/app_logros.png" />
+    <file src="img/components/icons/app_multas.png" />
+    <file src="img/components/icons/app_ordenes.png" />
+    <file src="img/components/icons/app_perfil.png" />
+    <file src="img/components/icons/app_plantilla.png" />
+    <file src="img/components/icons/app_servicios.png" />
+    <file src="img/components/icons/ic_back.png" />
+    <file src="img/components/icons/ic_battery.png" />
+    <file src="img/components/icons/ic_check.png" />
+    <file src="img/components/icons/ic_chevron_left.png" />
+    <file src="img/components/icons/ic_chevron_right.png" />
+    <file src="img/components/icons/ic_close.png" />
+    <file src="img/components/icons/ic_moon.png" />
+    <file src="img/components/icons/ic_search.png" />
+    <file src="img/components/icons/ic_sun.png" />
+    <file src="img/components/icons/ic_wifi.png" />
+    <file src="img/components/inputs/input.png" />
+    <file src="img/components/inputs/input_dark.png" />
+    <file src="img/components/inputs/input_focus.png" />
+    <file src="img/components/inputs/input_focus_dark.png" />
+    <file src="img/components/inputs/search.png" />
+    <file src="img/components/inputs/search_dark.png" />
+    <file src="img/components/panels/card.png" />
+    <file src="img/components/panels/card_dark.png" />
+    <file src="img/components/panels/card_dark_ui.png" />
+    <file src="img/components/panels/modal.png" />
+    <file src="img/components/panels/panel_dark.png" />
+    <file src="img/components/panels/panel_glass.png" />
+    <file src="img/components/panels/panel_side_dark.png" />
+    <file src="img/components/panels/row.png" />
+    <file src="img/components/panels/row_accent.png" />
+    <file src="img/components/panels/row_dark.png" />
+    <file src="img/components/panels/row_top.png" />
+    <file src="img/components/panels/row_top_dark.png" />
+    <file src="img/components/panels/service_card.png" />
+    <file src="img/components/panels/service_card_dark.png" />
+    <file src="img/components/widgets/badge.png" />
+    <file src="img/components/widgets/badge_dark.png" />
+    <file src="img/components/widgets/dot_duty.png" />
+    <file src="img/components/widgets/dot_offline.png" />
+    <file src="img/components/widgets/dot_online.png" />
+    <file src="img/components/widgets/progress_bg.png" />
+    <file src="img/components/widgets/progress_fill.png" />
+    <file src="img/components/widgets/widget_duty.png" />
+    <file src="img/components/widgets/widget_duty_dark.png" />
+    <file src="img/components/widgets/widget_prestige.png" />
+    <file src="img/components/widgets/widget_prestige_dark.png" />
+
+    <file src="img/mdt/OrdenDeBusqueda.png" />
+    <file src="img/mdt/VehiculosRobados.png" />
+    <file src="img/mdt/HistorialDeArresto.png" />
+    <file src="img/mdt/RegistroDeMultas.png" />
+    <file src="img/mdt/LicenciaDeArmas.png" />
+    <file src="img/mdt/ConsultarVehiculo.png" />
+    <file src="img/mdt/CamarasCiudad.png" />
+    <file src="img/mdt/MiembrosFaccionales.png" />
+    <file src="img/mdt/iconpd.png" />
+    <file src="img/mdt/camara-de-cctv.png" />
+
+    <file src="img/ui/perfil.png" />
+    <file src="img/ui/clasificado.png" />
+    <file src="img/ui/nav_back.png" />
+    <file src="img/ui/nav_next.png" />
+    <file src="img/ui/vehiculo.png" />
+    <file src="img/ui/papel.png" />
+
+    <export function="addMulta" type="server" />
+    <export function="toggleCuff" type="server" />
+    <export function="alertaFabricacionMetanfetaminaLab" type="server" />
+    <min_mta_version server="1.3.4-0.00000" client="1.5.8-9.20704" ></min_mta_version>
+</meta>

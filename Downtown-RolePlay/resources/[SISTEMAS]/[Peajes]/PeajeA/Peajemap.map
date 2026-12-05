@@ -1,0 +1,6 @@
+<map edf:definitions="editor_main">
+    <removeWorldObject id="removeWorldObject (lawestbridge_law) (1)" radius="36.94622" interior="-1" model="17002" lodModel="0" posX="52.89063" posY="-1532.0312" posZ="7.74219" rotX="0" rotY="0" rotZ="0"></removeWorldObject>
+    <object id="object (warehouse_door2b) (1)" breakable="true" interior="0" alpha="255" dimension="0" model="3037" scale="1" doublesided="false" collisions="true" frozen="false" posX="32.784" posY="-1530.6" posZ="-1.4" rotX="180" rotY="90" rotZ="0"></object>
+    <object id="object (warehouse_door2b) (2)" breakable="true" interior="0" alpha="255" dimension="0" model="3037" scale="1" doublesided="false" collisions="true" frozen="false" posX="32.9" posY="-1521.73" posZ="-1.4" rotX="180" rotY="90" rotZ="180.043"></object>
+    <object id="object (a51_jetdoor) (1)" breakable="true" interior="0" alpha="255" dimension="0" model="3095" scale="0" doublesided="false" collisions="true" frozen="false" posX="46.2" posY="-1523.6" posZ="3.52" rotX="0" rotY="0" rotZ="0"></object>
+</map>

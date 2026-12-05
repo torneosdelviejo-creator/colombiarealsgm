@@ -1,0 +1,20 @@
+<meta>
+	<info author='ClawSuit' />
+
+	<oop>true</oop>
+	<script src='shared.lua' type="shared" cache='false' />
+	<script src='client.lua' type="client" cache='false' />
+	<script src='server.lua' type="server" />
+
+	<file src='assets/font/sfprodisplay-bold.ttf' />
+
+	<include resource="crp_mesh_character" />
+	<include resource="crp_barber" />
+	<include resource="crp_notify" />
+	<include resource="factions" />
+	<include resource="players" />
+	<include resource="sql" />
+
+	<export function="addExp" type="server" />
+	<export function="getFactionUniforms" type="server" />
+</meta>

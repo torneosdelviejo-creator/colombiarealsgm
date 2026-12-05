@@ -1,0 +1,10 @@
+<meta>
+    <info author="Colombia Reals" name="Logs" description="STUB → GMCore (compat exports.Logs del AC Help)" version="2.0.0" type="script" />
+    <include resource="GMCore" />
+    <dependency resource="GMCore" />
+    <script src="stub.lua" type="server" />
+
+    <export function="addLogMessage" type="server" />
+    <export function="discordSendAction" type="server" />
+    <export function="discordSendCustomAction" type="server" />
+</meta>

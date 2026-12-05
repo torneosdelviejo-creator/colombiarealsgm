@@ -1,0 +1,35 @@
+<meta>
+    <info author="ColombiaRealsRP" name="crp_isla_cossi_ascensor" type="script" version="1.2.0"
+        description="Ascensor Isla Filipinas + modelos custom (newmodels_red) y puertas" />
+    <min_mta_version server="1.5.8-9.20957" client="1.5.8-9.20957" />
+
+    <include resource="newmodels_red" />
+
+    <script src="models_config.lua" type="shared" cache="false" />
+    <script src="doors_config.lua" type="server" />
+    <script src="config.lua" type="server" />
+    <script src="models_server.lua" type="server" />
+    <script src="server.lua" type="server" />
+
+    <file src="models/puerta_elevador_1.dff" />
+    <file src="models/puerta_elevador_1.txd" />
+    <file src="models/puerta_elevador_1.col" />
+    <file src="models/puerta_elevador_2.dff" />
+    <file src="models/puerta_elevador_2.txd" />
+    <file src="models/puerta_elevador_2.col" />
+
+    <export function="registerAscensorModels" type="server" />
+    <export function="areAscensorModelsReady" type="server" />
+    <export function="getAscensorModelId" type="server" />
+    <export function="getAscensorModelKeys" type="server" />
+    <export function="getAscensorDoorOffset" type="server" />
+    <export function="createAscensorObject" type="server" />
+    <export function="requestElevatorTrip" type="server" />
+    <export function="openElevatorDoors" type="server" />
+    <export function="closeElevatorDoors" type="server" />
+    <export function="isElevatorBusy" type="server" />
+    <export function="getElevatorCurrentFloor" type="server" />
+    <export function="isPlayerOnElevatorCab" type="server" />
+    <export function="getPlayerElevatorFloor" type="server" />
+    <export function="isPlayerNearElevatorShaft" type="server" />
+</meta>

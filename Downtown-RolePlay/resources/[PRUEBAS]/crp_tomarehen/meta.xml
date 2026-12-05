@@ -1,0 +1,20 @@
+<meta>
+    <info author="Colombia-RP" type="script" name="crp_tomarehen" version="1.0.0"
+        description="Tomar rehen con animaciones y cr_target" />
+
+    <include resource="factions" />
+    <include resource="cr_target" />
+
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+    <script src="target_client.lua" type="client" cache="false" />
+
+    <file src="KIDNAPING.ifp" />
+
+    <export function="canTargetKidnap" type="client" />
+    <export function="runTargetKidnap" type="client" />
+    <export function="isPedInKidnap" type="client" />
+    <export function="isPlayerInActiveKidnap" type="server" />
+
+    <min_mta_version client="1.5.8-1.20716" server="1.5.8-1.20716" />
+</meta>

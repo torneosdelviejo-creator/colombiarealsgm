@@ -1,0 +1,6 @@
+<meta>
+    <info author="Toto" name="Logs Policia Duty" version="1.0" type="script" />
+    <script src="server.lua" type="server" />
+    <file src="embed_config.json" />
+    <min_mta_version server="1.5.9-9.11342" />
+</meta>

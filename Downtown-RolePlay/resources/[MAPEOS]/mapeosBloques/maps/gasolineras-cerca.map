@@ -1,0 +1,8 @@
+<map xmlns:edf="https://wiki.multitheftauto.com/wiki/Resource:Editor/EDF" edf:definitions="editor_main">
+    <removeWorldObject id="removeWorldObject (gm_build4_LAn2) (1)" radius="83.26461" interior="-1" model="4718" lodModel="4719" posX="1760.1641" posY="-1127.2734" posZ="43.66406" rotX="0" rotY="0" rotZ="0" scale="1"></removeWorldObject>
+    <object id="object (pkr_chp_hi11) (1)" breakable="false" interior="0" alpha="255" dimension="0" model="1927" scale="1" doublesided="false" collisions="true" frozen="false" posX="54" posY="-1736.8" posZ="30.1" rotX="0" rotY="0" rotZ="176"></object>
+    <object id="object (washgaspump) (1)" breakable="true" interior="0" alpha="255" dimension="0" model="1676" scale="1" doublesided="false" collisions="true" posX="1005.7" posY="-936.40002" posZ="42.9" rotX="0" rotY="0" rotZ="-84"></object>
+    <object id="object (washgaspump) (2)" breakable="false" interior="0" alpha="255" dimension="0" model="1676" scale="0" doublesided="false" collisions="true" posX="1009.4" posY="-935.90002" posZ="42.9" rotX="0" rotY="0" rotZ="96"></object>
+    <object id="object (washgaspump) (3)" breakable="false" interior="0" alpha="255" dimension="0" model="1676" scale="0" doublesided="false" collisions="true" posX="1002.7" posY="-937" posZ="42.9" rotX="0" rotY="0" rotZ="100"></object>
+    <object id="object (washgaspump) (4)" breakable="false" interior="0" alpha="255" dimension="0" model="1676" scale="1" doublesided="false" collisions="true" posX="999" posY="-937.40002" posZ="42.9" rotX="0" rotY="0" rotZ="-80"></object>
+</map>

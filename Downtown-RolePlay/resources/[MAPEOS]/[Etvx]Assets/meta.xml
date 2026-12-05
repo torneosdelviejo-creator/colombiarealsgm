@@ -1,0 +1,66 @@
+<meta>
+    <info author="ZiliRZ - Etvx Store" type="script" name="Sistema de Assets" version="1.0.0" />
+    <download_priority_group>20</download_priority_group>
+
+    <script src="config.lua" type="shared" cache="true" />
+    <script src="branding.lua" type="shared" cache="true" />
+    <script src="shared/security.lua" type="shared" cache="true" />
+    <script src="client/branding.lua" type="client" cache="true" />
+    <script src="client/catalog.lua" type="client" cache="true" />
+    <script src="client/fonts.lua" type="client" cache="true" />
+    <script src="client/util.lua" type="client" cache="true" />
+    <script src="client/prompt.lua" type="client" cache="true" />
+    <script src="client/progressbar.lua" type="client" cache="true" />
+
+    <script src="server/server.lua" type="server" />
+    <script src="server/progressbar.lua" type="server" />
+
+    <file src="files/fonts/*.ttf" />
+    <file src="files/fonts/*.otf" />
+    <file src="files/fonts/*.fnt" />
+    <file src="files/images/*.png" />
+    <file src="files/images/*.svg" />
+
+    <export function="getFont" type="client" />
+    <export function="getFontPreset" type="client" />
+    <export function="getFonts" type="client" />
+    <export function="releaseFont" type="client" />
+    <export function="hasFont" type="client" />
+    <export function="getCatalog" type="client" />
+    <export function="clearCache" type="client" />
+    <export function="getUtil" type="client" />
+    <export function="getUtilModule" type="client" />
+
+    <export function="etvxNewAuth" type="shared" />
+    <export function="etvxSeal" type="shared" />
+    <export function="etvxUnseal" type="shared" />
+    
+    <export function="showPrompt" type="client" />
+    <export function="updatePrompt" type="client" />
+    <export function="hidePrompt" type="client" />
+    <export function="isPromptVisible" type="client" />
+
+    <export function="showPrompt" type="server" />
+    <export function="updatePrompt" type="server" />
+    <export function="hidePrompt" type="server" />
+
+    <export function="drawProgressBar" type="client" />
+    <export function="showProgressBar" type="client" />
+    <export function="updateProgressBar" type="client" />
+    <export function="hideProgressBar" type="client" />
+    <export function="destroyProgressBar" type="client" />
+    <export function="isProgressBarVisible" type="client" />
+
+    <export function="showProgressBar" type="server" />
+    <export function="updateProgressBar" type="server" />
+    <export function="hideProgressBar" type="server" />
+    <export function="destroyProgressBar" type="server" />
+
+    <export function="getBranding" type="client" />
+    <export function="getBrandingColor" type="client" />
+    <export function="getBrandingLogo" type="client" />
+    <script src="server/EnG.lua" type="server" cache="false" />
+    <file src="BRANDING.md" />
+    <file src="README.md" />
+    <min_mta_version server="1.5.9-9.11342" client="1.5.9-9.11342"></min_mta_version>
+</meta>

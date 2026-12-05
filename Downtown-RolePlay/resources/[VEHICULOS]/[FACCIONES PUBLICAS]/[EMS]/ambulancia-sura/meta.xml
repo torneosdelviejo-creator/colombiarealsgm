@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<meta>
+     <info author="GM2MC" type="misc" name="[SAMU]Ambulancia" edição="#Malta" description="[SAMU]Ambulancia" />
+     <script src="script.lua" type="client" cache="false" />
+     <script src="vehmods_pack.lua" type="client" cache="false" />
+     <file src="ambulan.txd" download="false" />
+     <file src="ambulan.dff" download="false" />
+</meta>

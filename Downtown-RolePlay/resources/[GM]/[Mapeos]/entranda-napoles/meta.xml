@@ -1,0 +1,12 @@
+	<meta>
+	<info author="Trust Store" name="Prisão Modelada" type="script" version="1.0"/>
+    <min_mta_version server="1.5.4-9.11413" />
+
+	<script src="script.lua" type="client" cache="false"/>
+
+
+	<file src="napoles.txd"/>
+	<file src="napoles.dff"/>
+	<file src="napoles.col"/>
+
+</meta>

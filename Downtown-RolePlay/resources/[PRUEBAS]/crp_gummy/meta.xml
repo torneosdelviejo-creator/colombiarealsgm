@@ -1,0 +1,135 @@
+<meta>
+    <info author="CRP" name="crp_gummy" type="script" version="1.2.0" description="Interfaz cooperativa de procesamiento de gomitas weed (hasta 3 jugadores)" />
+
+    <include resource="cr_target" />
+    <include resource="factions" />
+    <include resource="items" />
+
+    <script src="shared/config.lua" type="shared" cache="false" />
+    <script src="shared/table.lua" type="shared" cache="false" />
+    <script src="server/inventory.lua" type="server" />
+    <script src="server/station.lua" type="server" />
+    <script src="src/server/main.lua" type="server" />
+    <script src="src/client/target.lua" type="client" cache="false" />
+    <export function="canShowGummyTarget" type="client" />
+    <script src="src/client/main.lua" type="client" cache="false" />
+
+    <file src="assets/fonts/sfprodisplay-bold.ttf" />
+
+    <file src="assets/images/trituradora.png" />
+    <file src="assets/images/mezcladora.png" />
+    <file src="assets/images/refrigerador.png" />
+    <file src="assets/images/selladora.png" />
+    <file src="assets/images/bandeja.png" />
+    <file src="assets/images/paca_weed.png" />
+    <file src="assets/images/trituradora_llena.png" />
+    <file src="assets/images/trituradora_llena_bandeja.png" />
+    <file src="assets/images/trituradora_produciendo.png" />
+    <file src="assets/images/trituradora_producido_final.png" />
+    <file src="assets/images/bandeja_weed_triturado.png" />
+    <file src="assets/images/mezcladora_material.png" />
+    <file src="assets/images/saborizante.png" />
+    <file src="assets/images/gelatina.png" />
+    <file src="assets/images/molde.png" />
+    <file src="assets/images/cuchara_vacia.png" />
+    <file src="assets/images/cuchara_llena.png" />
+    <file src="assets/images/molde_llenando_puesto_1.png" />
+    <file src="assets/images/molde_llenando_puesto_2.png" />
+    <file src="assets/images/molde_llenando_puesto_3.png" />
+    <file src="assets/images/molde_llenando_puesto_4.png" />
+    <file src="assets/images/molde_llenando_puesto_5.png" />
+    <file src="assets/images/molde_llenando_puesto_6.png" />
+    <file src="assets/images/molde_llenando_puesto_7.png" />
+    <file src="assets/images/molde_llenando_puesto_8.png" />
+    <file src="assets/images/molde_llenando_puesto_9.png" />
+    <file src="assets/images/molde_llenando_puesto_10.png" />
+    <file src="assets/images/molde_llenando_puesto_11.png" />
+    <file src="assets/images/molde_llenando_puesto_12.png" />
+    <file src="assets/images/molde_lleno_puesto_1.png" />
+    <file src="assets/images/molde_lleno_puesto_2.png" />
+    <file src="assets/images/molde_lleno_puesto_3.png" />
+    <file src="assets/images/molde_lleno_puesto_4.png" />
+    <file src="assets/images/molde_lleno_puesto_5.png" />
+    <file src="assets/images/molde_lleno_puesto_6.png" />
+    <file src="assets/images/molde_lleno_puesto_7.png" />
+    <file src="assets/images/molde_lleno_puesto_8.png" />
+    <file src="assets/images/molde_lleno_puesto_9.png" />
+    <file src="assets/images/molde_lleno_puesto_10.png" />
+    <file src="assets/images/molde_lleno_puesto_11.png" />
+    <file src="assets/images/molde_lleno_puesto_12.png" />
+    <file src="assets/images/refrigerador_bandeja_1.png" />
+    <file src="assets/images/refrigerador_bandeja_2.png" />
+    <file src="assets/images/refrigerador_bandeja_3.png" />
+    <file src="assets/images/refrigerador_bandeja_4.png" />
+    <file src="assets/images/estacion_enfriamiento_0_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_1_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_2_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_3_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_4_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_5_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_6_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_7_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_8_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_9_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_10_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_11_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_12_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_13_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_14_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_15_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_16_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_17_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_18_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_19_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_20_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_21_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_22_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_23_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_24_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_25_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_26_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_27_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_28_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_29_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_30_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_31_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_32_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_33_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_34_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_35_unidades.png" />
+    <file src="assets/images/estacion_enfriamiento_36_unidades.png" />
+    <file src="assets/images/gomitas_bolsa_vacia.png" />
+    <file src="assets/images/unidad_gomita.png" />
+    <file src="assets/images/gomitas_bolsa_unidad_1.png" />
+    <file src="assets/images/gomitas_bolsa_unidad_2.png" />
+    <file src="assets/images/gomitas_bolsa_unidad_3.png" />
+    <file src="assets/images/gomitas_bolsa_unidad_4.png" />
+    <file src="assets/images/gomitas_bolsa_unidad_5.png" />
+    <file src="assets/images/gomitas_bolsa_unidad_6.png" />
+    <file src="assets/images/selladora_bolsa_1_unidad.png" />
+    <file src="assets/images/selladora_bolsa_2_unidad.png" />
+    <file src="assets/images/selladora_bolsa_3_unidad.png" />
+    <file src="assets/images/selladora_bolsa_4_unidad.png" />
+    <file src="assets/images/selladora_bolsa_5_unidad.png" />
+    <file src="assets/images/selladora_bolsa_6_unidad.png" />
+    <file src="assets/images/selladora_bolsa_sellada_1_unidad.png" />
+    <file src="assets/images/selladora_bolsa_sellada_2_unidad.png" />
+    <file src="assets/images/selladora_bolsa_sellada_3_unidad.png" />
+    <file src="assets/images/selladora_bolsa_sellada_4_unidad.png" />
+    <file src="assets/images/selladora_bolsa_sellada_5_unidad.png" />
+    <file src="assets/images/selladora_bolsa_sellada_6_unidad.png" />
+
+    <file src="assets/images/fondo_gummy.png" />
+    <file src="assets/images/chip_active.png" />
+    <file src="assets/images/chip_idle.png" />
+    <file src="assets/images/chip_done.png" />
+    <file src="assets/images/slot_tray.png" />
+    <file src="assets/images/slot_paper.png" />
+    <file src="assets/images/slot_target_tray.png" />
+    <file src="assets/images/slot_target_paper.png" />
+    <file src="assets/images/slot_inv.png" />
+    <file src="assets/images/slot_inv_hover.png" />
+    <file src="assets/images/slot_inv_active.png" />
+    <file src="assets/images/btn_close.png" />
+    <file src="assets/images/btn_close_hover.png" />
+</meta>

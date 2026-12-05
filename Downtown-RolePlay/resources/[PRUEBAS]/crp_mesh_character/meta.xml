@@ -1,0 +1,65 @@
+<meta>
+    <info author="Colombia-RP" name="crp_mesh_character" description="Personaje mesh híbrido Colombia-RP (sin sqh_characters)" version="1.1.0" />
+    <min_mta_version client="1.5.7" server="1.5.7" />
+    <oop>true</oop>
+
+    <include resource="sql" />
+    <include resource="crp_attach" />
+
+    <script src="shared/config.lua" type="shared" cache="false" />
+    <script src="shared/props.lua" type="shared" cache="false" />
+    <script src="shared/tattoos.lua" type="shared" cache="false" />
+
+    <script src="client/loader.lua" type="client" cache="false" />
+    <script src="client/tattoos.lua" type="client" cache="false" />
+    <script src="client/appearance.lua" type="client" cache="false" />
+    <script src="client/props.lua" type="client" cache="false" />
+    <script src="client/main.lua" type="client" cache="false" />
+
+    <script src="server/persistence.lua" type="server" />
+    <script src="server/main.lua" type="server" />
+
+    <file src="models/male/Male.dff" />
+    <file src="models/male/Male.txd" />
+    <file src="models/female/Female.dff" />
+    <file src="models/female/Female.txd" />
+
+    <!-- Texturas e interfaz (migradas desde sqh_characters/assets) -->
+    <file src="assets/textures/**/*.png" />
+    <file src="assets/textures/**/*.dds" />
+    <file src="assets/interface/**/*.png" />
+    <file src="assets/interface/**/*.ttf" />
+    <file src="assets/props/**/*.dff" />
+    <file src="assets/props/**/*.txd" />
+    <file src="assets/props/**/*.png" download="false" />
+    <file src="assets/props/**/*.dds" download="false" />
+
+    <export function="getMeshAppearance" type="server" />
+    <export function="setMeshAppearance" type="server" />
+    <export function="setMeshSlot" type="server" />
+    <export function="setMeshTattoo" type="server" />
+    <export function="setMeshBalaclava" type="server" />
+    <export function="toggleMeshBalaclava" type="server" />
+    <export function="stashMeshHat" type="server" />
+    <export function="restoreMeshHat" type="server" />
+    <export function="clearMeshHatBackup" type="server" />
+    <export function="setMeshGender" type="server" />
+    <export function="applyDefaultMeshAppearance" type="server" />
+    <export function="saveMeshAppearance" type="server" />
+    <export function="onMeshLogin" type="server" />
+    <export function="shouldUseMeshForPlayer" type="server" />
+    <export function="getAppearanceForCharacterID" type="server" />
+    <export function="saveInitialSkintoneForCharacter" type="server" />
+
+    <export function="isMeshClothingAllowed" type="shared" />
+    <export function="isMeshClothingVip1" type="shared" />
+    <export function="getNextMeshAllowedTexture" type="shared" />
+    <export function="sanitizeMeshAppearance" type="shared" />
+    <export function="getMeshTattooCatalog" type="shared" />
+
+    <export function="applyMeshAppearanceToPed" type="client" />
+    <export function="clearMeshAppearanceOnPed" type="client" />
+    <export function="isMeshCharacterModel" type="client" />
+
+    <download_priority_group>9990</download_priority_group>
+</meta>

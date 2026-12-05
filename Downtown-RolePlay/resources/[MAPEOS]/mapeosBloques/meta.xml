@@ -1,0 +1,24 @@
+<meta>
+    <info author="ColombiaRealsRP" name="MapsPack" type="script" version="1.1.0"
+        description="MAPEOS unificados con config on/off. Maps solo server-side (sin descarga al cliente)." />
+    <min_mta_version server="1.5.8-9.20957" client="1.5.8-9.20957" />
+    <oop>true</oop>
+
+    <!-- config + loader solo server: los .map NO van como file en meta (evita ~4MB download al restart) -->
+    <script src="config.lua" type="server" />
+    <script src="loader_s.lua" type="server" />
+
+    <!-- Extras (respetan MapsConfig.isEnabled) -->
+    <script src="extras/fabricaArmas_portao.lua" type="server" />
+    <script src="extras/interiores-isla-cossi_ascensor.lua" type="server" />
+    <script src="extras/LaModelo_move.lua" type="server" />
+    <script src="extras/MapsFaccs_extra.lua" type="server" />
+    <script src="extras/puerta_hospital.lua" type="server" />
+    <script src="extras/mansao-nottuju.lua" type="server" />
+    <script src="extras/breakable_c.lua" type="client" cache="false" />
+
+    <!-- Iconos entrada fábrica (mismo estilo que interiors/main.png) -->
+    <script src="extras/fabricaArmas_markers_c.lua" type="client" cache="false" />
+    <file src="main.png" />
+    <file src="RobotoL.ttf" />
+</meta>

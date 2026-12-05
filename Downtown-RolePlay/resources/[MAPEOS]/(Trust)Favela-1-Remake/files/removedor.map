@@ -1,0 +1,7 @@
+<map edf:definitions="editor_main">
+<removeWorldObject id="removeWorldObject (tree_hipoly09) (1)" radius="27.039709" interior="-1" model="731" lodModel="0" posX="328.05469" posY="-830.54687" posZ="8.48438" rotX="0" rotY="0" rotZ="0"></removeWorldObject>
+<removeWorldObject id="removeWorldObject (tree_hipoly11) (2)" radius="21.661509" interior="-1" model="733" lodModel="0" posX="350.17188" posY="-772.40625" posZ="14.11719" rotX="0" rotY="0" rotZ="0"></removeWorldObject>
+<removeWorldObject id="removeWorldObject (CEhollyhil17) (3)" radius="285.8371" interior="-1" model="13019" lodModel="13430" posX="141.58594" posY="-858.9375" posZ="5.67969" rotX="0" rotY="0" rotZ="0"></removeWorldObject>
+<removeWorldObject id="removeWorldObject (sm_fir_copse2) (1)" radius="30.850557" interior="-1" model="690" lodModel="0" posX="274.91406" posY="-664.90625" posZ="2.03125" rotX="0" rotY="0" rotZ="0"></removeWorldObject>
+<removeWorldObject id="removeWorldObject (tree_hipoly19) (1)" radius="20.921576" interior="-1" model="726" lodModel="0" posX="361.35938" posY="-732.47656" posZ="16.97656" rotX="0" rotY="0" rotZ="0"></removeWorldObject>
+</map>

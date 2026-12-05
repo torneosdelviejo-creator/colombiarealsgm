@@ -1,0 +1,25 @@
+<meta>
+    <info author="Colombia-RP" name="crp_ruleta_racha" type="script" version="1.0.0"
+        description="Ruleta diaria y racha de días conectados." />
+
+    <script src="config.lua" type="shared" cache="false" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+
+    <file src="racha_f1.png" />
+    <file src="racha_f2.png" />
+    <file src="racha_f3.png" />
+    <file src="premio_dinero.png" />
+    <file src="premio_carro.png" />
+    <file src="premio_vip.png" />
+
+    <aclrequest>
+        <right name="function.aclGroupList" access="true" />
+        <right name="function.aclGroupGetName" access="true" />
+        <right name="function.aclGroupAddObject" access="true" />
+        <right name="function.isObjectInACLGroup" access="true" />
+        <right name="function.aclSave" access="true" />
+    </aclrequest>
+
+    <min_mta_version client="1.5.8-9.20957" server="1.5.8-9.20957" />
+</meta>

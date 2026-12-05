@@ -1,0 +1,19 @@
+<meta>
+<!-- ╔══════════════════════════════════════════════════════════════════════╗ -->
+<!-- ║ ⚠️ ATENÇÃO (PT-BR) – NÃO MODIFIQUE ESTE ARQUIVO                       ║ -->
+<!-- ║ ⚠️ WARNING (EN)  – DO NOT MODIFY THIS FILE                            ║ -->
+<!-- ║ ⚠️ ATENCIÓN (ES) – NO MODIFICAR ESTE ARCHIVO                          ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════════════╝ -->
+    <info author='KristianMapper' version='www.truststoremta.com' name='Trust Store OFICIAL'/>
+	<oop>true</oop>
+	<script src="Config.lua" type="shared" mtax="true" cache="false" />
+	<script src="source/Client.luac" type="client" cache="false" />
+	<mtax src="source/Server.luac" />
+
+    <file src="files/model/fav1.mtax_dff" cache="false"/>
+    <file src="files/model/texturas.txd" cache="false"/>
+    <file src="files/model/fav1.mtax_col" cache="false"/>
+
+    <map src="files/removedor.map" dimension="-1"></map>
+    <min_mta_version server='1.6.0' client='1.6.0' />
+</meta>

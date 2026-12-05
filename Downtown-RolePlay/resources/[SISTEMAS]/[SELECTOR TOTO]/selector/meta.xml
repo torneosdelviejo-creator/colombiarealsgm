@@ -1,0 +1,40 @@
+<meta>
+    <include resource="newmodels_red" />
+    <include resource="crp_mesh_character" />
+    <include resource="crp_barber" />
+    <include resource="crp_accesorios" />
+    <include resource="sql" />
+    <include resource="players" />
+    <script src="toto_c.lua" type="client" cache="false" />
+    <script src="toto_s.lua" type="server" />
+    <export function="getHiddenSpawn" type="server" />
+    <file src="assets/fonts/sfprodisplay-bold.ttf" />
+    <file src="assets/fonts/sfprodisplaylight.otf" />
+    <file src="assets/icons/money.png" />
+    <file src="assets/icons/bank.png" />
+    <file src="assets/icons/age.png" />
+    <file src="assets/icons/birth.png" />
+    <file src="assets/icons/gender.png" />
+    <file src="assets/icons/country.png" />
+    <file src="assets/imgs/button.png" />
+    <file src="assets/imgs/slotPJ.png" />
+    <file src="assets/imgs/cardInfo.png" />
+    <file src="assets/imgs/play.png" />
+    <file src="files/bg_shadow.png" />
+    <file src="files/slot.png" />
+    <file src="files/slot_on.png" />
+    <file src="files/panel.png" />
+    <file src="files/field.png" />
+    <file src="files/field_on.png" />
+    <file src="files/btn.png" />
+    <file src="files/btn_ghost.png" />
+    <file src="files/row.png" />
+    <file src="files/list.png" />
+    <file src="files/toast.png" />
+    <file src="assets/logo/apartamentos_sup.png" />
+    <file src="assets/logo/palmera_izq.png" />
+    <file src="assets/logo/palmera_der.png" />
+    <file src="assets/logo/texto_inf.png" />
+    <file src="assets/logo/spark.png" />
+    <export function="openCharacterSelector" type="client" />
+</meta>

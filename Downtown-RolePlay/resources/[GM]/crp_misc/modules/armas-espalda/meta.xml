@@ -1,0 +1,5 @@
+<meta>
+	<info author="TheBigTiti" name="armas-espalda" version="v2.2" type="script" description="Armas del ped visibles en espalda y cintura cuando no estan equipadas" />
+	<include resource="crp_attach" />
+	<script src="carmas.lua" type="client"/>
+</meta>

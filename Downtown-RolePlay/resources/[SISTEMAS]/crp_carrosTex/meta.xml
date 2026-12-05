@@ -1,0 +1,74 @@
+<meta>
+    <info author="SkinVeh" name="Sistema-SkinVeh" version="1.0.0" type="script"
+          description="Skins DDS por ID consecutivo (createcustom) con DB interna skins.db" />
+
+    <!-- shared en ambos lados (compatible MTA 1.5+) -->
+    <script src="shared.lua" type="server" />
+    <script src="shared.lua" type="client" cache="false" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+
+    <file src="shader.fx" />
+
+    <!-- Modelos default -->
+    <file src="Files/Modelos/Default/470.txd" />
+    <file src="Files/Modelos/Default/470.dff" />
+    <file src="Files/Modelos/Default/497.txd" />
+    <file src="Files/Modelos/Default/497.dff" />
+    <file src="Files/Modelos/Default/523.txd" />
+    <file src="Files/Modelos/Default/523.dff" />
+    <file src="Files/Modelos/Default/579.txd" />
+    <file src="Files/Modelos/Default/579.dff" />
+    <file src="Files/Modelos/Default/597.txd" />
+    <file src="Files/Modelos/Default/597.dff" />
+
+    <!-- Skins 470 -->
+    <file src="Files/Modelos/Desing/470/ejc.dds" />
+    <file src="Files/Modelos/Desing/470/pd.dds" />
+
+    <!-- Skins 497 -->
+    <file src="Files/Modelos/Desing/497/hpejc.dds" />
+    <file src="Files/Modelos/Desing/497/hppd.dds" />
+
+    <!-- Skins 523 -->
+    <file src="Files/Modelos/Desing/523/ejc.dds" />
+    <file src="Files/Modelos/Desing/523/pd.dds" />
+    <file src="Files/Modelos/Desing/523/sura.dds" />
+    <file src="Files/Modelos/Desing/523/tst.dds" />
+
+    <!-- Skins 579 (IDs 1-11) -->
+    <file src="Files/Modelos/Desing/579/ba.dds" />
+    <file src="Files/Modelos/Desing/579/cdc.dds" />
+    <file src="Files/Modelos/Desing/579/cdj.dds" />
+    <file src="Files/Modelos/Desing/579/cdm.dds" />
+    <file src="Files/Modelos/Desing/579/cds.dds" />
+    <file src="Files/Modelos/Desing/579/crips.dds" />
+    <file src="Files/Modelos/Desing/579/mfc.png" />
+    <file src="Files/Modelos/Desing/579/mfi.png" />
+    <file src="Files/Modelos/Desing/579/mr.png" />
+    <file src="Files/Modelos/Desing/579/pb.png" />
+    <file src="Files/Modelos/Desing/579/ykz.png" />
+    <file src="Files/Modelos/Desing/579/fmv.png" />
+    <file src="Files/Modelos/Desing/579/tda.png" />
+    <file src="Files/Modelos/Desing/579/cdg.png" />
+    <file src="Files/Modelos/Desing/579/crps.png" />
+    <file src="Files/Modelos/Desing/579/6.5.png" />
+    <file src="Files/Modelos/Desing/579/pd.png" />
+    <!-- Skins 597 -->
+    <file src="Files/Modelos/Desing/597/ejc.png" />
+    <file src="Files/Modelos/Desing/597/pd.png" />
+
+    <!-- Skins 80024 PDDUC (reemplaza textura "pd") -->
+    <file src="Files/Modelos/Desing/80024/ejc.png" />
+    <file src="Files/Modelos/Desing/80024/pd.png" />
+    <file src="Files/Modelos/Desing/80024/sura.png" />
+    <file src="Files/Modelos/Desing/80024/tst.png" />
+
+    <export function="SkinVeh_getVehicleModel" type="shared" />
+    <export function="createCustom" type="server" />
+    <export function="setCustomSkin" type="server" />
+    <export function="getCustomSkin" type="server" />
+    <export function="refreshVehicleSkin" type="server" />
+
+    <min_mta_version server="1.5.6-9.18728" client="1.5.6-9.18728" />
+</meta>

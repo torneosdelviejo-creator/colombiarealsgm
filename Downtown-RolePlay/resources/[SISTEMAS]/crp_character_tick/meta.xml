@@ -1,0 +1,12 @@
+<meta>
+    <info author="Colombia-RP" version="1.0" name="crp_character_tick" type="script"
+          description="Crea la tabla/columnas del tick definidas en config si faltan y actualiza cada minuto jugadores online (y marca offline en BD si está activado)." />
+    <include resource="sql" />
+    <include resource="players" />
+    <script src="config.lua" type="server" cache="false" />
+    <script src="server/main.lua" type="server" />
+    <aclrequest>
+        <right name="function.fetchRemote" access="true" />
+    </aclrequest>
+    <min_mta_version server="1.5.4-9.11342" />
+</meta>

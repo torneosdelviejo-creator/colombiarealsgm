@@ -1,0 +1,23 @@
+<meta>
+    <info author="Colombia-RP" name="crp_panuelos" version="1.0.1" type="script"
+        description="Panuelo pantPanuelo con tint/shader sobre Tex_0007_0 y attach a cintura" />
+
+    <include resource="crp_attach" />
+    <min_mta_version client="1.5.8" server="1.5.8" />
+
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+
+    <file src="pantPanuelo.txd" />
+    <file src="pantPanuelo.dff" />
+    <file src="pantPanuelo_tint.fx" />
+    <file src="pantPanuelo_image.fx" />
+
+    <file src="pegado_skins/1.png" />
+    <file src="pegado_skins/2.png" />
+    <file src="pegado_skins/3.png" />
+    <file src="pegado_skins/4.png" />
+    <file src="pegado_skins/5.png" />
+    <file src="pegado_skins/6.png" />
+    <file src="pegado_skins/7.png" />
+</meta>

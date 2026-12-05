@@ -1,0 +1,8 @@
+<meta>
+	<info name="Tiro Cabeza" author="Colombia Reals" type="script" version="1.1.0"
+		description="Headshot: sin cabeza + activa muerto vía onSufrirAtaque (independiente de crp_misc)" />
+	<script src="server.lua" type="server" />
+	<script src="client.lua" type="client" cache="false" />
+	<file src="blood_1.png" />
+	<file src="blood_2.png" />
+</meta>

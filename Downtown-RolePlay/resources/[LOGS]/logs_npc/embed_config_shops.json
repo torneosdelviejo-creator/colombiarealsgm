@@ -1,0 +1,19 @@
+{
+  "webhook_name": "Logs Tiendas - Colombia Reals",
+  "logo_url": "https://i.imgur.com/ns3nUux.png",
+  "embed_color": 15844367,
+  "footer_text": "Sistema de Logs de Tiendas — Desarrollado por Toto",
+  "embeds": {
+    "create_shop": {
+      "title": "🛒 Nueva Tienda Creada",
+      "fields": [
+        { "name": "👤 Creador", "key": "creatorName", "inline": false },
+        { "name": "🏪 Nombre de la Tienda", "key": "shopName", "inline": false },
+        { "name": "🆔 ID Shop", "key": "shopID", "inline": false },
+        { "name": "📅 Fecha", "key": "date", "inline": true },
+        { "name": "⏱ Hora", "key": "time", "inline": true },
+        { "name": "📍 Ubicacion", "key": "location", "inline": false }
+      ]
+    }
+  }
+}

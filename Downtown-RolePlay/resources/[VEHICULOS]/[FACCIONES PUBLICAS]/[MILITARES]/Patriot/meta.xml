@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<meta>
+     <info author="PINHEIRO" type="misc" name="[EP]HMMWV" description="[EP]HMMWV" />
+     <script src="script.lua" type="client" cache="false" />
+     <script src="vehmods_pack.lua" type="client" cache="false" />
+     <file src="patriot.txd" download="false" />
+     <file src="patriot.dff" download="false" />
+</meta>

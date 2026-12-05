@@ -1,0 +1,5 @@
+-- Talleres en radar/mapa nativo (MTA) + maximap (F11).
+-- Añade aquí coordenadas si quieres blips persistentes, p. ej.:
+-- addEventHandler("onResourceStart", resourceRoot, function()
+--   createBlip(1033.2, -1039.7, 31.6, 19, 2, 255, 255, 255, 255)
+-- end)

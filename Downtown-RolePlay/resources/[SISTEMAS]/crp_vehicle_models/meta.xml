@@ -1,0 +1,76 @@
+<meta>
+    <info author="Creativos RP" type="script" name="crp_vehicle_models" version="1.0"
+          description="Registra vehículos DFF/TXD en newmodels_red vía addExternalModels (config declarativa)." />
+    <include resource="newmodels_red" />
+    <script src="cfg.lua" type="shared" cache="false" />
+    <script src="server.lua" type="server" />
+    <!-- Por cada mod: añade aquí el DFF y el TXD (obligatorio para que el cliente los descargue). -->
+    <!-- <file src="assets/vehicles/85001.dff" /> -->
+    <!-- <file src="assets/vehicles/85001.txd" /> -->
+    <file src="assets/vehicles/80006.dff" />
+    <file src="assets/vehicles/80006.txd" />
+    <file src="assets/vehicles/80007.dff" />
+    <file src="assets/vehicles/80007.txd" />
+    <file src="assets/vehicles/80008.dff" />
+    <file src="assets/vehicles/80008.txd" />
+    <file src="assets/vehicles/80009.dff" />
+    <file src="assets/vehicles/80009.txd" />
+    <file src="assets/vehicles/80010.dff" />
+    <file src="assets/vehicles/80010.txd" />
+    <file src="assets/vehicles/80011.dff" />
+    <file src="assets/vehicles/80011.txd" />
+    <file src="assets/vehicles/80012.dff" />
+    <file src="assets/vehicles/80012.txd" />
+    <file src="assets/vehicles/80013.dff" />
+    <file src="assets/vehicles/80013.txd" />
+    <file src="assets/vehicles/80014.dff" />
+    <file src="assets/vehicles/80014.txd" />
+    <file src="assets/vehicles/80015.txd" />
+    <file src="assets/vehicles/80015.dff" />
+    <file src="assets/vehicles/80016.txd" />
+    <file src="assets/vehicles/80016.dff" />
+    <file src="assets/vehicles/80017.txd" />
+    <file src="assets/vehicles/80017.dff" />
+    <file src="assets/vehicles/80018.txd" />
+    <file src="assets/vehicles/80018.dff" />
+    <file src="assets/vehicles/80019.txd" />
+    <file src="assets/vehicles/80019.dff" />
+    <file src="assets/vehicles/80020.txd" />
+    <file src="assets/vehicles/80020.dff" />
+    <file src="assets/vehicles/80021.txd" />
+    <file src="assets/vehicles/80021.dff" />
+    <file src="assets/vehicles/80022.txd" />
+    <file src="assets/vehicles/80022.dff" />
+    <file src="assets/vehicles/80023.txd" />
+    <file src="assets/vehicles/80023.dff" />
+    <file src="assets/vehicles/80024.txd" />
+    <file src="assets/vehicles/80024.dff" />
+    <file src="assets/vehicles/80025.txd" />
+    <file src="assets/vehicles/80025.dff" />
+    <file src="assets/vehicles/80026.dff" download="false" />
+    <file src="assets/vehicles/80026.txd" download="false" />
+    <file src="assets/vehicles/80027.dff" download="false" />
+    <file src="assets/vehicles/80027.txd" download="false" />
+    <file src="assets/vehicles/80028.dff" download="false" />
+    <file src="assets/vehicles/80028.txd" download="false" />
+    <file src="assets/vehicles/80029.dff" download="false" />
+    <file src="assets/vehicles/80029.txd" download="false" />
+    <file src="assets/vehicles/80030.dff" download="false" />
+    <file src="assets/vehicles/80030.txd" download="false" />
+    <file src="assets/vehicles/80031.dff" download="false" />
+    <file src="assets/vehicles/80031.txd" download="false" />
+    <file src="assets/vehicles/80032.dff" download="false" />
+    <file src="assets/vehicles/80032.txd" download="false" />
+    <file src="assets/vehicles/80033.dff" download="false" />
+    <file src="assets/vehicles/80033.txd" download="false" />
+    <file src="assets/vehicles/80034.dff" download="false" />
+    <file src="assets/vehicles/80034.txd" download="false" />
+
+    <script src="vehmods_cfg.lua" type="client" cache="false" />
+    <script src="vehmods_pack.lua" type="client" cache="false" />
+
+    <export function="registerVehicleModelsFromCfg" type="server" />
+    <export function="unregisterVehicleModelsFromCfg" type="server" />
+    <export function="getRegisteredVehicleModelIds" type="server" />
+    <export function="getDisplayNameForModelId" type="server" />
+</meta>

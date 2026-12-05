@@ -1,0 +1,86 @@
+<meta>
+    <info author="RP" name="rp_guard" version="1.0.0" type="script"
+          description="Anticheat defensivo: eventos, economía, movimiento, combate, aim, vehículos, mundo, integridad de cliente y evidencias" />
+    <min_mta_version server="1.6.0" client="1.6.0" />
+    <oop>false</oop>
+
+    <settings>
+        <!-- Política -->
+        <setting name="#enforcement" value="log" friendlyname="Modo" accept="log,kick"
+                 desc="log: solo registra y avisa. kick: expulsa solo en detecciones deterministas." />
+        <setting name="#notify_score" value="15" friendlyname="Puntuación para avisar" accept="1-1000" />
+        <setting name="#kick_score" value="100" friendlyname="Puntuación para kick" accept="1-10000" />
+        <setting name="#score_decay_per_minute" value="4" friendlyname="Decaimiento por minuto" />
+        <setting name="#debug_hooks" value="true" friendlyname="Hooks de funciones del servidor" accept="true,false" />
+
+        <!-- Base de datos (MySQL) -->
+        <setting name="#db_enabled" value="false" friendlyname="Registrar en MySQL" accept="true,false" />
+        <setting name="@db_host" value="127.0.0.1" />
+        <setting name="@db_port" value="3306" />
+        <setting name="@db_name" value="mta" />
+        <setting name="@db_user" value="mta" />
+        <setting name="@db_password" value="" />
+        <setting name="#db_table" value="rp_guard_log" />
+
+        <!-- Módulos -->
+        <setting name="#events_enabled" value="true" accept="true,false" />
+        <setting name="#elementdata_enabled" value="true" accept="true,false" />
+        <setting name="#economy_enabled" value="true" accept="true,false" />
+        <setting name="#movement_enabled" value="true" accept="true,false" />
+        <setting name="#combat_enabled" value="true" accept="true,false" />
+        <setting name="#vehicles_enabled" value="true" accept="true,false" />
+        <setting name="#acinfo_enabled" value="true" accept="true,false" />
+        <setting name="#aim_enabled" value="true" accept="true,false" />
+        <setting name="#world_enabled" value="true" accept="true,false" />
+        <setting name="#client_enabled" value="true" accept="true,false" />
+        <setting name="#evidence_auto_screenshot" value="true" accept="true,false" />
+        <setting name="#conn_enabled" value="true" accept="true,false" />
+        <setting name="#conn_block_custom_clients" value="true" accept="true,false" />
+        <setting name="#conn_flood_max" value="5" friendlyname="Conexiones por IP por minuto" />
+        <setting name="#geo_mode" value="block" friendlyname="Filtro por país" accept="off,block,allow"
+                 desc="off: solo registra. block: rechaza geo_block_countries. allow: solo admite geo_allow_countries." />
+
+        <!-- Umbrales principales (el resto en config.lua; cualquier clave puede añadirse aquí) -->
+        <setting name="#eco_money_gain_limit" value="50000" />
+        <setting name="#mv_foot_speed" value="16" />
+        <setting name="#mv_strikes" value="3" />
+        <setting name="#mv_setback" value="false" accept="true,false" />
+        <setting name="#cb_godmode_enabled" value="true" accept="true,false" />
+        <setting name="#vh_block_locked" value="true" accept="true,false" />
+    </settings>
+
+    <script src="config.lua" type="server" />
+    <script src="include/guard_events.lua" type="server" />
+    <script src="core/s_config.lua" type="server" />
+    <script src="core/s_core.lua" type="server" />
+    <script src="core/s_logger.lua" type="server" />
+    <script src="core/s_hooks.lua" type="server" />
+    <script src="modules/s_events.lua" type="server" />
+    <script src="modules/s_elementdata.lua" type="server" />
+    <script src="modules/s_economy.lua" type="server" />
+    <script src="modules/s_movement.lua" type="server" />
+    <script src="modules/s_combat.lua" type="server" />
+    <script src="modules/s_vehicles.lua" type="server" />
+    <script src="modules/s_acinfo.lua" type="server" />
+    <script src="modules/s_aim.lua" type="server" />
+    <script src="modules/s_world.lua" type="server" />
+    <script src="modules/s_client.lua" type="server" />
+    <script src="modules/s_evidence.lua" type="server" />
+    <script src="modules/s_geo.lua" type="server" />
+    <script src="modules/s_connections.lua" type="server" />
+    <script src="core/s_api.lua" type="server" />
+
+    <script src="client/c_guard.lua" type="client" cache="false" />
+    <script src="admin/s_commands.lua" type="server" />
+    <script src="tests/s_selftest.lua" type="server" />
+
+    <export function="flag" type="server" />
+    <export function="grantGrace" type="server" />
+    <export function="allowTeleport" type="server" />
+    <export function="registerWeapon" type="server" />
+    <export function="registerVehicleRepair" type="server" />
+    <export function="trackCurrency" type="server" />
+    <export function="trackItem" type="server" />
+    <export function="getScore" type="server" />
+    <export function="resetScore" type="server" />
+</meta>

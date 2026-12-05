@@ -1,0 +1,7 @@
+<resource>
+    <info author="D.hernandez" type="script" name="AntiAA" version="1.0" description="Restringe comandos de admin a cuentas específicas para evitar la ratas"/>
+    <script src="trululuentanga.lua" type="server" cache="false"/>
+    <export function="isPStaff" type="server" />
+    <export function="handleCommandGuard" type="server" />
+    <min_mta_version server="1.5.4-9.11342" client="1.5.2-9.07903"></min_mta_version>
+</resource>

@@ -1,0 +1,25 @@
+<meta>
+    <info author="Colombia Reals" name="crp_billing" description="Facturación unificada SURA / Mecánico" type="script" version="1.1.0" />
+    <min_mta_version server="1.5.4-9.11342" client="1.5.4-9.11342" />
+
+    <script src="shared/config.lua" type="shared" cache="false" />
+    <script src="server/main.lua" type="server" />
+    <script src="server/mechanic.lua" type="server" />
+    <script src="client/invoice.lua" type="client" cache="false" />
+    <script src="client/panel_mechanic.lua" type="client" cache="false" />
+
+    <file src="Assets/Fonts/font.ttf" />
+    <file src="Assets/Imgs/Factura_sura.png" />
+    <file src="Assets/Imgs/efectivo_sura.png" />
+    <file src="Assets/Imgs/banco_sura.png" />
+    <file src="Assets/Imgs/rechazar_sura.png" />
+    <file src="Assets/Imgs/Factura.png" />
+    <file src="Assets/Imgs/efectivo.png" />
+    <file src="Assets/Imgs/banco.png" />
+    <file src="Assets/Imgs/cerrar.png" />
+    <file src="Assets/Imgs/enviar.png" />
+    <file src="Assets/Imgs/guardar.png" />
+
+    <export function="createInvoice" type="server" />
+    <export function="enviarFacturaReanimacion" type="server" />
+</meta>

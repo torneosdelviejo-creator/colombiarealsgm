@@ -1,0 +1,26 @@
+{
+  "webhook_name": "Policía Nacional — Duty Logs",
+  "logo_url": "https://i.imgur.com/ns3nUux.png",
+  "online_color": 3066993,
+  "offline_color": 15158332,
+  "footer_text": "Sistema Duty Policial — Desarrollado Por Toto",
+  "embeds": {
+    "online": {
+      "title": "✅ Policía en Servicio",
+      "fields": [
+        { "name": "👮‍♂️ Agente", "key": "officerName", "inline": true },
+        { "name": "🕒 Inicio de Servicio", "key": "startTime", "inline": true }
+      ]
+    },
+    "offline": {
+      "title": "❌ Policía Fuera de Servicio",
+      "fields": [
+        { "name": "👮‍♂️ Agente", "key": "officerName", "inline": true },
+        { "name": "🕒 Inicio", "key": "startTime", "inline": true },
+        { "name": "🕓 Fin", "key": "endTime", "inline": true },
+        { "name": "⏳ Duración", "key": "duration", "inline": false },
+        { "name": "📊 Total Acumulado", "key": "total", "inline": false }
+      ]
+    }
+  }
+}

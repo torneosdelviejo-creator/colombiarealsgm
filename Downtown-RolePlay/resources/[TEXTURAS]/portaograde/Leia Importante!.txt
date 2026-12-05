@@ -1,0 +1,23 @@
+Seja bem vindo nos da White Store trouxe esse mod foda para voce aproveitar!
+
+Para voce usar esse mod voce precisa configurar o ID dele antes
+
+assim que entra no loader.lua va ate esse local e subistitui o 0 pelo id que voce deseja
+
+	{ "whitestore.txd.pcrypt", 0 },
+	{ "whitestore.dff.pcrypt", 0 },
+	{ "whitestore.col.pcrypt", 0 },
+
+EXEMPLO:
+
+	{ "whitestore.txd.pcrypt", 1851 },
+	{ "whitestore.dff.pcrypt", 1851 },
+	{ "whitestore.col.pcrypt", 1851 },
+
+Site Para Pegar o ID de alguns Objetos
+https://www.mtabrasil.com.br/2016/04/mtasa-id-de-objetos-mta-para-maps.html
+
+Confira Nossos Parceiros:
+
+Storm Roleplay - https://discord.gg/r8RdYQSuPM
+Camargo host - https://discord.gg/Ja9qG4FMdC

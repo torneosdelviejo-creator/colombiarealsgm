@@ -1,0 +1,121 @@
+<meta>
+    <info name="Colombia Reals Inventory" author="AlejandroCossi" />
+    <min_mta_version server="1.5.6-9.18728" client="1.5.6-9.18728" />
+
+    <!-- settings / license (en claro) -->
+    <script src="settings.lua" type="shared" cache="false" />
+    <script src="license_config.lua" type="server" />
+
+    <!-- server / client en claro (no compilados) -->
+    <script src="server/main.lua" type="server" />
+    <script src="client/utils.lua" type="client" cache="false" />
+    <script src="client/prefs.lua" type="client" cache="false" />
+    <script src="client/main.lua" type="client" cache="false" />
+    <script src="client/chrome.lua" type="client" cache="false" />
+    <script src="client/hotbar.lua" type="client" cache="false" />
+
+    <!-- files/assets -->
+    <file src="files/assets/base_info.png" />
+    <file src="files/assets/inventory.png" />
+    <file src="files/assets/inv_background_1.png" />
+    <file src="files/assets/logo.png" />
+    <file src="files/assets/search.png" />
+    <file src="files/assets/target_inventory.png" />
+    <file src="files/assets/inv_slot.png" />
+    <file src="files/assets/inv_slot_hover.png" />
+    <file src="files/assets/inv_slot_selected.png" />
+    <file src="files/assets/inv_search_bg.png" />
+    <file src="files/assets/inv_search_focus.png" />
+    <file src="files/assets/inv_scroll_track.png" />
+    <file src="files/assets/inv_scroll_thumb.png" />
+    <file src="files/assets/inv_dialog_bg.png" />
+    <file src="files/assets/inv_input_bg.png" />
+    <file src="files/assets/inv_tooltip_bg.png" />
+    <file src="files/assets/inv_btn_back.png" />
+    <file src="files/assets/inv_progress_track.png" />
+    <file src="files/assets/inv_progress_fill.png" />
+    <file src="files/assets/inv_badge_bg.png" />
+    <file src="files/assets/efectivo.png" />
+    <file src="files/assets/evidence_deposit.png" />
+    <file src="files/assets/evidence_deposit_items.png" />
+    <file src="files/assets/inv_btn_secondary.png" />
+
+    <!-- files/fonts -->
+    <file src="files/fonts/Roboto-Medium.ttf" />
+    <file src="files/fonts/Roboto-Regular.ttf" />
+
+    <file src="files/chrome/fonts/bold.ttf" />
+    <file src="files/chrome/fonts/regular.ttf" />
+    <file src="files/chrome/player.png" />
+    <file src="files/chrome/slot.png" />
+    <file src="files/chrome/slot_hot.png" />
+    <file src="files/chrome/cell.png" />
+    <file src="files/chrome/cell_hot.png" />
+    <file src="files/chrome/grid.png" />
+    <file src="files/chrome/vitals.png" />
+    <file src="files/chrome/notify.png" />
+    <file src="files/chrome/chip.png" />
+    <file src="files/chrome/chip_hot.png" />
+    <file src="files/chrome/note.png" />
+    <file src="files/chrome/dialog.png" />
+    <file src="files/chrome/field.png" />
+    <file src="files/chrome/shade.png" />
+    <file src="files/chrome/head.png" />
+    <file src="files/chrome/body_inv.png" />
+    <file src="files/chrome/scroll_track.png" />
+    <file src="files/chrome/scroll_thumb.png" />
+    <file src="files/chrome/logo/apartamentos_sup.png" />
+    <file src="files/chrome/logo/palmera_izq.png" />
+    <file src="files/chrome/logo/palmera_der.png" />
+    <file src="files/chrome/logo/texto_inf.png" />
+    <file src="files/chrome/logo/spark.png" />
+    <file src="files/chrome/icons/bag.png" />
+    <file src="files/chrome/icons/bank.png" />
+    <file src="files/chrome/icons/bell.png" />
+    <file src="files/chrome/icons/bolt.png" />
+    <file src="files/chrome/icons/calavera.png" />
+    <file src="files/chrome/icons/car.png" />
+    <file src="files/chrome/icons/cash.png" />
+    <file src="files/chrome/icons/chevron_down.png" />
+    <file src="files/chrome/icons/chevron_up.png" />
+    <file src="files/chrome/icons/close.png" />
+    <file src="files/chrome/icons/food.png" />
+    <file src="files/chrome/icons/gem.png" />
+    <file src="files/chrome/icons/glasses.png" />
+    <file src="files/chrome/icons/hat.png" />
+    <file src="files/chrome/icons/head.png" />
+    <file src="files/chrome/icons/heart.png" />
+    <file src="files/chrome/icons/house.png" />
+    <file src="files/chrome/icons/keys.png" />
+    <file src="files/chrome/icons/lock.png" />
+    <file src="files/chrome/icons/map.png" />
+    <file src="files/chrome/icons/pants.png" />
+    <file src="files/chrome/icons/plus.png" />
+    <file src="files/chrome/icons/ring.png" />
+    <file src="files/chrome/icons/shield.png" />
+    <file src="files/chrome/icons/shirt.png" />
+    <file src="files/chrome/icons/shoes.png" />
+    <file src="files/chrome/icons/tie.png" />
+    <file src="files/chrome/icons/trash.png" />
+    <file src="files/chrome/icons/give.png" />
+    <file src="files/chrome/icons/watch.png" />
+    <file src="files/chrome/icons/water.png" />
+
+    <!-- exports/client -->
+    <export function="ShowMaleteroItems" type="client" />
+    <export function="ShowMochilaItems" type="client" />
+    <export function="ShowMuebleItems" type="client" />
+    <export function="UpdateMuebleItems" type="client" />
+    <export function="ShowCopiasKeys" type="client" />
+    <export function="OpenDropObjectPanel" type="client" />
+    <export function="ToggleUI" type="client" />
+    <export function="getInventoryLayoutPrefs" type="client" />
+    <export function="setInventoryLayoutMode" type="client" />
+    <export function="resetInventoryLayoutPrefs" type="client" />
+    <export function="getPlayerInventorySlotCap" type="server" />
+    <export function="getPlayerInventoryItemCap" type="server" />
+    <export function="getPlayerInventorySlotsFree" type="server" />
+    <aclrequest>
+        <right name="function.fetchRemote" access="true" />
+    </aclrequest>
+</meta>

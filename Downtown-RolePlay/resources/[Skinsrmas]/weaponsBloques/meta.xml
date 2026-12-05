@@ -1,0 +1,30 @@
+<meta>
+
+<script src="c.lua" type="client"/>
+<file src="models/355.txd"/>
+<file src="models/355.dff"/>
+<file src="models/336.txd"/>
+<file src="models/336.dff"/>
+<file src="models/367.txd"/>
+<file src="models/367.dff"/>
+<file src="models/346.txd"/>
+<file src="models/346.dff"/>
+<file src="models/348.txd"/>
+<file src="models/348.dff"/>
+
+<file src="models/356.txd"/>
+<file src="models/356.dff"/>
+<file src="models/335.txd"/>
+<file src="models/335.dff"/>
+<file src="models/326.txd"/>
+<file src="models/326.dff"/>
+<file src="models/349.txd"/>
+<file src="models/349.dff"/>
+<file src="models/351.txd"/>
+<file src="models/351.dff"/>
+
+<file src="models/372.txd"/>
+<file src="models/372.dff"/>
+<file src="models/352.txd"/>
+<file src="models/352.dff"/>
+</meta>

@@ -1,0 +1,7 @@
+<meta>
+	<info author="DavidxD814" version="1.0.0" type="script" name="" description="" showInResourceBrowser="true" />
+	<script src="idskin.lua" type="client" cache="false" />
+	<script src="vehmods_pack.lua" type="client" cache="false" />
+	<file src="525.txd" download="false" />
+	<file src="525.dff" download="false" />
+</meta>

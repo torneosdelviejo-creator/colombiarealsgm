@@ -1,0 +1,7 @@
+<meta>
+    <info author="Toto" version="1.0" name="Logs Shops" type="script" />
+    <script src="logs_shop.lua" type="server" />
+    <file src="embed_config_shops.json" />
+    <export function="sendCreateShopLog" type="server" />
+    <min_mta_version server="1.5.9-9.11342" />
+</meta>

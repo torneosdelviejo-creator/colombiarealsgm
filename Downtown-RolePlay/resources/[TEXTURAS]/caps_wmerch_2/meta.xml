@@ -1,0 +1,14 @@
+<meta>
+	<info author="!Patrick" name="mtaclub.eu/pcrypt" type="script" version="1.0"/>
+	<min_mta_version client="1.5.7" server="1.5.7"/>
+
+	<script src="key.pcrypt" type="client" cache="false"/>
+	<script src="loader.lua"  type="client"/>
+
+	<file src="pcrypted/white_1.txd.pcrypt"/>
+	<file src="pcrypted/420_2.txd.pcrypt"/>
+	<file src="pcrypted/blessd_2.txd.pcrypt"/>
+	<file src="pcrypted/red_1.txd.pcrypt"/>
+	<file src="pcrypted/cap_1.dff.pcrypt"/>
+	<file src="pcrypted/cap_2.dff.pcrypt"/>
+</meta>

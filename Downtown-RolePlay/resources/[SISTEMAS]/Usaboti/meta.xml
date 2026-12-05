@@ -1,0 +1,9 @@
+<meta>
+    <info author="trululu" version="1" name="botiquin/AC/etc" description="kit medico" type="script" />
+    <script src="boti.lua" type='server' />
+    <script src="c.lua" type='client' />
+<file src="ubi.png"/>
+<file src="circle.png"/>
+    <file src="sound.mp3"/>
+<file src="Roboto-Medium.ttf"/>
+</meta>

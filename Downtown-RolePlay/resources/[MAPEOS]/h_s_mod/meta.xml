@@ -1,0 +1,8 @@
+<meta>
+    <info author="soyzekkodev" name="DFF" version="1.4.1" type="script" />
+    <script src="client.lua" type="client" />
+	<file src="h_s_mod.txd" />
+	<file src="h_s_mod.col" />
+	<file src="h_s_mod.dff" />
+	
+</meta>

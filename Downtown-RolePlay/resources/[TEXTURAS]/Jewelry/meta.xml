@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sparrow MTA: ver enlaces en documentacion del recurso; comentarios no pueden contener doble guion en XML -->
+<meta>
+	<info author="BewerySCR" description="" version="1.0" type="script" />
+	<script src="client.lua" type="client" />
+	<file src="map.txd" type="client" />
+	<file src="map.dff" type="client" />
+	<file src="map.col" type="client" />
+
+	<map src="jew.map" dimension="0" />
+
+	<script src="mapEditorScriptingExtension_s.lua" type="server" />
+	<script src="mapEditorScriptingExtension_c.lua" type="client" validate="false" />
+</meta>

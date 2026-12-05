@@ -1,0 +1,14 @@
+<meta>
+	<info author="xAzke" name="zLib - Security" version="1.0a" type="script" />
+
+	<!-- Logs viven en GMCore; sin include (evita ciclo GMCore → players → gui). Arranca tras GMCore. -->
+	<dependency resource="GMCore" />
+
+    <script src="sourceG.lua" type="shared" cache="false" />
+	<script src="sourceS.luac" type="server" />
+
+    <export function="processServerEventData" type="server" />
+
+	<oop>true</oop>
+	<min_mta_version server="1.5.7-9.20307"/>
+</meta>

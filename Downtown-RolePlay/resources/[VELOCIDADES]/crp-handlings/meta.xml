@@ -1,0 +1,11 @@
+<meta>
+    <info author="Colombia-RP" name="crp-handlings" version="1.0.0" type="script"
+          description="Handlings y velocidades unificados para todos los vehiculos" />
+    <include resource="newmodels_red" />
+    <script src="handlings.lua" type="server" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" />
+    <export function="loadHandling" type="server" />
+    <export function="registerBaseHandling" type="server" />
+    <download_priority_group>50</download_priority_group>
+</meta>

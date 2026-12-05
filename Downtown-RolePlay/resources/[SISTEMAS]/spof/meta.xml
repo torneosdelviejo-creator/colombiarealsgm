@@ -1,0 +1,7 @@
+<meta>
+    <info type="script" version="1.0.0" author="xd" name="Triggers"/>
+    <min_mta_version server="1.5.4-9.11342" />
+    <script src="server.lua" type="server"/>
+    <script src="c.lua" type="client"/>
+    <export function="saveLog"/>
+</meta>

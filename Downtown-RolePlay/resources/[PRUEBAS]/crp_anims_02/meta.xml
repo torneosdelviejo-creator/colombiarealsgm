@@ -1,0 +1,6 @@
+<meta>
+	<info type="script" name="Ped's Anim" author="JeanDev" version="1" />
+	<script src="client.lua" type="client" cache="false"/>
+	<export function="replaceAnimationsForPlayer" type="client"/>
+	<file src="assets/anims/**.ifp"/>
+</meta>

@@ -1,0 +1,43 @@
+<meta>
+    <info author="ColombiaRealsRP" name="crp_isla_cossi_aptos" type="script" version="1.0.0"
+        description="Apartamentos Isla Filipinas: dueño del edificio, venta, claves y panel de ascensor" />
+    <min_mta_version server="1.5.8-9.20957" client="1.5.8-9.20957" />
+
+    <include resource="sql" />
+    <include resource="players" />
+    <include resource="crp_isla_cossi_ascensor" />
+
+    <script src="config.lua" type="shared" cache="false" />
+    <script src="shared.lua" type="shared" cache="false" />
+
+    <script src="server/db.lua" type="server" />
+    <script src="server/main.lua" type="server" />
+
+    <script src="client/ui_config.lua" type="client" cache="false" />
+    <script src="client/ui_assets.lua" type="client" cache="false" />
+    <script src="client/ui.lua" type="client" cache="false" />
+
+    <file src="assets/ui/panel_frame.png" />
+    <file src="assets/ui/modal_frame.png" />
+    <file src="assets/ui/buy_modal.png" />
+    <file src="assets/ui/header_bar.png" />
+    <file src="assets/ui/input_bg.png" />
+    <file src="assets/ui/input_focus.png" />
+    <file src="assets/ui/btn_primary.png" />
+    <file src="assets/ui/btn_primary_hot.png" />
+    <file src="assets/ui/btn_secondary.png" />
+    <file src="assets/ui/btn_secondary_hot.png" />
+    <file src="assets/ui/btn_floor.png" />
+    <file src="assets/ui/btn_floor_hot.png" />
+    <file src="assets/ui/row_card.png" />
+    <file src="assets/ui/hint_bar.png" />
+    <file src="assets/ui/hint_key.png" />
+
+    <file src="assets/fonts/regular.ttf" />
+    <file src="assets/fonts/medium.ttf" />
+    <file src="assets/fonts/bold.ttf" />
+    <file src="assets/sound/campana.mp3" />
+
+    <export function="handleElevatorCommand" type="server" />
+    <export function="Aptos_canOpenDoors" type="server" />
+</meta>

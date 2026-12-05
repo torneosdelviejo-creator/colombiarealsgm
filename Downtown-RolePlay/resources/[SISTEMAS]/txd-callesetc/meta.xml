@@ -1,0 +1,49 @@
+<meta>
+    <info author="Colombia-RP" name="txd-callesetc" version="2.2.0" type="script"
+        description="Replace de texturas de calles/terreno (DDS + carga por lotes)" />
+
+    <script src="shader_c.lua" type="client" cache="false" />
+    <file src="shader.fx" />
+
+    <file src="dds/1.dds" />
+    <file src="dds/2.dds" />
+    <file src="dds/20.dds" />
+    <file src="dds/21.dds" />
+    <file src="dds/24.dds" />
+    <file src="dds/29.dds" />
+    <file src="dds/32.dds" />
+    <file src="dds/36.dds" />
+    <file src="dds/38.dds" />
+    <file src="dds/49.dds" />
+    <file src="dds/565.dds" />
+    <file src="dds/58.dds" />
+    <file src="dds/64.dds" />
+    <file src="dds/72.dds" />
+    <file src="dds/73.dds" />
+    <file src="dds/LAcreamwall1.dds" />
+    <file src="dds/Tar_1line256HV.dds" />
+    <file src="dds/Tar_1line256HVblend2.dds" />
+    <file src="dds/Tar_freewyleft.dds" />
+    <file src="dds/Tar_freewyright.dds" />
+    <file src="dds/cos_hiwaymid_256.dds" />
+    <file src="dds/crossing2_law.dds" />
+    <file src="dds/crossing_law.dds" />
+    <file src="dds/des_oldrunway.dds" />
+    <file src="dds/desert_1line256.dds" />
+    <file src="dds/dt_road_stoplinea.dds" />
+    <file src="dds/hiwayend_256.dds" />
+    <file src="dds/iron.dds" />
+    <file src="dds/macbrij2_LAe.dds" />
+    <file src="dds/pavemiddirt_law.dds" />
+    <file src="dds/redclifftop256.dds" />
+    <file src="dds/roadnew4_256.dds" />
+    <file src="dds/sf_junction1.dds" />
+    <file src="dds/sf_junction2.dds" />
+    <file src="dds/sf_tramline2.dds" />
+    <file src="dds/sl_freew2road1.dds" />
+    <file src="dds/snpedtest1BLND.dds" />
+    <file src="dds/vegasdirtyroad3_256.dds" />
+    <file src="dds/vegastriproad1_256.dds" />
+
+    <min_mta_version client="1.5.8" server="1.5.8" />
+</meta>

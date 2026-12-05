@@ -1,0 +1,9 @@
+<meta>
+	<info author="ColombiaReals" name="airdrop" version="1.0" type="script" description="Airdrop aleatorio para facciones ilegales con barra de progreso al reclamarlo." />
+
+	<include resource="dx_world_markers" />
+
+	<script src="config.lua" type="shared" />
+	<script src="server.lua" type="server" />
+	<script src="client.lua" type="client" />
+</meta>

@@ -1,0 +1,213 @@
+SETTINGS_REFRESH = 2000 -- Interval in which team channels are refreshed, in MS.
+bShowChatIcons = false
+
+voicePlayers = {}
+local voiceStreams = {}
+globalMuted = {}
+
+-- Estados voice
+local estadosVoice = {
+	{ nombre = "Susurrando", distancia = 2.5, color = {255, 255, 255} }, -- blanco
+	{ nombre = "Hablando", distancia = 15, color = {255, 255, 255} },    -- blanco
+	{ nombre = "Gritando", distancia = 30, color = {255, 255, 255} },    -- blanco
+	{ nombre = "Radio", distancia = 5, color = {255, 255, 255} }           -- blanco
+}
+
+local estadoActual = 2
+local letraToggle = "X"
+local letraHablar = "Z"
+bindKey(letraHablar, "down", "voiceptt")
+bindKey(letraToggle, "down", function(key, keyState)
+	estadoActual = estadoActual + 1
+    if (estadoActual > #estadosVoice) then
+        estadoActual = 1
+	elseif (estadoActual == 4) and (getElementData(localPlayer, "radio:Estado") == false) then
+		estadoActual = 1
+    end
+
+	setElementData(localPlayer, "voice:Estado", estadosVoice[estadoActual])
+end)
+
+-- HUD inferior (modos de voz / ping / fps / lista radio) ELIMINADO:
+-- ahora lo muestra crp_hud_pro (panel VOZ). No redibujar aquí.
+
+addEventHandler("onClientPlayerVoiceStart", root, function()
+	if (isElement(source)) and (getElementType(source) == "player") and (exports.players:isLoggedIn(source)) and (exports.players:isLoggedIn(localPlayer)) and (getElementData(source, "muerto") ~= true) then
+		local sX, sY, sZ = getElementPosition(localPlayer) 
+		local rX, rY, rZ = getElementPosition(source) 
+		local distance = getDistanceBetweenPoints3D(sX, sY, sZ, rX, rY, rZ) 
+		if (not getElementData(source, "voice:Estado")) then
+			setElementData(source, "voice:Estado", estadosVoice[estadoActual])
+		end
+		local rango = tonumber(getElementData(source, "voice:Estado").distancia or 15)
+		local estadoWalkieEmisor, estadoWalkieReceptor = getElementData(source, "radio:Estado"), getElementData(localPlayer, "radio:Estado")
+		local Telefono = getElementData(source, 'Telefono:emisor')
+		local frecEmisor, frecReceptor = getElementData(source, "radio:FrecuenciaActiva"), getElementData(localPlayer, "radio:FrecuenciaActiva")
+		if (distance <= rango) then
+			if (getElementDimension(source) == getElementDimension(localPlayer)) and (getElementInterior(source) == getElementInterior(localPlayer)) then
+				setSoundVolume(source, 10)
+				voicePlayers[source] = true
+			else
+				cancelEvent()
+			end
+		elseif (frecEmisor == frecReceptor) then
+			if (estadoWalkieReceptor == true) and (estadoWalkieEmisor == true) and (getElementData(source, "voice:Estado").nombre == "Radio") then
+				setSoundVolume(source, 5)
+				voicePlayers[source] = true
+			else
+				cancelEvent()
+			end
+		elseif Telefono then
+        	if Telefono == localPlayer then
+        		if getElementData(localPlayer, 'Telefono:emisor') then
+        			if getElementData(localPlayer, 'Telefono:emisor') == source then
+        				voicePlayers[source] = true
+        			else
+        				cancelEvent(  )
+        			end
+        		else
+        			cancelEvent(  )
+        		end
+        	else
+        		cancelEvent(  )
+        	end
+		else
+			cancelEvent()
+		end
+	else
+		cancelEvent()
+	end
+end)
+
+--[[
+addEventHandler("onClientPlayerVoiceStream", root, function(stream)
+    if (voicePlayers[source]) then
+        -- Obtenemos la posición del personaje que está hablando
+        local sX, sY, sZ = getElementPosition(source)
+        -- Creamos un nuevo flujo de audio en la posición del personaje
+        local voiceStream = playSound3D(stream, sX, sY, sZ, true)
+		local rango = tonumber(getElementData(source, "voice:Estado").distancia or 10)
+
+        -- Configuramos el volumen y la distancia de audición del sonido
+        setSoundMaxDistance(voiceStream, rango)
+        setSoundVolume(voiceStream, 1.0)
+
+        -- Almacenamos el flujo de audio en la tabla
+        voiceStreams[source] = voiceStream
+
+        -- Detenemos el flujo de audio original del evento "onClientPlayerVoiceStream"
+        cancelEvent()
+    end
+end)
+]]
+
+addEventHandler ( "onClientPlayerVoiceStop", root,
+	function()
+		-- Detenemos y eliminamos el flujo de audio asociado al jugador que dejó de hablar
+		local voiceStream = voiceStreams[source]
+		if (voiceStream) and (isElement(voiceStream)) then
+			stopSound(voiceStream)
+		end
+		voiceStreams[source] = nil
+		voicePlayers[source] = nil
+	end
+)
+
+addEventHandler ( "onClientPlayerQuit", root,
+	function()
+		-- Detenemos y eliminamos el flujo de audio asociado al jugador que dejó de hablar
+		local voiceStream = voiceStreams[source]
+		if (voiceStream) and (isElement(voiceStream)) then
+			stopSound(voiceStream)
+		end
+		voiceStreams[source] = nil
+		voicePlayers[source] = nil
+	end
+)
+---
+
+function isTalking(player)
+	if (voicePlayers[player]) then
+		return true
+	end
+	return false
+end
+
+function configurarVozAlEntrar(player, toggle)
+	if (toggle == true) then
+		setElementData(player, "voice:Estado", estadosVoice[2])
+	else
+		setElementData(player, "voice:Estado", estadosVoice[estadoActual])
+	end
+end
+addEvent("voice:ConfigurarVozAlEntrar", true)
+addEventHandler("voice:ConfigurarVozAlEntrar", localPlayer, configurarVozAlEntrar)
+
+function desactivarVozAlMorir(player)
+	voicePlayers[player] = nil
+end
+addEvent("voice:DesactivarVozAlMorir", true)
+addEventHandler("voice:DesactivarVozAlMorir", root, desactivarVozAlMorir)
+
+function checkValidPlayer ( player )
+	if not isElement(player) or getElementType(player) ~= "player" then
+		outputDebugString ( "is/setPlayerVoiceMuted: Bad 'player' argument", 2 )
+		return false
+	end
+	return true
+end
+
+---
+
+-- Huesos mover
+function moverBones()
+    for i, player in pairs(getElementsByType("player")) do
+        if (voicePlayers[player] == true) and (getElementData(player, "radio:Estado") == true) and (getElementData(player, "voice:Estado").nombre == "Radio") then
+			setElementBoneRotation(player, 5, 0, 0, -30)
+			setElementBoneRotation(player, 32, -30, -30, 50)
+			setElementBoneRotation(player, 33, 0, -160, 0)
+			setElementBoneRotation(player, 34, -120, 0, 0)
+            updateElementRpHAnim(player)
+        end
+    end
+end
+addEventHandler("onClientPedsProcessed", root, moverBones)
+
+setTimer (
+	function()
+		bShowChatIcons = getElementData ( resourceRoot, "show_chat_icon", show_chat_icon )
+	end,
+SETTINGS_REFRESH, 0 )
+
+
+-- Funciones utiles
+function dxDrawBorderedText( text, x, y, w, h, color, scale, font, alignX, alignY, clip, wordBreak, postGUI )
+	dxDrawText(text:gsub('#%x%x%x%x%x%x', ''), (x) - 1, (y) + 1, (w) - 1, (h) + 1, tocolor ( 0, 0, 0, 255 ), scale, font, alignX, alignY, clip, wordBreak, postGUI, true)
+	dxDrawText(text:gsub('#%x%x%x%x%x%x', ''), (x) + 1, (y) + 1, (w) + 1, (h) + 1, tocolor ( 0, 0, 0, 255 ), scale, font, alignX, alignY, clip, wordBreak, postGUI, true)
+	dxDrawText(text, x, y, w, h, color, scale, font, alignX, alignY, clip, wordBreak, postGUI, true)
+end
+
+
+local trulul = true -- control interno para evitar repeticiones
+
+-- Cuando el jugador local empieza a hablar
+addEventHandler("onClientPlayerVoiceStart", localPlayer, function()
+    local estadoVoz = getElementData(localPlayer, "voice:Estado")
+    if getElementData(localPlayer, "radio:Estado") == true and estadoVoz and estadoVoz.nombre == "Radio" then
+        if not trulul then
+            trulul = true
+            playSound(radioSound, false)
+        end
+    end
+end)
+
+-- Cuando el jugador local deja de hablar
+addEventHandler("onClientPlayerVoiceStop", localPlayer, function()
+    local estadoVoz = getElementData(localPlayer, "voice:Estado")
+    if getElementData(localPlayer, "radio:Estado") == true and estadoVoz and estadoVoz.nombre == "Radio" then
+        if trulul then
+            trulul = false
+            playSound(radioSound, false)
+        end
+    end
+end)

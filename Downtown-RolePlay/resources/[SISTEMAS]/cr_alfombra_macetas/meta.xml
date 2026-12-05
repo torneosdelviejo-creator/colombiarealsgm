@@ -1,0 +1,44 @@
+<meta>
+    <info name="cr_alfombra_macetas" author="Colombia-RP" version="1.0.0" type="script"
+        description="Macetas con offsets relativos a alfombra; integración cr_target." />
+
+    <include resource="crp_accesorios" />
+    <include resource="crp_notify" />
+    <include resource="cr_target" />
+    <include resource="sql" />
+    <include resource="items" />
+    <include resource="newmodels_red" />
+    <include resource="crp_objetos" />
+
+    <script src="shared/config.lua" type="shared" cache="false" />
+    <script src="shared/weed_work_hours.lua" type="shared" cache="false" />
+    <script src="shared/transform.lua" type="shared" cache="false" />
+    <script src="client/main.lua" type="client" cache="false" />
+    <script src="client/progress_ui.lua" type="client" cache="false" />
+    <script src="client/interaction.lua" type="client" cache="false" />
+    <script src="server/storage.lua" type="server" />
+    <script src="server/plant_storage.lua" type="server" />
+    <script src="server/inventory.lua" type="server" />
+    <script src="server/permissions.lua" type="server" />
+    <script src="server/maceta_plant.lua" type="server" />
+    <script src="server/plant_growth.lua" type="server" />
+    <script src="server/main.lua" type="server" />
+    <script src="server/interaction.lua" type="server" />
+    <script src="server/dev_tools.lua" type="server" />
+
+    <file src="sounds/plantar_semilla.mp3" />
+    <file src="sounds/cultivar_weed.mp3" />
+    <file src="sounds/regar_planta.mp3" />
+
+    <export function="registerAlfombraElement" type="server" />
+    <export function="placeMacetasOnAlfombra" type="server" />
+    <export function="removeMacetasFromAlfombra" type="server" />
+    <export function="placeNextMacetaOnAlfombra" type="server" />
+    <export function="removeLastMacetaFromAlfombra" type="server" />
+    <export function="hasMacetasOnAlfombra" type="server" />
+    <export function="createAlfombraAt" type="server" />
+    <export function="handleTargetAction" type="server" />
+    <export function="canPlayerManageMacetas" type="server" />
+
+    <min_mta_version client="1.5.8-1.20716" server="1.5.8-1.20716" />
+</meta>

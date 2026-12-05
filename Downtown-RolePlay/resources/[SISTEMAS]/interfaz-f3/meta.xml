@@ -1,0 +1,116 @@
+<meta>
+    <info author="CRP" name="interfaz-f3" version="2.0.0" type="script"
+          description="Panel faccionario F3 — estilo dark/red (mrp_garage + dashboard)" />
+    <dependency resource="factions" />
+
+    <script src="utils/utils.luac" type="client" />
+    <script src="ui_draw.lua" type="client" cache="false" />
+    <script src="components.lua" type="client" cache="false" />
+    <script src="logros_settings.lua" type="shared" cache="false" />
+    <script src="rutas_settings.lua" type="shared" cache="false" />
+    <script src="logros_c.lua" type="client" cache="false" />
+    <script src="rutas_c.lua" type="client" cache="false" />
+    <script src="toto_C.lua" type="client" cache="false" />
+    <script src="logros_s.lua" type="server" />
+    <script src="rutas_s.lua" type="server" />
+    <script src="toto_S.lua" type="server" />
+
+    <export function="joinFactionForce" type="server" />
+    <export function="leaveFactionForce" type="server" />
+    <export function="addIllegalProgress" type="server" />
+    <export function="F3Logros_isEnabledForFaction" type="server" />
+
+    <!-- Legacy imgs (fallback / legacy refs) -->
+    <file src="imgs/faccion.png" />
+    <file src="imgs/scroll.png" />
+    <file src="imgs/activo.png" />
+    <file src="imgs/inactivo.png" />
+    <file src="imgs/card_members.png" />
+    <file src="imgs/card_vehicles.png" />
+    <file src="imgs/card_editranks.png" />
+    <file src="imgs/card_infoplayer.png" />
+    <file src="imgs/card_infofacc.png" />
+    <file src="imgs/card_logs.png" />
+    <file src="imgs/back_arrow.png" />
+    <file src="imgs/circle_actividad.png" />
+    <file src="imgs/card_conquistas.png" />
+    <file src="imgs/card_clothes.png" />
+    <file src="imgs/card_logros.png" />
+
+    <file src="fonts/bold.ttf" />
+    <file src="fonts/medium.ttf" />
+    <file src="fonts/regular.ttf" />
+    <file src="fonts/title-italic.ttf" />
+    <file src="sound/soundclick.mp3" />
+
+    <!-- Kit UI render API -->
+    <file src="img/components/panels/bg.png" />
+    <file src="img/components/panels/content.png" />
+    <file src="img/components/panels/menu_shell.png" />
+    <file src="img/components/panels/options_frame.png" />
+    <file src="img/components/panels/tile.png" />
+    <file src="img/components/panels/tile_sm.png" />
+    <file src="img/components/panels/tile_wide.png" />
+    <file src="img/components/panels/tile_tall.png" />
+    <file src="img/components/panels/tile_accent.png" />
+    <file src="img/components/panels/tile_accent_sm.png" />
+    <file src="img/components/panels/tile_accent_wide.png" />
+    <file src="img/components/panels/tile_accent_tall.png" />
+    <file src="img/components/panels/cash.png" />
+    <file src="img/components/panels/strip.png" />
+    <file src="img/components/panels/stat_card.png" />
+    <file src="img/components/panels/row.png" />
+    <file src="img/components/panels/row_selected.png" />
+    <file src="img/components/panels/modal.png" />
+    <file src="img/components/panels/modal_header.png" />
+    <file src="img/components/panels/context.png" />
+    <file src="img/components/panels/alert.png" />
+    <file src="img/components/panels/banner.png" />
+    <file src="img/components/buttons/btn_primary.png" />
+    <file src="img/components/buttons/btn_secondary.png" />
+    <file src="img/components/buttons/btn_green.png" />
+    <file src="img/components/buttons/btn_yellow.png" />
+    <file src="img/components/buttons/btn_blue.png" />
+    <file src="img/components/buttons/btn_orange.png" />
+    <file src="img/components/buttons/btn_danger.png" />
+    <file src="img/components/buttons/btn_close.png" />
+    <file src="img/components/buttons/btn_delete.png" />
+    <file src="img/components/buttons/btn_delete_hover.png" />
+    <file src="img/components/inputs/search.png" />
+    <file src="img/components/inputs/search_focus.png" />
+    <file src="img/components/inputs/field.png" />
+    <file src="img/components/widgets/progress_bg.png" />
+    <file src="img/components/widgets/progress_green.png" />
+    <file src="img/components/widgets/progress_yellow.png" />
+    <file src="img/components/widgets/progress_orange.png" />
+    <file src="img/components/widgets/progress_red.png" />
+    <file src="img/components/widgets/dot_green.png" />
+    <file src="img/components/widgets/dot_red.png" />
+    <file src="img/components/widgets/dot_yellow.png" />
+    <file src="img/components/widgets/dot_white.png" />
+    <file src="img/components/icons/ic_users.png" />
+    <file src="img/components/icons/ic_users_red.png" />
+    <file src="img/components/icons/ic_car.png" />
+    <file src="img/components/icons/ic_car_red.png" />
+    <file src="img/components/icons/ic_logs.png" />
+    <file src="img/components/icons/ic_ranks.png" />
+    <file src="img/components/icons/ic_faction.png" />
+    <file src="img/components/icons/ic_map.png" />
+    <file src="img/components/icons/ic_clothes.png" />
+    <file src="img/components/icons/ic_user.png" />
+    <file src="img/components/icons/ic_search.png" />
+    <file src="img/components/icons/ic_close.png" />
+    <file src="img/components/icons/ic_back.png" />
+    <file src="img/components/icons/ic_dollar.png" />
+    <file src="img/components/icons/ic_alert.png" />
+    <file src="img/components/icons/ic_info.png" />
+    <file src="img/components/icons/ic_exit.png" />
+    <file src="img/components/icons/ic_check.png" />
+    <file src="img/components/icons/ic_plus.png" />
+    <file src="img/components/icons/ic_trash.png" />
+    <file src="img/components/icons/ic_refresh.png" />
+    <file src="img/components/icons/ic_key.png" />
+    <file src="img/components/icons/ic_trophy.png" />
+
+    <min_mta_version client="1.5.6-9.18728" server="1.5.6-9.18728" />
+</meta>

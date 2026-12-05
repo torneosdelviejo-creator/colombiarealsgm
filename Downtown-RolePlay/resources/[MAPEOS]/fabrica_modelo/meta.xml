@@ -1,0 +1,15 @@
+<meta>
+    <info author="Scorpion mapper" name="DFF" version="1.4.1" type="script" />
+    <script src="client.lua" type="client" />
+    <script src="models_server.lua" type="server" />
+	<file src="fabrica.txd" />
+	<file src="fabrica.col" />
+	<file src="fabrica.dff" />
+	<file src="entrega_fabrica.txd" />
+	<file src="entrega_fabrica.col" />
+	<file src="entrega_fabrica.dff" />
+	<file src="puerta_entrega_fab.txd" />
+	<file src="puerta_entrega_fab.col" />
+	<file src="puerta_entrega_fab.dff" />
+	
+</meta>

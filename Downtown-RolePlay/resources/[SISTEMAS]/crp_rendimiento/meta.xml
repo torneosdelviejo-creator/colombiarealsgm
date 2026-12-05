@@ -1,0 +1,116 @@
+<meta>
+    <info author="Colombia Reals" name="crp_misc_v2" version="2.0.3" type="script"
+          description="Pack CRP (modules): conquistas, tab, paintball, neon, exotic, espalda, tiendas, heli, arena, drone" />
+    <min_mta_version server="1.5.9-9.11342" client="1.6.0-9.22649.0" />
+    <oop>true</oop>
+
+    <include resource="players" />
+    <include resource="factions" />
+    <include resource="sql" />
+    <include resource="crp_notify" />
+    <include resource="items" />
+
+    <dependency resource="crp_attach" />
+    <dependency resource="weaponsBloques" />
+    <dependency resource="dx_world_markers" />
+    <dependency resource="crp_accesorios" />
+    <dependency resource="pAttach" />
+    <dependency resource="chat" />
+
+    <script src="settings.lua" type="shared" cache="false" />
+
+    <!-- ========== modules/conquistas ========== -->
+    <script src="modules/conquistas/server/settings.lua" type="server" />
+    <script src="modules/conquistas/server/main.lua" type="server" />
+    <script src="modules/conquistas/server/discord.lua" type="server" />
+    <script src="modules/conquistas/server/areas/area.lua" type="server" />
+    <script src="modules/conquistas/server/rewards.lua" type="server" />
+    <script src="modules/conquistas/server/ilegales_ranking.lua" type="server" />
+    <script src="modules/conquistas/client/utils.lua" type="client" cache="false" />
+    <script src="modules/conquistas/client/events.lua" type="client" cache="false" />
+    <script src="modules/conquistas/client/main.lua" type="client" cache="false" />
+    <script src="modules/conquistas/client/rewards.lua" type="client" cache="false" />
+    <script src="modules/conquistas/client/map_zones.lua" type="client" cache="false" />
+    <script src="modules/conquistas/client/ilegales_ranking.lua" type="client" cache="false" />
+    <script src="modules/conquistas/client/areas/area.lua" type="client" cache="false" />
+    <script src="modules/conquistas/client/areas/editor.lua" type="client" cache="false" />
+    <script src="modules/conquistas/client/areas_boot.lua" type="client" cache="false" />
+
+    <!-- ========== modules/tab ========== -->
+    <script src="modules/tab/server.lua" type="server" />
+    <script src="modules/tab/client.lua" type="client" cache="false" />
+
+    <!-- ========== modules/paintball ========== -->
+    <script src="modules/paintball/src/client/client.lua" type="client" cache="false" />
+    <script src="modules/paintball/src/client/extras.lua" type="client" cache="false" />
+    <script src="modules/paintball/src/client/weapons.lua" type="client" cache="false" />
+    <script src="modules/paintball/src/server/ranking.lua" type="server" />
+    <script src="modules/paintball/src/server/server.lua" type="server" />
+
+    <!-- ========== modules/neon ========== -->
+    <script src="modules/neon/corte/utils_s.lua" type="server" />
+    <script src="modules/neon/corte/engine_s.lua" type="server" />
+    <script src="modules/neon/server.lua" type="server" />
+    <script src="modules/neon/corte/engine_c.lua" type="client" cache="false" />
+    <script src="modules/neon/client.lua" type="client" cache="false" />
+
+    <!-- ========== modules/exotic ========== -->
+    <script src="modules/exotic/settings.lua" type="shared" cache="false" />
+    <script src="modules/exotic/server.lua" type="server" />
+    <script src="modules/exotic/client.lua" type="client" cache="false" />
+
+    <!-- ========== modules/armas-espalda ========== -->
+    <script src="modules/armas-espalda/carmas.lua" type="client" cache="false" />
+    <script src="modules/armas-espalda/sarmas.lua" type="server" />
+
+    <!-- ========== modules/robo_tiendas ========== -->
+    <script src="modules/robo_tiendas/shared.lua" type="shared" cache="false" />
+    <script src="modules/robo_tiendas/server.lua" type="server" />
+    <script src="modules/robo_tiendas/client.lua" type="client" cache="false" />
+
+    <!-- ========== modules/helip-vision ========== -->
+    <script src="modules/helip-vision/config.lua" type="shared" cache="false" />
+    <script src="modules/helip-vision/skin_names.lua" type="shared" cache="false" />
+    <script src="modules/helip-vision/client.lua" type="client" cache="false" />
+
+    <!-- ========== modules/arena ========== -->
+    <script src="modules/arena/replace.lua" type="client" cache="false" />
+
+    <!-- ========== modules/pd_drone ========== -->
+    <script src="modules/pd_drone/server.lua" type="server" />
+    <script src="modules/pd_drone/client.lua" type="client" cache="false" />
+
+    <file src="modules/conquistas/files/**/*" />
+    <file src="modules/tab/fonts/**/*" />
+    <file src="modules/tab/img/**/*" />
+    <file src="modules/paintball/assets/**/*" />
+    <file src="modules/neon/neon.dds" />
+    <file src="modules/neon/sounds/**/*" />
+    <file src="modules/exotic/assets/**/*" />
+    <file src="modules/armas-espalda/offsets.xml" />
+    <file src="modules/robo_tiendas/files/**/*" />
+    <file src="modules/arena/arenapvp.dff" />
+    <file src="modules/arena/arenapvp.col" />
+    <file src="modules/arena/arenapvp.txd" />
+    <file src="modules/pd_drone/models/**/*" />
+
+    <export function="getPlayerConquestedAreas" type="server" />
+    <export function="getFactionsConquestRanking" type="server" />
+    <export function="getFactionConquestInfo" type="server" />
+    <export function="isVisible" type="client" />
+    <export function="getMedicEnDuty" type="server" />
+    <export function="getMechanicsEnServicio" type="server" />
+    <export function="getPoliciasEnDuty" type="server" />
+    <export function="getTransitoEnDuty" type="server" />
+    <export function="getEjer" type="server" />
+    <export function="cumpleRequisitoPoliciaEjercitoParaFabricar" type="server" />
+    <export function="canUseF5MecanicoWhitelist" type="server" />
+    <export function="isPlayerInPaintballMatch" type="server" />
+    <export function="getVehicleRPM" type="client" />
+    <export function="getVehicleGear" type="client" />
+    <export function="toggleEngines" type="client" />
+    <export function="getPlayerBackObjects" type="client" />
+    <export function="useDrone" type="server" />
+    <export function="isUsingDrone" type="server" />
+    <export function="stopDrone" type="server" />
+</meta>

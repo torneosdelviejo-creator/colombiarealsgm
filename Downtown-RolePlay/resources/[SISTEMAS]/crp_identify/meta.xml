@@ -1,0 +1,12 @@
+<meta>
+    <include resource="cr_target" />
+    <include resource="crp_notify" />
+    <script src="client_util.lua" type="client" />
+    <script src="client.lua" type="client" />
+    <script src="server.lua" type="server" />
+    <file src="fonts/bold.ttf" />
+    <file src="fonts/medium.ttf" />
+    <file src="fonts/regular.ttf" />
+    <file src="huella.png" />
+    <file src="soundselfie.mp3" />
+</meta>

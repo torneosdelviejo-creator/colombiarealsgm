@@ -1,0 +1,10 @@
+<meta>
+    <script src="client.lua" type="client" cache="false"/>
+
+    <file src="city_hall_parking.txd" type="client"/>
+    <file src="city_hall_parking.dff" type="client"/>
+    <file src="city_hall_parking.col" type="client"/>
+    <file src="city_hall_parking_2.txd" type="client"/>
+    <file src="city_hall_parking_2.dff" type="client"/>
+    <file src="city_hall_parking_2.col" type="client"/>
+</meta> 

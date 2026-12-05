@@ -1,0 +1,357 @@
+<meta>
+    <info author="Colombia Reals" name="crp_misc" description="Pack misceláneos CRP" type="script" version="1.9.1" />
+    <min_mta_version server="1.5.9-9.11342" client="1.6.0-9.22649.0" />
+
+    <dependency resource="crp_attach" />
+    <dependency resource="factions" />
+    <dependency resource="items" />
+    <dependency resource="players" />
+    <dependency resource="sql" />
+    <dependency resource="tab" />
+    <dependency resource="newmodels_red" />
+    <dependency resource="vehicles" />
+    <include resource="crp_notify" />
+    <include resource="dx_world_markers" />
+
+    <!-- Bridge crp_perf (debe ir antes que los módulos client) -->
+    <script src="modules/perf_bridge.lua" type="client" cache="false" />
+
+    <!-- Cajas fuertes -->
+    <script src="modules/cajas/server.lua" type="server" />
+    <script src="modules/cajas/client.lua" type="client" cache="false" />
+
+    <!-- Anti carjack -->
+    <script src="modules/anticj/server.lua" type="server" />
+
+    <!-- Apuntar con dedo -->
+    <!-- Apuntar con dedo (UZI nativa + modelo invisible nuevo) -->
+    <script src="modules/apuntar/server.lua" type="server" />
+    <script src="modules/apuntar/client.lua" type="client" cache="false" />
+    <file src="modules/apuntar/invisible.fx" />
+    <file src="modules/apuntar/files/invisible.dff" />
+    <file src="modules/apuntar/files/invisible.txd" />
+
+
+
+
+    <!-- Bindeos RP -->
+    <script src="modules/bindeos/server.lua" type="server" />
+
+
+    <!-- Cartel bienvenida -->
+    <script src="modules/cartel/client.lua" type="client" cache="false" />
+
+
+    <!-- Indicador de tiro -->
+    <script src="modules/indicador_tiro/client.lua" type="client" cache="false" />
+
+    <!-- Make chaleco -->
+
+    <!-- Make chaleco -->
+    <script src="modules/makechaleco/settings.lua" type="shared" cache="false" />
+    <script src="modules/makechaleco/server.lua" type="server" />
+    <script src="modules/makechaleco/client.lua" type="client" cache="false" />
+    <file src="modules/makechaleco/img/chaleco.png" />
+    <file src="modules/makechaleco/img/caja.png" />
+    <file src="modules/makechaleco/img/barra.png" />
+    <file src="modules/makechaleco/img/bg.png" />
+    <file src="modules/makechaleco/img/content.png" />
+    <file src="modules/makechaleco/img/btn_close.png" />
+    <file src="modules/makechaleco/img/field.png" />
+    <file src="modules/makechaleco/img/stat_card.png" />
+    <file src="modules/makechaleco/img/progress_bg.png" />
+    <file src="modules/makechaleco/img/progress_red.png" />
+
+    <!-- Maletero meterse -->
+    <script src="modules/maletero/shared.lua" type="shared" cache="false" />
+    <script src="modules/maletero/server.lua" type="server" />
+
+    <!-- Mandar TP staff -->
+    <script src="modules/mandartp/server.lua" type="server" />
+
+    <!-- Mensaje al entrar -->
+    <script src="modules/mensaje_entrar/server.lua" type="server" />
+
+    <!-- Mensajes automáticos chat -->
+    <script src="modules/mensajeschat/server.lua" type="server" />
+
+    <!-- Panel EJC -->
+    <script src="modules/panel_ejc/server.lua" type="server" />
+    <script src="modules/panel_ejc/client.lua" type="client" cache="false" />
+
+    <!-- Panel PD -->
+    <script src="modules/panel_pd/server.lua" type="server" />
+    <script src="modules/panel_pd/client.lua" type="client" cache="false" />
+
+    <!-- Licencias armas facción 55 -->
+    <script src="modules/licencias_armas/server.lua" type="server" />
+    <script src="modules/licencias_armas/client.lua" type="client" cache="false" />
+
+    <!-- Luces policía simple -->
+    <script src="modules/policelights/server.lua" type="server" />
+
+    <!-- Robo J -->
+    <script src="modules/roboj/server.lua" type="server" />
+    <script src="modules/roboj/client.lua" type="client" cache="false" />
+
+    <!-- Logs TST / Arrest -->
+    <script src="modules/logs_tst/server.lua" type="server" />
+    <script src="modules/logs_arrest/server.lua" type="server" />
+
+    <!-- Silvar / botiquín / whistle -->
+    <script src="modules/silvar/server.lua" type="server" />
+    <script src="modules/silvar/client.lua" type="client" cache="false" />
+
+    <!-- Sistema robo tiendas -->
+
+
+    <!-- Hospital SURA curar -->
+    <script src="modules/curar_sura/server.lua" type="server" />
+    <script src="modules/curar_sura/client.lua" type="client" cache="false" />
+
+    <!-- Sonidos armas -->
+    <script src="modules/sonidos_armas/client.lua" type="client" cache="false" />
+
+    <!-- Tiro cabeza -->
+    <script src="modules/tirocabeza/server.lua" type="server" />
+    <script src="modules/tirocabeza/client.lua" type="client" cache="false" />
+
+    <!-- Utilidades (radio, emitir, etc.) -->
+    <script src="modules/utilidades/server.lua" type="server" />
+    <script src="modules/utilidades/client.lua" type="client" cache="false" />
+
+    <!-- Abseil helicóptero -->
+    <script src="modules/abseil/server.lua" type="server" />
+    <script src="modules/abseil/client.lua" type="client" cache="false" />
+
+    <!-- Peajes -->
+    <script src="modules/peaje/server.lua" type="server" />
+    <script src="modules/peaje/client.lua" type="client" cache="false" />
+
+    <!-- Pesca -->
+    <script src="modules/pesca/cfg.lua" type="shared" cache="false" />
+    <script src="modules/pesca/server.lua" type="server" />
+    <script src="modules/pesca/client.lua" type="client" cache="false" />
+
+    <!-- Zona seguridad -->
+    <script src="modules/zona_segurity/client/ui_utils.lua" type="client" cache="false" />
+    <script src="modules/zona_segurity/client.lua" type="client" cache="false" />
+
+    <!-- Textos 3D -->
+    <script src="modules/texto3d/server.lua" type="server" />
+    <script src="modules/texto3d/client.lua" type="client" cache="false" />
+
+    <!-- ========== Migrados 1.9.0 ========== -->
+
+    <!-- Anti ER -->
+    <script src="modules/anti_er/server.lua" type="server" />
+    <script src="modules/anti_er/client.lua" type="client" cache="false" />
+
+    <!-- Discord Rich Presence -->
+    <script src="modules/sistema_rich/source_C.lua" type="shared" cache="false" />
+
+    <!-- Vehicle crash / cinturón -->
+    <script src="modules/vehicle_crash/config.lua" type="shared" cache="false" />
+    <script src="modules/vehicle_crash/server/main.lua" type="server" />
+    <script src="modules/vehicle_crash/client/main.lua" type="client" cache="false" />
+
+    <!-- Kit bienvenida -->
+    <script src="modules/kit_bienvenida/Server/Initialize.lua" type="server" />
+    <script src="modules/kit_bienvenida/Server/Manager/StarterKit.lua" type="server" />
+    <script src="modules/kit_bienvenida/Client/client.lua" type="client" cache="false" />
+
+    <!-- Cinematic tour -->
+    <script src="modules/cinematic_tour/shared.lua" type="shared" cache="false" />
+    <script src="modules/cinematic_tour/server.lua" type="server" />
+    <script src="modules/cinematic_tour/client.lua" type="client" cache="false" />
+
+    <!-- Fabricación drogas V2 -->
+    <script src="modules/fabricacion_drogas/utils.luac" type="client" cache="false" />
+    <script src="modules/fabricacion_drogas/sourceC.lua" type="client" cache="false" />
+    <script src="modules/fabricacion_drogas/sourceS.lua" type="server" />
+
+    <!-- MRP Garage -->
+    <script src="modules/mrp_garage/settings.lua" type="shared" cache="false" />
+    <script src="modules/mrp_garage/server/main.lua" type="server" />
+    <script src="modules/mrp_garage/client/utils.lua" type="client" cache="false" />
+    <script src="modules/mrp_garage/client/ui_draw.lua" type="client" cache="false" />
+    <script src="modules/mrp_garage/client/components.lua" type="client" cache="false" />
+    <script src="modules/mrp_garage/client/main.lua" type="client" cache="false" />
+
+    <!-- Sirenas panel assets -->
+    <file src="files/move.png" />
+    <file src="files/horn.png" />
+    <file src="files/siren.png" />
+    <file src="files/soundoff.png" />
+    <file src="files/sound.png" />
+    <file src="files/Roboto.ttf" />
+    <file src="files/arrow.png" />
+
+    <file src="sound/ambulance.mp3" />
+    <file src="sound/siren2.mp3" />
+    <file src="sound/siren2_fire.mp3" />
+    <file src="sound/siren3.mp3" />
+    <file src="sound/siren3_fire.mp3" />
+    <file src="sound/siren4.mp3" />
+    <file src="sound/sirenhorn.mp3" />
+
+    <!-- Cartel fonts -->
+    <file src="font/logo.png" />
+    <file src="font/font.ttf" />
+    <file src="font/Roboto-Light.ttf" />
+    <file src="font/WheelTurn.ttf" />
+
+    <!-- Panel EJC assets -->
+    <file src="modules/panel_ejc/img/logo.png" />
+    <file src="modules/panel_ejc/img/rectangle.png" />
+    <file src="modules/panel_ejc/img/button.png" />
+    <file src="modules/panel_ejc/img/leave.png" />
+    <file src="modules/panel_ejc/fonts/sfprodisplay-bold.ttf" />
+
+    <!-- Panel PD assets -->
+    <file src="modules/panel_pd/img/logo.png" />
+    <file src="modules/panel_pd/img/rectangle.png" />
+    <file src="modules/panel_pd/img/button.png" />
+    <file src="modules/panel_pd/img/leave.png" />
+    <file src="modules/panel_pd/img/input.png" />
+    <file src="modules/panel_pd/fonts/sfprodisplay-bold.ttf" />
+
+    <!-- Logs configs -->
+    <file src="modules/logs_tst/embed_config_deposito.json" />
+    <file src="modules/logs_arrest/embed_config.json" />
+
+    <!-- Silvar -->
+    <file src="modules/silvar/sonido/silvar.mp3" />
+
+
+    <!-- Curar SURA -->
+    <file src="modules/curar_sura/fonts/medium.ttf" />
+    <file src="modules/curar_sura/Seguros_SURA.png" />
+
+    <!-- Sonidos armas -->
+    <file src="modules/sonidos_armas/colt.mp3" />
+    <file src="modules/sonidos_armas/deagle.wav" />
+    <file src="modules/sonidos_armas/m4.wav" />
+    <file src="modules/sonidos_armas/combat.wav" />
+    <file src="modules/sonidos_armas/shotgun.wav" />
+    <file src="modules/sonidos_armas/silenced.wav" />
+    <file src="modules/sonidos_armas/sniper.wav" />
+    <file src="modules/sonidos_armas/uzi.wav" />
+    <file src="modules/sonidos_armas/tec9.mp3" />
+    <file src="modules/sonidos_armas/ak-47.wav" />
+    <file src="modules/sonidos_armas/mp5.wav" />
+    <file src="modules/sonidos_armas/knife.wav" />
+    <file src="modules/sonidos_armas/sshell3.wav" />
+
+    <!-- Tiro cabeza -->
+    <file src="modules/tirocabeza/blood_1.png" />
+    <file src="modules/tirocabeza/blood_2.png" />
+
+    <!-- Utilidades -->
+    <file src="modules/utilidades/circle.png" />
+
+    <!-- Peaje -->
+    <file src="modules/peaje/font.ttf" />
+    <file src="modules/peaje/tollbooth.png" />
+
+    <!-- Pesca -->
+    <file src="modules/pesca/assets/models/spinCJ.dff" />
+    <file src="modules/pesca/assets/models/fish1.dff" />
+    <file src="modules/pesca/assets/models/fishingmod2.txd" />
+    <file src="modules/pesca/Fishingmod2.ifp" />
+    <file src="modules/pesca/assets/ifp/Fishingmod2.ifp" />
+
+    <!-- Zona seguridad fonts -->
+    <file src="modules/zona_segurity/assets/fonts/bold.ttf" />
+    <file src="modules/zona_segurity/assets/fonts/medium.ttf" />
+    <file src="modules/zona_segurity/assets/fonts/regular.ttf" />
+
+    <!-- Anti ER -->
+    <file src="modules/anti_er/custom_font.ttf" />
+
+    <!-- Vehicle crash sounds -->
+    <file src="modules/vehicle_crash/sounds/colocandoCinto.mp3" />
+    <file src="modules/vehicle_crash/sounds/tirandoCinto.mp3" />
+    <file src="modules/vehicle_crash/sounds/blip_cinto.mp3" />
+    <file src="modules/vehicle_crash/sounds/alertaCinto.mp3" />
+
+    <!-- Kit bienvenida -->
+    <file src="modules/kit_bienvenida/assets/logo.png" />
+    <file src="modules/kit_bienvenida/assets/rectangle.png" />
+    <file src="modules/kit_bienvenida/assets/button.png" />
+    <file src="modules/kit_bienvenida/assets/sfprodisplay-bold.ttf" />
+
+    <!-- Cinematic tour -->
+    <file src="modules/cinematic_tour/assets/blur.png" />
+    <file src="modules/cinematic_tour/assets/button1.png" />
+    <file src="modules/cinematic_tour/assets/book.png" />
+    <file src="modules/cinematic_tour/fonts/Poppins-Bold.ttf" />
+    <file src="modules/cinematic_tour/fonts/Poppins-Regular.ttf" />
+
+    <!-- Fabricación drogas -->
+    <file src="modules/fabricacion_drogas/assets/fonts/sfprodisplay-bold.ttf" />
+    <file src="modules/fabricacion_drogas/assets/fonts/sfprodisplaylight.otf" />
+    <file src="modules/fabricacion_drogas/assets/UI/rectangle.png" />
+    <file src="modules/fabricacion_drogas/assets/UI/list.png" />
+    <file src="modules/fabricacion_drogas/assets/UI/itemfinal.png" />
+    <file src="modules/fabricacion_drogas/assets/UI/items.png" />
+
+    <!-- MRP Garage (marcadores mundo) -->
+    <file src="modules/mrp_garage/garage.png" />
+    <file src="modules/mrp_garage/car.png" />
+
+    <!-- MRP Garage — panel UI (panel_garaje) -->
+    <file src="modules/mrp_garage/fonts/bold.ttf" />
+    <file src="modules/mrp_garage/fonts/Font1.ttf" />
+    <file src="modules/mrp_garage/fonts/Font2.otf" />
+    <file src="modules/mrp_garage/img/components/buttons/btn_close.png" />
+    <file src="modules/mrp_garage/img/components/buttons/btn_primary.png" />
+    <file src="modules/mrp_garage/img/components/buttons/btn_secondary.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_bike.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_building.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_car.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_car_green.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_close.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_dollar.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_exit.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_garage.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_grid.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_info.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_key.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_lock.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_map_pin.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_plane.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_search.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_share.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_ship.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_star.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_truck.png" />
+    <file src="modules/mrp_garage/img/components/icons/ic_wrench.png" />
+    <file src="modules/mrp_garage/img/components/inputs/search.png" />
+    <file src="modules/mrp_garage/img/components/inputs/search_focus.png" />
+    <file src="modules/mrp_garage/img/components/panels/badge.png" />
+    <file src="modules/mrp_garage/img/components/panels/badge_blue.png" />
+    <file src="modules/mrp_garage/img/components/panels/badge_gray.png" />
+    <file src="modules/mrp_garage/img/components/panels/bg.png" />
+    <file src="modules/mrp_garage/img/components/panels/nav_item.png" />
+    <file src="modules/mrp_garage/img/components/panels/nav_item_active.png" />
+    <file src="modules/mrp_garage/img/components/panels/sidebar.png" />
+    <file src="modules/mrp_garage/img/components/panels/star_badge.png" />
+    <file src="modules/mrp_garage/img/components/panels/stat_card.png" />
+    <file src="modules/mrp_garage/img/components/panels/tip.png" />
+    <file src="modules/mrp_garage/img/components/panels/vehicle_card.png" />
+    <file src="modules/mrp_garage/img/components/panels/vehicle_card_selected.png" />
+    <file src="modules/mrp_garage/img/components/widgets/count_badge.png" />
+    <file src="modules/mrp_garage/img/components/widgets/progress_bg.png" />
+    <file src="modules/mrp_garage/img/components/widgets/progress_green.png" />
+    <file src="modules/mrp_garage/img/components/widgets/progress_red.png" />
+    <file src="modules/mrp_garage/img/components/widgets/progress_yellow.png" />
+
+    <export function="openSirenPanel" type="server" />
+    <export function="closeSirenPanel" type="server" />
+    <export function="sendPlayer" type="server" />
+    <export function="sendRetireVehicleLog" type="server" />
+    <export function="sendArrestLog" type="server" />
+    <export function="isStroboLightsOn" type="client" />
+    <export function="setStroboLightsOn" type="client" />
+</meta>

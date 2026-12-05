@@ -1,0 +1,15 @@
+<meta>
+    <script src='MPG_C.lua' type='client' />
+    <file src='MPG_O/MPG_O_1.txd' type='client' />
+    <file src='MPG_O/MPG_O_1.dff' type='client' />
+    <file src='MPG_O/MPG_O_1.col' type='client' />
+    <file src='MPG_O/MPG_O_2.txd' type='client' />
+    <file src='MPG_O/MPG_O_2.dff' type='client' />
+    <file src='MPG_O/MPG_O_2.col' type='client' />
+    <file src='MPG_O/MPG_O_3.txd' type='client' />
+    <file src='MPG_O/MPG_O_3.dff' type='client' />
+    <file src='MPG_O/MPG_O_3.col' type='client' />
+	<script src='MPG_Elevador.lua' type='server' />
+    <info type='script' name='[MPG]PredioLS' author='+Monster [Monster MPG]' version='1.0.0' description='Por: www.youtube.com/c/MonsterMPG'></info>
+    <map src='[MPG]PredioLS.map' dimension='0'></map>
+</meta>

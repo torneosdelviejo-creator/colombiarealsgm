@@ -1,0 +1,8 @@
+<meta>
+	<oop>true</oop>
+    <info author="Toto"/>
+    <include resource="crp_billing"/>
+	<script src="client.lua" type="client"/>
+	<script src="server.lua" type="server"/>
+	<file src="img/logo.png" />
+</meta>

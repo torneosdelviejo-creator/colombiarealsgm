@@ -1,0 +1,18 @@
+<meta>
+    <info author="Colombia Reals" name="crp_comunitarias" version="1.0.0" type="script"
+        description="Servicio comunitario: el jail OOC se cumple recogiendo bolsas." />
+    <min_mta_version server="1.5.8-9.20957" client="1.5.8-9.20957" />
+
+    <script src="config.lua" type="shared" cache="false" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+
+    <file src="assets/panel.png" />
+    <file src="assets/bar_track.png" />
+    <file src="assets/bar_fill.png" />
+    <file src="assets/icon_trash.png" />
+
+    <export function="isServing" type="server" />
+    <export function="clearService" type="server" />
+    <export function="startFromJail" type="server" />
+</meta>

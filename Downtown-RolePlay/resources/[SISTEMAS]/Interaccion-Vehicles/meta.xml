@@ -1,0 +1,8 @@
+<meta>
+    <info name="Interaccion-Vehiculos" author="Powered Toto" version="1.0" type="script" description="Sistema de interaccion con vehiculos usando ALT+Click" />
+    <script src="VehsS.lua" type="server" cache="false" />
+    <script src="VehsC.lua" type="client" cache="false" />
+    <file src="fuentes/black.ttf" />
+    <file src="fuentes/medium.ttf" />
+    <file src="stroke.fx" />
+</meta>

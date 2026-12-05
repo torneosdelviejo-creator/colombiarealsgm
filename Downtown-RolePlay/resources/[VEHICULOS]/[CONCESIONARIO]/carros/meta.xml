@@ -1,0 +1,65 @@
+<meta>
+
+<script src="c.lua" type="client" cache="false"/>
+<script src="vehmods_pack.lua" type="client" cache="false"/>
+<file src="models/400.txd" download="false"/>
+<file src="models/400.dff" download="false"/>
+<file src="models/422.txd" download="false"/>
+<file src="models/422.dff" download="false"/>
+
+
+<file src="models/529.txd" download="false"/>
+<file src="models/529.dff" download="false"/>
+<file src="models/401.txd" download="false"/>
+<file src="models/401.dff" download="false"/>
+<file src="models/402.txd" download="false"/>
+<file src="models/402.dff" download="false"/>
+<file src="models/419.txd" download="false"/>
+<file src="models/419.dff" download="false"/>
+<file src="models/404.txd" download="false"/>
+<file src="models/404.dff" download="false"/>
+<file src="models/442.txd" download="false"/>
+<file src="models/442.dff" download="false"/>
+<file src="models/467.txd" download="false"/>
+<file src="models/467.dff" download="false"/>
+
+<file src="models/540.txd" download="false"/>
+<file src="models/540.dff" download="false"/>
+<file src="models/560.txd" download="false"/>
+<file src="models/560.dff" download="false"/>
+<file src="models/600.txd" download="false"/>
+<file src="models/600.dff" download="false"/>
+
+<file src="models/587.txd" download="false"/>
+<file src="models/587.dff" download="false"/>
+<file src="models/566.txd" download="false"/>
+<file src="models/566.dff" download="false"/>
+<file src="models/558.txd" download="false"/>
+<file src="models/558.dff" download="false"/>
+<file src="models/573.txd" download="false"/>
+<file src="models/573.dff" download="false"/>
+<file src="models/479.txd" download="false"/>
+<file src="models/479.dff" download="false"/>
+<file src="models/491.txd" download="false"/>
+<file src="models/491.dff" download="false"/>
+<file src="models/555.txd" download="false"/>
+<file src="models/555.dff" download="false"/>
+<file src="models/580.txd" download="false"/>
+<file src="models/580.dff" download="false"/>
+<file src="models/554.txd" download="false"/>
+<file src="models/554.dff" download="false"/>
+<file src="models/603.txd" download="false"/>
+<file src="models/603.dff" download="false"/>
+<file src="models/543.txd" download="false"/>
+<file src="models/543.dff" download="false"/>
+<file src="models/516.txd" download="false"/>
+<file src="models/516.dff" download="false"/>
+
+
+<file src="models/480.txd" download="false"/>
+<file src="models/480.dff" download="false"/>
+<file src="models/551.txd" download="false"/>
+<file src="models/551.dff" download="false"/>
+<file src="models/589.txd" download="false"/>
+<file src="models/589.dff" download="false"/>
+</meta>

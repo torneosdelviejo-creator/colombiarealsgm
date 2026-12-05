@@ -1,0 +1,11 @@
+<meta>
+    <info author="Toto" version="1.0" type="script" name="Forzar Puertas"/>
+
+    <script src="toto_s.lua" type="server"/>
+    <script src="toto_c.lua" type="client"/>
+    <include resource="items"/>
+    <include resource="dx_world_markers"/>
+    <file src="sfprodisplay-bold.ttf" />
+    <file src="sounds/sound.mp3" />
+    <file src="sounds/sound corte.mp3" />
+</meta>

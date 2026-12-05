@@ -1,0 +1,16 @@
+<meta>
+	<info
+		name="crp_char_appearance_setup"
+		author="Colombia-RP"
+		version="1.0.0"
+		type="script"
+		description="Abre el editor mesh (crp_mesh_shop) si el PJ civil no tiene apariencia guardada."
+	/>
+	<include resource="sql" />
+	<include resource="players" />
+	<include resource="crp_mesh_character" />
+	<include resource="crp_mesh_shop" />
+	<min_mta_version server="1.5.5" />
+	<script src="config.lua" type="server" />
+	<script src="server.lua" type="server" />
+</meta>

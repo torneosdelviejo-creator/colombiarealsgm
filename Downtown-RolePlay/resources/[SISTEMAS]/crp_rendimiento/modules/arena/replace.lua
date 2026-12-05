@@ -1,0 +1,7 @@
+txd = engineLoadTXD((ArenaRoot or "") .. "arenapvp.txd", 1274 )
+engineImportTXD(txd, 1274)
+dff = engineLoadDFF((ArenaRoot or "") .. "arenapvp.dff", 1274 )
+engineReplaceModel(dff, 1274)
+col = engineLoadCOL ((ArenaRoot or "") .. "arenapvp.col" )
+engineReplaceCOL ( col, 1274 )
+engineSetModelLODDistance(1274, 5000)

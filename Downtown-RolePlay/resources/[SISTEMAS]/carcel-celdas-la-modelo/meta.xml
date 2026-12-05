@@ -1,0 +1,26 @@
+<meta>
+    <info name="carcel-celdas-la-modelo" type="map" version="1.0.0"
+        description="Equipamiento 16 celdas (2 filas x 8) La Modelo - piso 1 y 2." />
+
+    <map src="carcel-celdas-la-modelo.map" dimension="0" />
+
+    <script src="config.lua" type="shared" />
+    <script src="cells_server.lua" type="server" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+
+    <export function="getDoorRestrictionZone" type="server" />
+    <export function="getDoorRestrictionZone" type="client" />
+    <export function="assignPlayerToCell" type="server" />
+    <export function="releasePlayerCell" type="server" />
+    <export function="getCellIdAtPosition" type="server" />
+    <export function="getPlayerCellId" type="server" />
+    <export function="sendPlayerToAssignedCell" type="server" />
+    <export function="isInPrisonZone" type="server" />
+    <export function="enforcePlayerPrisonBounds" type="server" />
+    <export function="isServingPrisonSentence" type="server" />
+
+    <include resource="crp_objetos" />
+    <include resource="cr_puertas_1492" />
+    <include resource="dx_world_markers" />
+</meta>

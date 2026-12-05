@@ -1,0 +1,20 @@
+<meta>
+    <info author="Samuelito" type="script" name="Sistema de Cajero Automático" />
+
+    <script src="G_Config.lua" type="shared" />
+    <script src="Main/S_Main.lua" type="server" />
+    <script src="Main/C_Main.lua" type="client" />
+
+    <file src="Assets/Imgs/FondoBancolombia.png" />
+    <file src="Assets/Imgs/Retiro.png" />
+    <file src="Assets/Imgs/Deposito.png" />
+    <file src="Assets/Imgs/Robo.png" />
+    <file src="Assets/Imgs/Dashboard.png" />
+    <file src="Assets/Imgs/Transaccion.png" />
+    <file src="Assets/Imgs/User.png" />
+    <file src="Assets/Imgs/Users3.png" />
+    
+    <file src="Assets/Fx/rounded.fx" />
+    
+    <file src="Assets/Fonts/FontSamu.ttf" />
+</meta>

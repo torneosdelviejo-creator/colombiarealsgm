@@ -1,0 +1,38 @@
+<meta>
+    <info author="crp" name="crp_bolsa_basura" type="script" version="1.3.6" />
+
+    <min_mta_version server="1.5.9" client="1.5.9" />
+
+    <include resource="factions" />
+    <include resource="GMCO" />
+    <include resource="crp_attach" />
+
+    <file src="assets/fonts/bold.ttf" />
+    <file src="assets/fonts/medium.ttf" />
+    <file src="assets/fonts/regular.ttf" />
+    <file src="fonts/Font1.ttf" />
+    <file src="fonts/Font2.otf" />
+
+    <script src="license_config.lua" type="server" />
+    <script src="license_server.lua" type="server" />
+    <script src="config_spawns.lua" type="shared" />
+    <script src="config.lua" type="shared" />
+    <script src="server_job.lua" type="server" />
+    <script src="server_duo.lua" type="server" />
+    <script src="server.lua" type="server" />
+    <script src="panel_utils.lua" type="client" cache="false" />
+    <script src="bolsa_ui.lua" type="client" cache="false" />
+    <script src="client_npc.lua" type="client" cache="false" />
+    <script src="client_job.lua" type="client" />
+    <script src="client_duo.lua" type="client" />
+    <script src="client_route.lua" type="client" />
+    <script src="client_interact.lua" type="client" />
+    <script src="client_bag_attach.lua" type="client" cache="false" />
+    <script src="client.lua" type="client" />
+
+    <export function="setBagActive" type="server" />
+    <export function="openBasureroZoneMenu" type="server" />
+    <export function="startBasureroShift" type="server" />
+    <export function="abandonBasureroShift" type="server" />
+    <export function="isBasureroJobVehicle" type="server" />
+</meta>

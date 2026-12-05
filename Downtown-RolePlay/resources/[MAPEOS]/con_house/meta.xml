@@ -1,0 +1,30 @@
+<meta>
+    <info author="ColombiaRealsRP" name="con_house" type="script" version="1.1.0"
+        description="Casa playa — modelos custom (newmodels_red) + map" />
+    <min_mta_version server="1.5.8-9.20957" client="1.5.8-9.20957" />
+
+    <include resource="newmodels_red" />
+
+    <script src="models_config.lua" type="shared" cache="false" />
+    <script src="guards_config.lua" type="shared" cache="false" />
+    <script src="models_server.lua" type="server" />
+    <script src="map_spawn.lua" type="server" />
+    <script src="guards_server.lua" type="server" />
+
+    <map src="maps/con_house.map" dimension="0" />
+
+    <file src="models/casa_playa.dff" />
+    <file src="models/casa_playa.txd" />
+    <file src="models/casa_playa.col" />
+
+    <export function="registerConHouseModels" type="server" />
+    <export function="areConHouseModelsReady" type="server" />
+    <export function="getConHouseModelId" type="server" />
+    <export function="getConHouseModelKeys" type="server" />
+    <export function="getConHouseKitToken" type="server" />
+    <export function="getConHouseKitPrimary" type="server" />
+    <export function="getConHouseKitParts" type="server" />
+    <export function="isConHouseKitToken" type="server" />
+    <export function="isConHousePartToken" type="server" />
+    <export function="createConHouseObject" type="server" />
+</meta>

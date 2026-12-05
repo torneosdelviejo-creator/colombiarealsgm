@@ -1,0 +1,23 @@
+<meta>
+	<info author="Colombia-RP" name="crp_cocina_pollo" description="Trabajo de cocina de pollo" version="1.2.0" type="script" />
+	<include resource="dx_world_markers" />
+	<include resource="players" />
+	<include resource="factions" />
+	<include resource="crp_notify" />
+	<include resource="crp_progress" />
+
+	<script src="shared/config.lua" type="shared" cache="false" />
+	<script src="server/main.lua" type="server" />
+	<script src="server/editor.lua" type="server" />
+	<script src="client/main.lua" type="client" cache="false" />
+	<script src="client/npc.lua" type="client" cache="false" />
+	<script src="client/editor.lua" type="client" cache="false" />
+
+	<file src="assets/chicken.png" />
+	<file src="assets/check.png" />
+	<file src="assets/knife.png" />
+	<file src="assets/oven.png" />
+	<file src="assets/plate.png" />
+	<file src="assets/chick.png" />
+	<file src="assets/font/sfprodisplay-bold.ttf" />
+</meta>

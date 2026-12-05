@@ -1,0 +1,15 @@
+<meta>
+    <info author="AdidaZ" name="LocalizarPlayers" version="1.7" description="Wall / localizar jugadores para staff en duty (por distancia)" />
+    <min_mta_version server="1.5.4-9.11413" client="1.5.4-9.11413" />
+
+    <include resource="players" />
+    <include resource="sql" />
+
+    <script src="wall-g.lua" type="shared" cache="false" />
+    <script src="wall-s.lua" type="server" />
+    <script src="wall-c.lua" type="client" cache="false" />
+
+    <export function="playerHasStaffAcl" type="server" />
+    <export function="canUseLocalizarExport" type="server" />
+    <export function="isOnStaffDutyExport" type="server" />
+</meta>

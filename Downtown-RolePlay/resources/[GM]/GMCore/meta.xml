@@ -1,0 +1,102 @@
+<meta>
+    <info author="ColombiaRealsRP" name="GMCore" description="GMV2 Core — 18 módulos unificados — idle casi nulo" version="1.0.0" type="script" />
+
+    <oop>true</oop>
+
+    <include resource="sql" />
+    <include resource="players" />
+    <include resource="factions" />
+    <include resource="vehicles" />
+    <include resource="items" />
+
+    <dependency resource="colocar-vip" />
+    <dependency resource="crp_conceV2" />
+
+    <!-- ========== SERVER bootstrap ========== -->
+    <script src="modules/server/startup.lua" type="server" />
+    <script src="modules/server/startup.lua" type="client" />
+    <script src="modules/server/credits_c.lua" type="client" />
+
+    <!-- ========== LOGS ========== -->
+    <script src="modules/logs/sourceG.lua" type="server" />
+    <script src="modules/logs/server.lua" type="server" />
+    <script src="modules/moneylog/server.lua" type="server" />
+    <script src="modules/chatlog/logs_c.lua" type="client" />
+
+    <!-- ========== ADMIN / UTIL ========== -->
+    <script src="modules/gobierno/server.lua" type="server" />
+    <script src="modules/gresources/resources.lua" type="server" />
+    <script src="modules/sexm/sex.lua" type="server" />
+    <script src="modules/Manosarriba/server.lua" type="server" />
+    <script src="modules/Manosarriba/client.lua" type="client" />
+
+    <!-- ========== SOCIAL / JOBS ========== -->
+    <script src="modules/eidiomas/server.lua" type="server" />
+    <script src="modules/eidiomas/client.lua" type="client" />
+    <script src="modules/jobs/jobs.lua" type="server" />
+    <script src="modules/jobs/jobs_c.lua" type="client" />
+    <script src="modules/foro/foro.lua" type="server" />
+    <script src="modules/foro/foro_c.lua" type="client" />
+
+    <!-- ========== ECONOMY ========== -->
+    <script src="modules/payday/payday.lua" type="server" />
+    <script src="modules/payday/c.lua" type="client" />
+    <script src="modules/prestamos/server.lua" type="server" />
+    <script src="modules/licencias/server.lua" type="server" />
+    <script src="modules/licencias/client.lua" type="client" />
+    <script src="modules/objetivos/main.lua" type="server" />
+    <script src="modules/objetivos/main_c.lua" type="client" />
+
+    <!-- ========== WORLD UTILS ========== -->
+    <script src="modules/lavadero/server.lua" type="server" />
+    <script src="modules/lavadero/client.lua" type="client" />
+    <script src="modules/bloqueos/s_roadblocks.lua" type="server" />
+    <script src="modules/bloqueos/c_roadblocks.lua" type="client" />
+    <script src="modules/colorblender/c_blender.lua" type="client" />
+
+    <!-- Assets -->
+    <file src="modules/lavadero/texture.fx" />
+    <file src="modules/payday/sound.mp3" />
+    <file src="modules/bloqueos/RobotoL.ttf" />
+    <file src="modules/colorblender/cursor.png" />
+    <file src="modules/colorblender/h.png" />
+    <file src="modules/colorblender/sv.png" />
+    <file src="modules/colorblender/blank.png" />
+
+    <!-- Exports (nombres originales para stubs) -->
+    <export function="getVersion" type="server" />
+    <export function="getVersion" type="client" />
+    <export function="message" type="server" />
+    <export function="aviso" type="server" />
+
+    <export function="addLogMessage" type="server" />
+    <export function="discordSendAction" type="server" />
+    <export function="discordSendCustomAction" type="server" />
+
+    <export function="showLicenses" type="server" />
+
+    <export function="getObjetivos" type="server" />
+    <export function="getNivel" type="server" />
+    <export function="addObjetivo" type="server" />
+    <export function="getTituloObjetivo" type="server" />
+    <export function="isObjetivoCompletado" type="server" />
+
+    <export function="crearPrestamo" type="server" />
+    <export function="pagarPrestamoSinQuitarDinero" type="server" />
+
+    <export function="darPayday" type="server" />
+
+    <export function="actualizarPermisosEnForo" type="server" />
+
+    <export function="openPicker" type="client" />
+    <export function="closePicker" type="client" />
+    <export function="isPickerOpened" type="client" />
+    <export function="isAnyPickerOpened" type="client" />
+
+    <aclrequest>
+        <right name="function.startResource" access="true" />
+        <right name="function.restartResource" access="true" />
+    </aclrequest>
+
+    <min_mta_version server="1.5.7-9.20307" client="1.5.7-9.20307" />
+</meta>
